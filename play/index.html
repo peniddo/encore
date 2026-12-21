@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Listen Along — Encore</title>
+  <link rel="icon" href="../icon.png" type="image/png">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root { --bg: #0b0b0e; --pane: #14141a; --line: #ffffff18; --ink: #f4f4f8; --mut: #a3a3b2; --acc: #ff3b5c; --good: #5bd39a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 50% 0%, #ff3b5c22, transparent 48%), var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: grid; place-items: center; padding: 20px; }
+    .card { width: min(440px, 100%); background: var(--pane); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: grid; gap: 16px; text-align: center; box-shadow: 0 24px 60px #000a; }
+    .art { width: 210px; height: 210px; margin: 0 auto; border-radius: 14px; object-fit: cover; background: #1e1e28; box-shadow: 0 14px 36px #0009; }
+    .meta { display: grid; gap: 4px; }
+    h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+    .artist { margin: 0; font-size: 14px; color: var(--mut); }
+    .status { font-size: 12.5px; color: var(--good); min-height: 18px; }
+    .actions { display: grid; gap: 10px; }
+    .btn { display: block; text-decoration: none; border-radius: 999px; padding: 13px 18px; font-weight: 700; font-size: 15px; color: #fff; background: var(--acc); }
+    .btn.sec { background: #ffffff14; color: var(--ink); }
+    .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--mut); font-size: 13.5px; padding: 10px 16px; }
+    .foot { font-size: 12px; color: var(--mut); line-height: 1.45; }
+    .foot a { color: var(--ink); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="art" id="art" alt="">
+    <div class="meta">
+      <h1 id="title">Listen on Encore</h1>
+      <p class="artist" id="artist">YouTube Music</p>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="actions">
+      <a class="btn" id="openAppBtn" href="../" data-umami-event="open-in-app">Open in App</a>
+      <a class="btn sec" id="dlPrimaryBtn" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows">Download for Windows (.exe)</a>
+      <a class="btn ghost" id="webYtmBtn" href="https://music.youtube.com/" data-umami-event="listen-ytm-web">Listen in browser on YouTube Music →</a>
+    </div>
+    <div class="foot">
+      Don’t have Encore yet? Download free for Windows or Android. ·
+      <a href="../">All Downloads</a> · <a href="../privacy/">Privacy</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var rawV = params.get('v') || '';
+      var v = /^[A-Za-z0-9_-]{6,20}$/.test(rawV) ? rawV : '';
+      var t = params.get('t') || '';
+      var a = params.get('a') || '';
+
+      var art = document.getElementById('art');
+      var titleEl = document.getElementById('title');
+      var artistEl = document.getElementById('artist');
+      var statusEl = document.getElementById('status');
+      var openAppBtn = document.getElementById('openAppBtn');
+      var dlPrimaryBtn = document.getElementById('dlPrimaryBtn');
+      var webYtmBtn = document.getElementById('webYtmBtn');
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isWindows = /Windows/i.test(ua);
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      if (isAndroid) {
+        dlPrimaryBtn.href = 'https://github.com/peniddo/encore/releases/latest/download/YouTube-Music.apk';
+        dlPrimaryBtn.textContent = 'Download Android App (.apk)';
+        dlPrimaryBtn.setAttribute('data-umami-event', 'download-android-ytm');
+      } else if (isIOS) {
+        openAppBtn.hidden = true;
+        dlPrimaryBtn.href = '../';
+        dlPrimaryBtn.textContent = 'Get Encore for Windows PC';
+      }
+
+      if (!v) {
+        titleEl.textContent = 'Encore for YouTube Music';
+        artistEl.textContent = '60 fps lyrics & Wi-Fi phone remote';
+        openAppBtn.href = '../';
+        openAppBtn.textContent = 'View Downloads';
+        return;
+      }
+
+      art.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/hqdefault.jpg';
+      if (t) titleEl.textContent = t;
+      if (a) artistEl.textContent = a;
+      webYtmBtn.href = 'https://music.youtube.com/watch?v=' + encodeURIComponent(v);
+
+      var deepLink = 'encoreremote://play?v=' + encodeURIComponent(v);
+      openAppBtn.href = deepLink;
+
+      if (!t) {
+        fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v) + '&format=json')
+          .then(function (r) { return r.json(); })
+          .then(function (info) {
+            if (info && info.title) titleEl.textContent = info.title;
+            if (info && info.author_name && !a) artistEl.textContent = info.author_name;
+          })
+          .catch(function () {});
+      }
+
+      if (isWindows || isAndroid) {
+        statusEl.textContent = 'Trying to open Encore… if nothing happens, download below.';
+        setTimeout(function () {
+          try {
+            location.href = deepLink;
+          } catch {}
+        }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
