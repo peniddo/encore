@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Download &amp; Country Stats — Encore</title>
+  <link rel="icon" href="../icon.png" type="image/png">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root { --bg: #0b0b0e; --pane: #14141a; --line: #ffffff18; --ink: #f4f4f8; --mut: #a3a3b2; --acc: #ff3b5c; --good: #5bd39a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .wrap { width: min(900px, 100%); margin: 0 auto; padding: 28px 20px 44px; display: grid; gap: 22px; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .back { color: var(--mut); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .back:hover { color: var(--ink); }
+    h1 { margin: 0; font-size: 26px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .kpi { background: var(--pane); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 6px; }
+    .kpi small { color: var(--mut); font-size: 12.5px; font-weight: 600; }
+    .kpi b { font-size: 30px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+    .panel { background: var(--pane); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 12px; }
+    .panel h2 { margin: 0; font-size: 17px; }
+    .panel p { margin: 0; font-size: 14px; color: var(--mut); line-height: 1.5; }
+    .btn { display: inline-flex; align-items: center; width: fit-content; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 14px; text-decoration: none; color: #fff; background: var(--acc); }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="../">← Back to Encore Downloads</a>
+      <a class="back" href="../privacy/">Privacy &amp; Legal Notice</a>
+    </div>
+
+    <h1>Live Download &amp; Country Analytics</h1>
+
+    <section class="kpis">
+      <div class="kpi"><small>Total Downloads</small><b id="totDl">—</b></div>
+      <div class="kpi"><small>Windows (.exe)</small><b id="winDl">—</b></div>
+      <div class="kpi"><small>Android (.apk)</small><b id="apkDl">—</b></div>
+    </section>
+
+    <section class="panel">
+      <h2>Visitor Countries, Devices &amp; Referrals</h2>
+      <p>Cookie-free, anonymous country-level traffic, Discord button referrals, and download click events are tracked legally without personal data or cookies.</p>
+      <a class="btn" href="https://cloud.umami.is/share/2Q6loob4xYPm0Ny7" target="_blank" rel="noopener">Open Country &amp; Traffic Map →</a>
+    </section>
+
+    <section class="panel">
+      <h2>GitHub Releases Breakdown</h2>
+      <div id="relBox"><p>Loading release statistics from GitHub…</p></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      fetch('https://api.github.com/repos/peniddo/encore/releases')
+        .then(function (r) { return r.json(); })
+        .then(function (releases) {
+          if (!Array.isArray(releases) || !releases.length) {
+            document.getElementById('relBox').textContent = 'No published releases yet.';
+            return;
+          }
+          var tot = 0, win = 0, apk = 0;
+          var tbl = document.createElement('table');
+          var thead = document.createElement('thead');
+          var hr = document.createElement('tr');
+          ['Release', 'File', 'Size', 'Downloads'].forEach(function (h, i) {
+            var th = document.createElement('th');
+            th.textContent = h;
+            if (i === 3) th.style.textAlign = 'right';
+            hr.appendChild(th);
+          });
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+
+          var tbody = document.createElement('tbody');
+          releases.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) {
+              var c = Number(a.download_count || 0);
+              tot += c;
+              if (/\.exe$/i.test(a.name)) win += c;
+              if (/\.apk$/i.test(a.name)) apk += c;
+              var tr = document.createElement('tr');
+              var tdRel = document.createElement('td');
+              tdRel.textContent = rel.tag_name || '';
+              var tdName = document.createElement('td');
+              tdName.textContent = a.name || '';
+              var tdSize = document.createElement('td');
+              var mb = (Number(a.size || 0) / (1024 * 1024));
+              tdSize.textContent = mb >= 1 ? mb.toFixed(1) + ' MB' : Math.max(1, Math.round(Number(a.size || 0) / 1024)) + ' KB';
+              var tdCount = document.createElement('td');
+              tdCount.className = 'num';
+              tdCount.textContent = c.toLocaleString();
+              tr.append(tdRel, tdName, tdSize, tdCount);
+              tbody.appendChild(tr);
+            });
+          });
+          tbl.appendChild(tbody);
+          document.getElementById('totDl').textContent = tot.toLocaleString();
+          document.getElementById('winDl').textContent = win.toLocaleString();
+          document.getElementById('apkDl').textContent = apk.toLocaleString();
+          var box = document.getElementById('relBox');
+          box.replaceChildren(tbl);
+        })
+        .catch(function () {
+          document.getElementById('relBox').textContent = 'Could not load GitHub release statistics right now.';
+        });
+    })();
+  </script>
+</body>
+</html>
