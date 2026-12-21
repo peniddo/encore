@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0e">
+  <title>Encore — Desktop &amp; Mobile Player for YouTube Music</title>
+  <meta name="description" content="60fps word-synced lyrics, Discord Rich Presence, and Wi-Fi phone remote for YouTube Music on Windows and Android.">
+  <link rel="icon" href="./icon.png" type="image/png">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root { --bg: #0b0b0e; --pane: #14141a; --pane2: #1b1b24; --line: #ffffff16; --ink: #f4f4f8; --mut: #a3a3b2; --acc: #ff3b5c; --good: #5bd39a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(circle at 18% -10%, #ff3b5c22, transparent 42%), var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; display: flex; flex-direction: column; }
+    .wrap { width: min(940px, 100%); margin: 0 auto; padding: 28px 20px 44px; flex: 1; display: grid; gap: 28px; align-content: start; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -.02em; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; }
+    .nav { display: flex; gap: 16px; font-size: 14px; }
+    .nav a { color: var(--mut); text-decoration: none; font-weight: 600; }
+    .nav a:hover { color: var(--ink); }
+    .hero { background: var(--pane); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; gap: 18px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #5bd39a1c; color: var(--good); }
+    h1 { margin: 0; font-size: clamp(26px, 4vw, 40px); line-height: 1.12; letter-spacing: -.03em; }
+    .sub { margin: 0; color: var(--mut); font-size: 16px; line-height: 1.5; max-width: 660px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; text-decoration: none; color: #fff; background: var(--acc); transition: transform .12s, opacity .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn.sec { background: #ffffff14; color: var(--ink); }
+    .btn.sm { padding: 9px 16px; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .card { background: var(--pane); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 10px; align-content: start; }
+    .card h2 { margin: 0; font-size: 16px; }
+    .card p { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--mut); }
+    .ios-note { background: var(--pane2); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; font-size: 13.5px; color: var(--mut); line-height: 1.45; }
+    .ios-note b { color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 18px 20px; text-align: center; font-size: 12.5px; color: var(--mut); }
+    footer a { color: var(--ink); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <img src="./icon.png" alt="Encore icon">
+        <span>Encore</span>
+      </div>
+      <nav class="nav">
+        <a href="./stats/">Download &amp; Country Stats</a>
+        <a href="./privacy/">Privacy &amp; Terms</a>
+        <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="pill" id="dlBadge">Loading live download count…</span>
+      <h1>YouTube Music with 60 fps synced lyrics &amp; phone control.</h1>
+      <p class="sub">Install the Windows desktop app and Android companion (with standalone playback, auto login sync, and instant Wi-Fi PC remote control). Choose <b>YouTube Music</b> or <b>Encore</b> look during setup.</p>
+      <div class="cta-row" id="ctaRow">
+        <a class="btn" id="primaryWin" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows">Download for Windows (.exe)</a>
+        <a class="btn sec" id="primaryApkYtm" href="https://github.com/peniddo/encore/releases/latest/download/YouTube-Music.apk" data-umami-event="download-android-ytm">Android APK (YouTube Music icon)</a>
+        <a class="btn sec sm" id="primaryApkEncore" href="https://github.com/peniddo/encore/releases/latest/download/Encore.apk" data-umami-event="download-android-encore">Android APK (Encore icon)</a>
+      </div>
+      <div class="ios-note" id="iosHint" hidden>
+        <b>On iPhone or iPad?</b> Install Encore on your Windows PC first, open <b>Phone remote</b>, and scan the QR code with your iPhone Camera — it opens the full-screen iOS web remote automatically (no App Store download needed).
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2>60 fps Word-Synced Lyrics</h2>
+        <p>Smooth word-by-word highlighting with tap-to-seek, timing nudge controls, and a full-screen cover view with double-tap ±10s seeking.</p>
+      </div>
+      <div class="card">
+        <h2>Hybrid Android App</h2>
+        <p>Play directly on your phone anywhere, sync your PC login automatically over encrypted Wi-Fi, or toggle PC Remote with lock-screen &amp; volume-button support.</p>
+      </div>
+      <div class="card">
+        <h2>Discord Rich Presence</h2>
+        <p>Displays what you’re listening to on your profile and servers with album art, live progress bar, and a smart Listen Along button.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Independent open-source client · Not affiliated with or endorsed by Google LLC or Discord Inc. ·
+    <a href="./stats/">Live Stats</a> · <a href="./privacy/">Privacy Notice</a>
+  </footer>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var ctaRow = document.getElementById('ctaRow');
+      var winBtn = document.getElementById('primaryWin');
+      var apkYtm = document.getElementById('primaryApkYtm');
+      if (isAndroid) {
+        apkYtm.className = 'btn';
+        winBtn.className = 'btn sec';
+        ctaRow.insertBefore(apkYtm, winBtn);
+      } else if (isIOS) {
+        document.getElementById('iosHint').hidden = false;
+      }
+
+      fetch('https://api.github.com/repos/peniddo/encore/releases')
+        .then(function (r) { return r.json(); })
+        .then(function (releases) {
+          if (!Array.isArray(releases)) throw new Error('bad');
+          var total = 0;
+          for (var i = 0; i < releases.length; i++) {
+            var assets = releases[i].assets || [];
+            for (var j = 0; j < assets.length; j++) total += (assets[j].download_count || 0);
+          }
+          document.getElementById('dlBadge').textContent = total.toLocaleString() + ' total downloads across releases';
+        })
+        .catch(function () {
+          document.getElementById('dlBadge').textContent = 'Windows & Android v0.1.0';
+        });
+    })();
+  </script>
+</body>
+</html>
