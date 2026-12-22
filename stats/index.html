@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060608">
   <title>Encore — Live Download &amp; Country Stats</title>
   <link rel="icon" href="../icon.png" type="image/png">
@@ -20,6 +20,7 @@
       --good: #62d89f;
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -33,18 +34,77 @@
       display: flex;
       flex-direction: column;
     }
-    .wrap { width: min(980px, 100%); margin: 0 auto; padding: 26px 24px 64px; flex: 1; display: grid; gap: 36px; align-content: start; }
-    .nav-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
-    .brand img { width: 32px; height: 32px; border-radius: 8px; }
-    .nav-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13.5px; }
-    .nav-links a { color: var(--mut); text-decoration: none; font-weight: 600; transition: color .15s; }
-    .nav-links a:hover { color: var(--ink); }
-    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
-    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
-    .lang-btn.on { background: var(--ink); color: #060608; }
 
-    .hero-h { display: grid; gap: 8px; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; flex: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .nav-desktop { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .nav-desktop a { color: var(--mut); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap; }
+    .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle svg { width: 18px; height: 18px; display: block; }
+    .mobile-drawer {
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .mobile-drawer a {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mut);
+      text-decoration: none;
+    }
+    .mobile-drawer a:hover, .mobile-drawer a:active { background: rgba(255,255,255,0.07); color: var(--ink); }
+    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
+    .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
+
+    .wrap { width: min(980px, 100%); margin: 0 auto; padding: 36px 24px 64px; flex: 1; display: grid; gap: 32px; align-content: start; }
+    .hero-h { display: grid; gap: 10px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong); color: var(--champagne); }
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
     h1 { margin: 0; padding-bottom: 0.14em; line-height: 1.16; font-size: clamp(26px, 3.8vw, 40px); letter-spacing: -.03em; background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -75,6 +135,7 @@
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       width: fit-content;
       border-radius: 999px;
@@ -89,38 +150,70 @@
     }
     .btn-primary:hover { transform: translateY(-1px); }
 
-    .tbl-wrap { overflow-x: auto; }
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
-    th { color: var(--champagne); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+    th { color: var(--champagne); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
     tr:last-child td { border-bottom: 0; }
-    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
-    td.mut { color: var(--mut); }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    td.mut { color: var(--mut); white-space: nowrap; }
+    td:first-child { white-space: nowrap; }
 
-    footer { border-top: 1px solid var(--line); padding: 20px 24px; text-align: center; font-size: 12.5px; color: var(--dim); }
+    footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
     footer a { color: var(--mut); text-decoration: none; }
     footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .nav-inner { height: 56px; padding: 0 16px; }
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .wrap { padding: 24px 16px 52px; gap: 22px; }
+      .panel { padding: 18px; border-radius: 16px; }
+      .btn-primary { width: 100%; }
+      th, td { padding: 10px 8px; font-size: 13px; }
+    }
+    @media (max-width: 600px) {
+      .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi:first-child { grid-column: 1 / -1; }
+      .kpi { padding: 16px; border-radius: 15px; }
+      .kpi b { font-size: 28px; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav-bar">
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="../">
         <img src="../icon.png" alt="Encore">
         <span>Encore</span>
       </a>
-      <nav class="nav-links">
+      <nav class="nav-desktop" aria-label="Primary">
         <a href="../" data-t="nav.home">Home</a>
         <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+        <a href="./" class="active" data-t="nav.stats">Stats</a>
         <a href="../privacy/" data-t="nav.privacy">Privacy</a>
         <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn on" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
         </div>
-      </nav>
-    </header>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
+      <a href="../" data-t="nav.home">Home</a>
+      <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+      <a href="./" class="active" data-t="nav.stats">Stats</a>
+      <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
+    </nav>
+  </header>
 
+  <main class="wrap">
     <div class="hero-h">
       <span class="eyebrow"><i class="dot-live"></i><span data-t="eyebrow">Live telemetry · Cookie-free</span></span>
       <h1 data-t="title">Download &amp; Country Analytics</h1>
@@ -143,7 +236,7 @@
       <h2 data-t="rel.title">GitHub Releases Breakdown</h2>
       <div class="tbl-wrap" id="relBox"><p data-t="rel.loading">Loading release statistics from GitHub…</p></div>
     </section>
-  </div>
+  </main>
 
   <footer>
     <div><a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a></div>
@@ -156,6 +249,7 @@
         en: {
           'nav.home': 'Home',
           'nav.tech': 'Under the Hood',
+          'nav.stats': 'Stats',
           'nav.privacy': 'Privacy',
           eyebrow: 'Live telemetry · Cookie-free',
           title: 'Download & Country Analytics',
@@ -174,6 +268,7 @@
         'pt-BR': {
           'nav.home': 'Início',
           'nav.tech': 'Detalhes técnicos',
+          'nav.stats': 'Estatísticas',
           'nav.privacy': 'Privacidade',
           eyebrow: 'Dados ao vivo · Sem cookies',
           title: 'Estatísticas de Downloads e Países',
@@ -207,6 +302,30 @@
         b.addEventListener('click', function () { setLang(b.getAttribute('data-lang') || 'en'); });
       });
       try { if (localStorage.getItem('encore_site_lang') === 'pt-BR') setLang('pt-BR'); } catch (e) {}
+
+      var menuBtn = document.getElementById('menuToggle');
+      var menuIcon = document.getElementById('menuIcon');
+      var mobileNav = document.getElementById('mobileNav');
+      function setMenuOpen(open) {
+        mobileNav.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIcon.innerHTML = open
+          ? '<path d="M6 6l12 12M18 6L6 18"/>'
+          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(mobileNav.hidden);
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenuOpen(false); });
+      });
+      document.addEventListener('click', function (e) {
+        if (!mobileNav.hidden && !e.target.closest('.site-header')) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mobileNav.hidden) setMenuOpen(false);
+      });
 
       fetch('https://api.github.com/repos/peniddo/encore/releases')
         .then(function (r) { return r.json(); })
