@@ -288,6 +288,92 @@
     .ctrl-btn.play { width: 52px; height: 52px; background: #fff; color: #060608; border-color: #fff; }
     .ctrl-btn:active { transform: scale(0.94); }
 
+    .audio-bar {
+      display: grid;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+    .audio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .audio-label { font-size: 12px; color: var(--mut); font-weight: 600; }
+    .audio-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+    .audio-seg-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .audio-seg-btn.on { background: var(--ink); color: #060608; }
+    .web-vol-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .web-vol-row[hidden] { display: none; }
+    .web-mute-btn {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex: none;
+    }
+    .web-vol-range {
+      flex: 1;
+      accent-color: var(--good);
+      cursor: pointer;
+      height: 4px;
+    }
+    .web-vol-val { font-size: 12px; color: var(--mut); min-width: 36px; text-align: right; font-variant-numeric: tabular-nums; }
+    .unlock-audio-btn {
+      border: 1px solid rgba(98, 216, 159, 0.45);
+      background: rgba(98, 216, 159, 0.16);
+      color: #8df0c0;
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      justify-self: start;
+    }
+    #ytAudioMount {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      left: -10px;
+      bottom: -10px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -472,6 +558,7 @@
 
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="joinWebBtn">Join Jam right now</button>
+        <button type="button" class="btn btn-ghost" id="openPcAppBtn" hidden>Open in Encore PC App</button>
         <button type="button" class="btn btn-ghost" id="openAppBtn" hidden>Open in Android App</button>
         <a class="btn btn-ghost" id="downloadApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk" hidden>Download Android App</a>
       </div>
@@ -497,6 +584,24 @@
             <div class="prog-times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
           </div>
         </div>
+      </div>
+
+      <div class="audio-bar" id="audioBar">
+        <div class="audio-top">
+          <span class="audio-label" id="audioModeLabel">Listening on this device</span>
+          <div class="audio-seg" role="group" aria-label="Listen on">
+            <button type="button" class="audio-seg-btn on" id="listenLocalBtn">This device</button>
+            <button type="button" class="audio-seg-btn" id="listenHostBtn">Host’s speakers</button>
+          </div>
+        </div>
+        <div class="web-vol-row" id="webVolRow">
+          <button type="button" class="web-mute-btn" id="webMuteBtn" aria-label="Mute">
+            <svg id="webMuteSvg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          </button>
+          <input type="range" class="web-vol-range" id="webVolRange" min="0" max="100" step="1" value="85" aria-label="Local volume">
+          <span class="web-vol-val" id="webVolVal">85%</span>
+        </div>
+        <button type="button" class="unlock-audio-btn" id="unlockAudioBtn" hidden>Tap to unmute &amp; sync audio</button>
       </div>
 
       <div class="ctrl-bar" id="ctrlBar" hidden>
@@ -543,6 +648,7 @@
     <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
   </footer>
 
+  <div id="ytAudioMount" aria-hidden="true"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -550,6 +656,7 @@
     const JAM_RELAY_HTTP = 'https://encore-jam-relay.peniddo.workers.dev';
     const RELAY_WS = JAM_RELAY_HTTP ? JAM_RELAY_HTTP.replace(/^http(s?):\/\//i, 'ws$1://').replace(/\/+$/, '') : '';
     const IS_ANDROID = /Android/i.test(navigator.userAgent);
+    const IS_WINDOWS = /Windows/i.test(navigator.userAgent) && !IS_ANDROID;
 
     const I18N = {
       en: {
@@ -569,7 +676,13 @@
         nickPh: 'e.g. Alex',
         joinWeb: 'Join Jam right now',
         openApp: 'Open in Android App',
+        openPcApp: 'Open in Encore PC App',
         dlApk: 'Download Android App',
+        listenLocal: 'This device',
+        listenHost: 'Host’s speakers',
+        listeningLocal: 'Listening on this device',
+        listeningHost: 'Listening on {host}’s speakers',
+        unlockAudio: 'Tap to unmute & sync audio',
         errCode: 'Enter a valid 6-character Jam code.',
         errNick: 'Pick a nickname so everyone knows who queued each song.',
         errNotActive: 'That Jam session is no longer active. Ask the host for a fresh code.',
@@ -616,7 +729,13 @@
         nickPh: 'ex.: Alex',
         joinWeb: 'Entrar no Jam agora',
         openApp: 'Abrir no app Android',
+        openPcApp: 'Abrir no app Encore (PC)',
         dlApk: 'Baixar app Android',
+        listenLocal: 'Este dispositivo',
+        listenHost: 'Som do anfitrião',
+        listeningLocal: 'Ouvindo neste dispositivo',
+        listeningHost: 'Ouvindo no som de {host}',
+        unlockAudio: 'Toque para ativar o som sincronizado',
         errCode: 'Digite um código Jam válido de 6 caracteres.',
         errNick: 'Escolha um apelido para todos saberem quem adicionou cada música.',
         errNotActive: 'Essa sessão Jam não está mais ativa. Peça um novo código ao anfitrião.',
@@ -682,6 +801,8 @@
 
     const params = new URLSearchParams(location.search);
     let activeCode = (params.get('c') || params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    let entrySource = (params.get('src') || '').trim().toLowerCase();
+    let listenMode = entrySource === 'qr' || entrySource === 'code' ? 'host' : 'local';
     let roomInfo = null;
     let deepLinkTried = false;
     let ws = null;
@@ -697,6 +818,16 @@
     let stateAnchorPos = 0;
     let stateAnchorAt = 0;
     let activeTab = 'search';
+    let ytApiPromise = null;
+    let ytPlayer = null;
+    let ytReady = false;
+    let ytCurrentVid = '';
+    let ytLoadingVid = '';
+    let ytLoadingAt = 0;
+    let ytLastSeekAt = 0;
+    let ytSyncTimer = null;
+    let webVolume = 85;
+    let webMuted = false;
 
     try {
       const savedNick = localStorage.getItem('encore_jam_nick') || '';
@@ -713,7 +844,11 @@
       $('nickInput').placeholder = tr('nickPh');
       $('joinWebBtn').textContent = tr('joinWeb');
       $('openAppBtn').textContent = tr('openApp');
+      $('openPcAppBtn').textContent = tr('openPcApp');
       $('downloadApkBtn').textContent = tr('dlApk');
+      $('listenLocalBtn').textContent = tr('listenLocal');
+      $('listenHostBtn').textContent = tr('listenHost');
+      $('unlockAudioBtn').textContent = tr('unlockAudio');
       $('leaveBtn').textContent = tr('leave');
       $('tabSearch').textContent = tr('tabSearch');
       $('tabQueue').textContent = tr('tabQueue');
@@ -735,8 +870,9 @@
       }),
     );
 
-    function triggerAndroidDeepLink(code, hostName, hostAccountHash) {
-      const uri = `encoreremote://jam?relay=1&code=${encodeURIComponent(code)}&hostName=${encodeURIComponent(hostName || 'PC')}${hostAccountHash ? `&hostHash=${encodeURIComponent(hostAccountHash)}` : ''}`;
+    function triggerAppDeepLink(code, hostName, hostAccountHash) {
+      const srcVal = entrySource || 'link';
+      const uri = `encoreremote://jam?relay=1&code=${encodeURIComponent(code)}&hostName=${encodeURIComponent(hostName || 'PC')}&src=${encodeURIComponent(srcVal)}${hostAccountHash ? `&hostHash=${encodeURIComponent(hostAccountHash)}` : ''}`;
       try {
         const iframe = document.createElement('iframe');
         iframe.style.display = 'none';
@@ -744,7 +880,9 @@
         document.body.appendChild(iframe);
         setTimeout(() => iframe.remove(), 1200);
       } catch {}
-      location.href = uri;
+      if (IS_ANDROID) {
+        location.href = uri;
+      }
     }
 
     function renderLobbyInfo() {
@@ -762,6 +900,7 @@
         $('codeBadgeWrap').hidden = true;
         $('manualCodeField').hidden = false;
         $('openAppBtn').hidden = true;
+        $('openPcAppBtn').hidden = true;
         $('downloadApkBtn').hidden = !IS_ANDROID;
         $('joinWebBtn').disabled = false;
         return;
@@ -782,6 +921,7 @@
         $('manualCodeField').hidden = Boolean(params.get('c') || params.get('code'));
         $('joinWebBtn').disabled = false;
         $('openAppBtn').hidden = !IS_ANDROID;
+        $('openPcAppBtn').hidden = !IS_WINDOWS;
         $('downloadApkBtn').hidden = !IS_ANDROID;
         $('lobbyErr').textContent = '';
       } else {
@@ -790,6 +930,7 @@
         $('lobbyTitle').textContent = tr('lobbyDefaultTitle');
         $('manualCodeField').hidden = false;
         $('openAppBtn').hidden = true;
+        $('openPcAppBtn').hidden = true;
         $('downloadApkBtn').hidden = !IS_ANDROID;
         $('joinWebBtn').disabled = true;
         $('lobbyErr').textContent = tr('errNotActive');
@@ -806,9 +947,9 @@
         const data = await res.json();
         roomInfo = data;
         renderLobbyInfo();
-        if (autoOpenApp && IS_ANDROID && data.active && !deepLinkTried) {
+        if (autoOpenApp && (IS_ANDROID || IS_WINDOWS) && data.active && !deepLinkTried) {
           deepLinkTried = true;
-          triggerAndroidDeepLink(activeCode, data.hostName || 'PC', data.hostAccountHash || '');
+          triggerAppDeepLink(activeCode, data.hostName || 'PC', data.hostAccountHash || '');
         }
       } catch {
         roomInfo = { active: false };
@@ -822,13 +963,19 @@
         $('lobbyErr').textContent = tr('errCode');
         return;
       }
+      entrySource = 'code';
+      listenMode = 'host';
       $('lobbyErr').textContent = '';
       checkRoom(c, false);
     });
 
     $('openAppBtn').addEventListener('click', () => {
       if (!activeCode) return;
-      triggerAndroidDeepLink(activeCode, roomInfo?.hostName || 'PC', roomInfo?.hostAccountHash || '');
+      triggerAppDeepLink(activeCode, roomInfo?.hostName || 'PC', roomInfo?.hostAccountHash || '');
+    });
+    $('openPcAppBtn').addEventListener('click', () => {
+      if (!activeCode) return;
+      triggerAppDeepLink(activeCode, roomInfo?.hostName || 'PC', roomInfo?.hostAccountHash || '');
     });
 
     function rpc(payload) {
@@ -863,18 +1010,157 @@
       updateProgress();
     }
 
-    function updateProgress() {
+    function currentHostPos() {
       const dur = (curState && curState.duration) || 0;
       let pos = stateAnchorPos;
       if (curState && curState.status === 'playing' && stateAnchorAt > 0) {
         pos += ((performance.now() - stateAnchorAt) / 1000) * (curState.playbackRate || 1);
       }
       if (dur > 0) pos = Math.min(dur, Math.max(0, pos));
+      return pos;
+    }
+
+    function updateProgress() {
+      const dur = (curState && curState.duration) || 0;
+      const pos = currentHostPos();
       $('tCur').textContent = fmtTime(pos);
       $('tDur').textContent = fmtTime(dur);
       $('progFill').style.width = dur > 0 ? `${Math.min(100, (pos / dur) * 100)}%` : '0%';
     }
     setInterval(updateProgress, 500);
+
+    function loadYtIframeApi() {
+      if (window.YT && window.YT.Player) return Promise.resolve();
+      if (ytApiPromise) return ytApiPromise;
+      ytApiPromise = new Promise((resolve) => {
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prev === 'function') prev();
+          resolve();
+        };
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        s.async = true;
+        document.head.appendChild(s);
+      });
+      return ytApiPromise;
+    }
+
+    async function ensureYtPlayer(initialVideoId = '') {
+      await loadYtIframeApi();
+      if (ytPlayer) return;
+      await new Promise((resolve) => {
+        ytPlayer = new window.YT.Player('ytAudioMount', {
+          width: '1',
+          height: '1',
+          ...(initialVideoId ? { videoId: initialVideoId } : {}),
+          playerVars: { autoplay: 0, controls: 0, playsinline: 1, origin: location.origin },
+          events: {
+            onReady: () => {
+              ytReady = true;
+              applyWebVolume();
+              resolve();
+            },
+            onStateChange: (ev) => {
+              if (ev.data === window.YT.PlayerState.PLAYING) {
+                $('unlockAudioBtn').hidden = true;
+              }
+            },
+          },
+        });
+      });
+    }
+
+    function applyWebVolume() {
+      $('webVolVal').textContent = webMuted ? '0%' : `${webVolume}%`;
+      $('webVolRange').value = String(webVolume);
+      $('webMuteSvg').innerHTML = webMuted || webVolume === 0
+        ? '<path d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/>'
+        : '<path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>';
+      if (!ytReady || !ytPlayer) return;
+      try {
+        ytPlayer.setVolume(webVolume);
+        if (webMuted) ytPlayer.mute();
+        else ytPlayer.unMute();
+      } catch {}
+    }
+
+    function syncWebAudio() {
+      if (listenMode !== 'local' || !ws || ws.readyState !== WebSocket.OPEN) return;
+      const vid = curState && curState.track && curState.track.videoId;
+      if (!vid) return;
+      if (!ytReady || !ytPlayer) {
+        void ensureYtPlayer(vid).then(() => syncWebAudio());
+        return;
+      }
+      const now = Date.now();
+      const targetPos = currentHostPos();
+      const hostPlaying = curState.status === 'playing' || curState.status === 'buffering';
+      try {
+        const loadedUrl = ytPlayer.getVideoUrl ? ytPlayer.getVideoUrl() : '';
+        const loadedVid = loadedUrl && loadedUrl.includes(vid) ? vid : ytCurrentVid;
+        if (loadedVid !== vid) {
+          if (ytLoadingVid === vid && now - ytLoadingAt < 4000) return;
+          ytLoadingVid = vid;
+          ytLoadingAt = now;
+          ytCurrentVid = vid;
+          ytLastSeekAt = now;
+          if (hostPlaying) {
+            ytPlayer.loadVideoById({ videoId: vid, startSeconds: Math.max(0, targetPos) });
+          } else {
+            ytPlayer.cueVideoById({ videoId: vid, startSeconds: Math.max(0, targetPos) });
+          }
+          return;
+        }
+        ytLoadingVid = '';
+        const pState = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+        const pTime = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+        const isPlaying = pState === window.YT.PlayerState.PLAYING || pState === window.YT.PlayerState.BUFFERING;
+
+        if (hostPlaying) {
+          if (!isPlaying) {
+            if (Math.abs(pTime - targetPos) > 1.8 && now - ytLastSeekAt > 2500) {
+              ytLastSeekAt = now;
+              ytPlayer.seekTo(targetPos, true);
+            }
+            ytPlayer.playVideo();
+            if (pState === window.YT.PlayerState.UNSTARTED || pState === window.YT.PlayerState.CUED) {
+              $('unlockAudioBtn').hidden = false;
+            }
+          } else {
+            $('unlockAudioBtn').hidden = true;
+            if (Math.abs(pTime - targetPos) > 1.8 && now - ytLastSeekAt > 2500) {
+              ytLastSeekAt = now;
+              ytPlayer.seekTo(targetPos, true);
+            }
+          }
+        } else if (isPlaying) {
+          ytPlayer.pauseVideo();
+        }
+      } catch {}
+    }
+
+    function setWebListenMode(mode) {
+      listenMode = mode === 'host' ? 'host' : 'local';
+      const isLocal = listenMode === 'local';
+      $('listenLocalBtn').classList.toggle('on', isLocal);
+      $('listenHostBtn').classList.toggle('on', !isLocal);
+      $('webVolRow').hidden = !isLocal;
+      $('audioModeLabel').textContent = isLocal
+        ? tr('listeningLocal')
+        : tr('listeningHost', { host: curHostName || 'PC' });
+      clearInterval(ytSyncTimer);
+      ytSyncTimer = null;
+      if (isLocal) {
+        ytSyncTimer = setInterval(syncWebAudio, 1000);
+        syncWebAudio();
+      } else {
+        $('unlockAudioBtn').hidden = true;
+        if (ytReady && ytPlayer && ytPlayer.pauseVideo) {
+          try { ytPlayer.pauseVideo(); } catch {}
+        }
+      }
+    }
 
     async function loadQueue() {
       if (!ws || ws.readyState !== WebSocket.OPEN) return;
@@ -1002,8 +1288,16 @@
     function disconnectRoom(reason) {
       clearTimeout(reconnectTimer);
       clearInterval(pingTimer);
+      clearInterval(ytSyncTimer);
       reconnectTimer = null;
       pingTimer = null;
+      ytSyncTimer = null;
+      ytCurrentVid = '';
+      ytLoadingVid = '';
+      if (ytReady && ytPlayer && ytPlayer.pauseVideo) {
+        try { ytPlayer.pauseVideo(); } catch {}
+      }
+      $('unlockAudioBtn').hidden = true;
       if (ws) {
         const s = ws;
         ws = null;
@@ -1027,6 +1321,7 @@
       $('roomView').hidden = false;
       $('roomTitle').textContent = `${roomInfo?.hostName || curHostName}’s Jam`;
       $('roomSub').textContent = tr('connecting');
+      setWebListenMode(listenMode);
 
       const sock = new WebSocket(
         `${RELAY_WS}/ws?code=${encodeURIComponent(activeCode)}&role=guest&nickname=${encodeURIComponent(curNickname)}`,
@@ -1055,6 +1350,7 @@
           if (msg.jam && msg.jam.contributors) contributors = msg.jam.contributors;
           $('roomTitle').textContent = `${curHostName}’s Jam`;
           $('roomSub').textContent = tr('connectedAs', { nick: curNickname });
+          setWebListenMode(listenMode);
           renderNowPlaying();
           if (activeTab === 'queue') loadQueue();
           return;
@@ -1065,6 +1361,7 @@
           stateAnchorPos = (curState.position || 0) + (curState.status === 'playing' ? age * (curState.playbackRate || 1) : 0);
           stateAnchorAt = performance.now();
           renderNowPlaying();
+          if (listenMode === 'local') syncWebAudio();
           return;
         }
         if (msg.type === 'jamUpdate' && msg.jam) {
@@ -1112,6 +1409,10 @@
         $('lobbyErr').textContent = tr('errCode');
         return;
       }
+      if (!params.get('c') && !params.get('code')) {
+        entrySource = 'code';
+        listenMode = 'host';
+      }
       const nick = $('nickInput').value.trim().slice(0, 24);
       if (!nick) {
         $('lobbyErr').textContent = tr('errNick');
@@ -1128,7 +1429,36 @@
       }
       curNickname = nick;
       try { localStorage.setItem('encore_jam_nick', nick); } catch {}
+      if (listenMode === 'local') {
+        void ensureYtPlayer();
+      }
       connectRoom();
+    });
+
+    $('listenLocalBtn').addEventListener('click', () => {
+      void ensureYtPlayer();
+      setWebListenMode('local');
+    });
+    $('listenHostBtn').addEventListener('click', () => setWebListenMode('host'));
+    $('webVolRange').addEventListener('input', () => {
+      webVolume = Number($('webVolRange').value);
+      if (webVolume > 0) webMuted = false;
+      applyWebVolume();
+    });
+    $('webMuteBtn').addEventListener('click', () => {
+      webMuted = !webMuted;
+      applyWebVolume();
+    });
+    $('unlockAudioBtn').addEventListener('click', () => {
+      webMuted = false;
+      applyWebVolume();
+      if (ytReady && ytPlayer) {
+        try {
+          ytPlayer.seekTo(currentHostPos(), true);
+          ytPlayer.playVideo();
+          $('unlockAudioBtn').hidden = true;
+        } catch {}
+      }
     });
 
     $('leaveBtn').addEventListener('click', () => disconnectRoom(tr('leftJam')));
