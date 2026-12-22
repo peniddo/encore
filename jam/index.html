@@ -426,7 +426,7 @@
       <div class="btn-row">
         <button type="button" class="btn btn-primary" id="joinWebBtn">Join Jam right now</button>
         <button type="button" class="btn btn-ghost" id="openAppBtn" hidden>Open in Android App</button>
-        <a class="btn btn-ghost" id="downloadApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk" hidden>Download Android App (.apk)</a>
+        <a class="btn btn-ghost" id="downloadApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk" hidden>Download Android App</a>
       </div>
     </section>
 
@@ -522,7 +522,7 @@
         nickPh: 'e.g. Alex',
         joinWeb: 'Join Jam right now',
         openApp: 'Open in Android App',
-        dlApk: 'Download Android App (.apk)',
+        dlApk: 'Download Android App',
         errCode: 'Enter a valid 6-character Jam code.',
         errNick: 'Pick a nickname so everyone knows who queued each song.',
         errNotActive: 'That Jam session is no longer active. Ask the host for a fresh code.',
@@ -545,6 +545,8 @@
         queueEmpty: 'Queue is empty.',
         leftJam: 'Left Jam session',
         jamEnded: 'Jam session ended by host',
+        waitingApproval: 'Waiting for {host} to approve…',
+        reqDeclined: 'Join request was declined by host',
         reconnecting: 'Reconnecting…',
         promoHtml: '<b>Want to host your own Jams?</b> Download Encore for Windows PC — includes Phone Remote, Discord Rich Presence, and 1-click Android pairing.',
         promoBtn: 'Get Encore for PC',
@@ -567,7 +569,7 @@
         nickPh: 'ex.: Alex',
         joinWeb: 'Entrar no Jam agora',
         openApp: 'Abrir no app Android',
-        dlApk: 'Baixar app Android (.apk)',
+        dlApk: 'Baixar app Android',
         errCode: 'Digite um código Jam válido de 6 caracteres.',
         errNick: 'Escolha um apelido para todos saberem quem adicionou cada música.',
         errNotActive: 'Essa sessão Jam não está mais ativa. Peça um novo código ao anfitrião.',
@@ -590,6 +592,8 @@
         queueEmpty: 'A fila está vazia.',
         leftJam: 'Você saiu do Jam',
         jamEnded: 'O anfitrião encerrou o Jam',
+        waitingApproval: 'Aguardando {host} aprovar…',
+        reqDeclined: 'O anfitrião recusou o pedido para entrar',
         reconnecting: 'Reconectando…',
         promoHtml: '<b>Quer criar seus próprios Jams?</b> Baixe o Encore para Windows PC — inclui controle pelo celular, Discord Rich Presence e pareamento em 1 clique.',
         promoBtn: 'Baixar Encore para PC',
@@ -994,6 +998,10 @@
         let msg;
         try { msg = JSON.parse(String(ev.data)); } catch { return; }
         if (msg.type === 'pong') return;
+        if (msg.type === 'jamPending') {
+          $('roomSub').textContent = tr('waitingApproval', { host: msg.hostName || curHostName });
+          return;
+        }
         if (msg.type === 'hello') {
           curHostName = msg.hostName || curHostName;
           guestControls = msg.allowGuestPlaybackControls !== false && msg.guestControls !== false;
@@ -1037,6 +1045,10 @@
         clearInterval(pingTimer);
         if (ws !== sock) return;
         ws = null;
+        if (ev.code === 4007) {
+          disconnectRoom(ev.reason || tr('reqDeclined'));
+          return;
+        }
         if (ev.code === 4003 || ev.code === 4004) {
           disconnectRoom(ev.reason || tr('jamEnded'));
           return;
