@@ -129,8 +129,8 @@
 
     <section class="kpis">
       <div class="kpi"><small data-t="kpi.tot">Total Downloads</small><b id="totDl">—</b></div>
-      <div class="kpi"><small data-t="kpi.win">Windows (.exe)</small><b id="winDl">—</b></div>
-      <div class="kpi"><small data-t="kpi.apk">Android (.apk)</small><b id="apkDl">—</b></div>
+      <div class="kpi"><small data-t="kpi.win">Windows</small><b id="winDl">—</b></div>
+      <div class="kpi"><small data-t="kpi.apk">Android</small><b id="apkDl">—</b></div>
     </section>
 
     <section class="panel">
@@ -161,8 +161,8 @@
           title: 'Download & Country Analytics',
           lead: 'Real-time release download counts from GitHub and anonymous country-level traffic powered by Umami Cloud.',
           'kpi.tot': 'Total Downloads',
-          'kpi.win': 'Windows (.exe)',
-          'kpi.apk': 'Android (.apk)',
+          'kpi.win': 'Windows',
+          'kpi.apk': 'Android',
           'map.title': 'Visitor Countries, Devices & Referrals',
           'map.desc': 'Cookie-free, anonymous country-level traffic, Discord Listen Along referrals, and download click events tracked transparently without personal data.',
           'map.btn': 'Open Country & Traffic Map →',
@@ -179,8 +179,8 @@
           title: 'Estatísticas de Downloads e Países',
           lead: 'Contagem de downloads em tempo real via GitHub Releases e mapa anônimo de visitantes por país via Umami Cloud.',
           'kpi.tot': 'Total de Downloads',
-          'kpi.win': 'Windows (.exe)',
-          'kpi.apk': 'Android (.apk)',
+          'kpi.win': 'Windows',
+          'kpi.apk': 'Android',
           'map.title': 'Países, Dispositivos e Origens',
           'map.desc': 'Tráfego anônimo sem cookies por país, cliques vindos do Discord e eventos de download registrados de forma transparente.',
           'map.btn': 'Abrir Mapa de Países e Tráfego →',
@@ -219,7 +219,7 @@
           var tbl = document.createElement('table');
           var thead = document.createElement('thead');
           var hr = document.createElement('tr');
-          ['Release', 'File', 'Size', 'Downloads'].forEach(function (h, i) {
+          ['Release', 'Download', 'Size', 'Downloads'].forEach(function (h, i) {
             var th = document.createElement('th');
             th.textContent = h;
             if (i === 3) th.style.textAlign = 'right';
@@ -239,7 +239,20 @@
               var tdRel = document.createElement('td');
               tdRel.textContent = rel.tag_name || '';
               var tdName = document.createElement('td');
-              tdName.textContent = a.name || '';
+              var raw = String(a.name || '');
+              tdName.textContent = /Setup/i.test(raw)
+                ? 'Windows Installer'
+                : /Portable/i.test(raw)
+                  ? 'Windows Portable'
+                  : /YTM\.apk|ytm/i.test(raw)
+                    ? 'Android App (Classic)'
+                    : /Encore\.apk|android/i.test(raw)
+                      ? 'Android App'
+                      : /Installer\.zip/i.test(raw)
+                        ? 'All-in-One Bundle'
+                        : /SHA256/i.test(raw)
+                          ? 'Verification Info'
+                          : 'Release Package';
               var tdSize = document.createElement('td');
               tdSize.className = 'mut';
               var mb = (Number(a.size || 0) / (1024 * 1024));
