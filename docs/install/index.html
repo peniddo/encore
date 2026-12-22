@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060608">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Get the Encore Companion App for Android</title>
+  <meta name="description" content="Install the companion phone app from your PC over Wi-Fi to control desktop playback and sync your login securely.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/install/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/install/">
+  <meta property="og:title" content="Get the Encore Companion App for Android">
+  <meta property="og:description" content="Install the companion phone app from your PC over Wi-Fi to control desktop playback and sync your login securely.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get the Encore Companion App for Android">
+  <meta name="twitter:description" content="Install the companion phone app from your PC over Wi-Fi to control desktop playback and sync your login securely.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.84);
+      --line: rgba(255, 255, 255, 0.09);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --warn: #f0b85a;
+      --warn-bg: rgba(240, 184, 90, 0.11);
+      --warn-line: rgba(240, 184, 90, 0.34);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240, 184, 90, 0.11), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(540px, 100%);
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wrap {
+      width: min(460px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px max(40px, env(safe-area-inset-bottom));
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 22px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      justify-items: center;
+    }
+    .wifi-banner {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: #ffd894;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    h1 { margin: 0; font-size: clamp(24px, 5.5vw, 30px); line-height: 1.15; letter-spacing: -.03em; }
+    .lead { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.5; max-width: 360px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.14);
+    }
+    .btn:active { transform: scale(0.98); }
+    .link { color: var(--mut); font-size: 13px; text-decoration: none; font-weight: 600; }
+    .link:hover { color: var(--ink); }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 16px 28px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn on" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card" id="checkingCard" hidden>
+      <h1 id="checkTitle">Checking for mobile app…</h1>
+      <p class="lead" id="checkLead">If it’s already installed, we’ll take you straight to pairing &amp; login sync.</p>
+    </section>
+
+    <section class="card" id="downloadCard">
+      <h1 id="dlTitle">Download Android App</h1>
+      <div class="wifi-banner" id="wifiBanner">Connect to the same Wi-Fi as your PC before downloading so pairing &amp; Google login sync work automatically.</div>
+      <a class="btn" id="dlBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk">Download Android App</a>
+      <a class="link" id="alreadyLink" href="../pair/">Already have the app? Pair &amp; sync login →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
+  </footer>
+
+  <script>
+    const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+    let pairData = null;
+    if (rawHash) {
+      const hp = new URLSearchParams(rawHash);
+      pairData = {
+        brand: hp.get('brand') === 'encore' ? 'encore' : 'ytm',
+        host: (hp.get('host') || '').trim(),
+        port: /^\d+$/.test(hp.get('port') || '') ? hp.get('port') : '42857',
+        pcName: (hp.get('name') || hp.get('host') || 'PC').trim(),
+        token: (hp.get('token') || '').trim(),
+      };
+      try { sessionStorage.setItem('encore_install_pair', JSON.stringify(pairData)); } catch {}
+      try { history.replaceState(null, '', location.pathname); } catch {}
+    } else {
+      try { pairData = JSON.parse(sessionStorage.getItem('encore_install_pair') || 'null'); } catch {}
+    }
+
+    const brand = pairData && pairData.brand === 'encore' ? 'encore' : 'ytm';
+    const host = (pairData && pairData.host) || '';
+    const port = (pairData && pairData.port) || '42857';
+    const pcName = (pairData && pairData.pcName) || host || 'PC';
+    const token = (pairData && pairData.token) || '';
+    const assetName = brand === 'encore' ? 'Encore.apk' : 'YTM.apk';
+    document.getElementById('dlBtn').href = `https://github.com/peniddo/encore/releases/latest/download/${assetName}`;
+
+    const I18N = {
+      en: {
+        checkTitle: 'Checking for mobile app…',
+        checkLead: 'If it’s already installed, we’ll take you straight to pairing & login sync.',
+        title: 'Download Android App',
+        wifi: 'Connect to the same Wi-Fi as your PC before downloading so pairing & Google login sync work automatically.',
+        btn: 'Download Android App',
+        already: 'Already have the app? Pair & sync login →',
+        disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
+      },
+      'pt-BR': {
+        checkTitle: 'Verificando se o app está instalado…',
+        checkLead: 'Se já estiver instalado, vamos direto para o pareamento e login.',
+        title: 'Baixar app Android',
+        wifi: 'Conecte-se ao mesmo Wi-Fi do seu PC antes de baixar para o pareamento e o login Google funcionarem automaticamente.',
+        btn: 'Baixar app Android',
+        already: 'Já tem o app? Parear e sincronizar login →',
+        disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
+      },
+    };
+
+    let lang = (() => {
+      try {
+        const s = localStorage.getItem('encore_site_lang');
+        if (s === 'en' || s === 'pt-BR') return s;
+      } catch {}
+      return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+    })();
+
+    const $ = (id) => document.getElementById(id);
+    function render() {
+      const d = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+      $('checkTitle').textContent = d.checkTitle;
+      $('checkLead').textContent = d.checkLead;
+      $('dlTitle').textContent = d.title;
+      $('wifiBanner').textContent = d.wifi;
+      $('dlBtn').textContent = d.btn;
+      $('alreadyLink').textContent = d.already;
+      $('disclaimer').textContent = d.disclaimer;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+        try { localStorage.setItem('encore_site_lang', lang); } catch {}
+        render();
+      }),
+    );
+
+    render();
+
+    // If opened from the PC QR code, detect whether the mobile app is already installed.
+    // Installed users are redirected straight to the dedicated Pair & Sync page.
+    if (host && token && rawHash) {
+      $('downloadCard').hidden = true;
+      $('checkingCard').hidden = false;
+      let detected = false;
+      const onFound = () => {
+        detected = true;
+        location.replace('../pair/');
+      };
+      const onVis = () => { if (document.hidden) onFound(); };
+      document.addEventListener('visibilitychange', onVis);
+      window.addEventListener('blur', onFound, { once: true });
+      window.addEventListener('pagehide', onFound, { once: true });
+
+      const probeUri = `encoreremote://pair?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(pcName)}`;
+      try {
+        location.href = probeUri;
+      } catch {}
+
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVis);
+        if (!detected && !document.hidden) {
+          $('checkingCard').hidden = true;
+          $('downloadCard').hidden = false;
+        }
+      }, 1250);
+    }
+  </script>
+</body>
+</html>
