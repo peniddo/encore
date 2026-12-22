@@ -243,10 +243,19 @@
 
     footer {
       border-top: 1px solid var(--line);
-      padding: 22px 24px;
+      padding: 24px 24px 28px;
       text-align: center;
       font-size: 12.5px;
       color: var(--dim);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .disclaimer {
+      max-width: 720px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--mut);
     }
     footer a { color: var(--mut); text-decoration: none; }
     footer a:hover { color: var(--ink); text-decoration: underline; }
@@ -343,10 +352,13 @@
   </div>
 
   <footer>
-    Encore · Independent open-source client · Not affiliated with Google LLC or Discord Inc. ·
-    <a href="./technical/" data-t="nav.tech">Under the Hood</a> ·
-    <a href="./stats/" data-t="nav.stats">Stats</a> ·
-    <a href="./privacy/" data-t="nav.privacy">Privacy</a>
+    <div>
+      Encore ·
+      <a href="./technical/" data-t="nav.tech">Under the Hood</a> ·
+      <a href="./stats/" data-t="nav.stats">Stats</a> ·
+      <a href="./privacy/" data-t="nav.privacy">Privacy</a>
+    </div>
+    <div class="disclaimer" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
   </footer>
 
   <div class="modal-backdrop" id="apkModal" hidden role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
@@ -406,7 +418,8 @@
           's2.t': 'Scan from your phone',
           's2.p': 'Open Phone remote on PC and scan the QR code. Android installs the app and syncs your login over Wi-Fi; iPhone opens the full-screen remote.',
           's3.t': 'Listen together',
-          's3.p': 'Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.'
+          's3.p': 'Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
         },
         'pt-BR': {
           'nav.features': 'Recursos',
@@ -443,7 +456,8 @@
           's2.t': 'Escaneie com o celular',
           's2.p': 'Abra Controle no celular no PC e aponte a câmera. No Android instala o app e sincroniza seu login; no iPhone abre o controle em tela cheia.',
           's3.t': 'Ouçam juntos',
-          's3.p': 'Controle a música de longe, abra um Jam na festa e atualize com 1 toque.'
+          's3.p': 'Controle a música de longe, abra um Jam na festa e atualize com 1 toque.',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.'
         }
       };
 
