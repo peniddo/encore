@@ -684,8 +684,8 @@
       }),
     );
 
-    function triggerAndroidDeepLink(code, hostName) {
-      const uri = `encoreremote://jam?relay=1&code=${encodeURIComponent(code)}&hostName=${encodeURIComponent(hostName || 'PC')}`;
+    function triggerAndroidDeepLink(code, hostName, hostAccountHash) {
+      const uri = `encoreremote://jam?relay=1&code=${encodeURIComponent(code)}&hostName=${encodeURIComponent(hostName || 'PC')}${hostAccountHash ? `&hostHash=${encodeURIComponent(hostAccountHash)}` : ''}`;
       try {
         const iframe = document.createElement('iframe');
         iframe.style.display = 'none';
@@ -757,7 +757,7 @@
         renderLobbyInfo();
         if (autoOpenApp && IS_ANDROID && data.active && !deepLinkTried) {
           deepLinkTried = true;
-          triggerAndroidDeepLink(activeCode, data.hostName || 'PC');
+          triggerAndroidDeepLink(activeCode, data.hostName || 'PC', data.hostAccountHash || '');
         }
       } catch {
         roomInfo = { active: false };
@@ -777,7 +777,7 @@
 
     $('openAppBtn').addEventListener('click', () => {
       if (!activeCode) return;
-      triggerAndroidDeepLink(activeCode, roomInfo?.hostName || 'PC');
+      triggerAndroidDeepLink(activeCode, roomInfo?.hostName || 'PC', roomInfo?.hostAccountHash || '');
     });
 
     function rpc(payload) {
