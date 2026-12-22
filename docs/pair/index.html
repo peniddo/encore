@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060608">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pair &amp; Sync Google Login — Encore</title>
+  <meta name="description" content="Connect your phone to Encore on Windows and transfer your YouTube Music login securely over local Wi-Fi.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/pair/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/pair/">
+  <meta property="og:title" content="Pair &amp; Sync Google Login — Encore">
+  <meta property="og:description" content="Connect your phone to Encore on Windows and transfer your YouTube Music login securely over local Wi-Fi.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pair &amp; Sync Google Login — Encore">
+  <meta name="twitter:description" content="Connect your phone to Encore on Windows and transfer your YouTube Music login securely over local Wi-Fi.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.84);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --good: #62d89f;
+      --warn: #f0b85a;
+      --warn-bg: rgba(240, 184, 90, 0.11);
+      --warn-line: rgba(240, 184, 90, 0.34);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(98, 216, 159, 0.11), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(540px, 100%);
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wrap {
+      width: min(460px, 100%);
+      margin: 0 auto;
+      padding: 24px 16px max(40px, env(safe-area-inset-bottom));
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      align-content: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px 22px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      justify-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(98, 216, 159, 0.12);
+      border: 1px solid rgba(98, 216, 159, 0.34);
+      color: var(--good);
+    }
+    .pill.warn { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    h1 { margin: 0; font-size: clamp(23px, 5.5vw, 28px); line-height: 1.15; letter-spacing: -.03em; }
+    .lead { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.5; max-width: 360px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      color: #060608;
+      box-shadow: 0 8px 24px rgba(255,255,255,0.14);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .link { color: var(--mut); font-size: 13px; text-decoration: none; font-weight: 600; }
+    .link:hover { color: var(--ink); }
+    .note { margin: 0; color: var(--dim); font-size: 12px; line-height: 1.45; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 16px 28px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn on" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- Checking / App Detected State -->
+    <section class="card" id="pairCard">
+      <span class="pill" id="statusPill"><i class="dot"></i><span id="statusText">Checking for mobile app…</span></span>
+      <h1 id="pairTitle">Pair &amp; Sync Login</h1>
+      <p class="lead" id="pairLead">Keep your phone on the same Wi-Fi as your PC to connect and transfer your Google login automatically.</p>
+      <button type="button" class="btn btn-primary" id="openPairBtn">Open App &amp; Sync</button>
+      <a class="link" id="goInstallLink" href="../install/">Don’t have the app yet? Download it →</a>
+      <p class="note" id="privacyNote">Your pairing key stays on your phone and is never sent to any web server.</p>
+    </section>
+
+    <!-- App Not Installed State -->
+    <section class="card" id="missingCard" hidden>
+      <span class="pill warn"><i class="dot"></i><span id="missPill">App not detected</span></span>
+      <h1 id="missTitle">Mobile app not installed</h1>
+      <p class="lead" id="missLead">Install the Android app first, then come back here to pair and sync your Google login.</p>
+      <a class="btn btn-primary" id="missInstallBtn" href="../install/">Go to Android App Download →</a>
+      <button type="button" class="btn btn-ghost" id="retryOpenBtn">I already installed it — Try again</button>
+    </section>
+  </main>
+
+  <footer>
+    <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
+  </footer>
+
+  <script>
+    const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+    let pairData = null;
+    if (rawHash) {
+      const hp = new URLSearchParams(rawHash);
+      pairData = {
+        brand: hp.get('brand') === 'encore' ? 'encore' : 'ytm',
+        host: (hp.get('host') || '').trim(),
+        port: /^\d+$/.test(hp.get('port') || '') ? hp.get('port') : '42857',
+        pcName: (hp.get('name') || hp.get('host') || 'PC').trim(),
+        token: (hp.get('token') || '').trim(),
+      };
+      try { sessionStorage.setItem('encore_install_pair', JSON.stringify(pairData)); } catch {}
+      try { history.replaceState(null, '', location.pathname); } catch {}
+    } else {
+      try { pairData = JSON.parse(sessionStorage.getItem('encore_install_pair') || 'null'); } catch {}
+    }
+
+    const host = (pairData && pairData.host) || '';
+    const port = (pairData && pairData.port) || '42857';
+    const pcName = (pairData && pairData.pcName) || host || 'PC';
+    const token = (pairData && pairData.token) || '';
+    const hasPair = Boolean(host && token);
+    const pairUri = hasPair
+      ? `encoreremote://pair?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(pcName)}`
+      : '';
+
+    const I18N = {
+      en: {
+        checking: 'Checking for mobile app…',
+        opened: 'Opening app…',
+        noData: 'Ready to pair',
+        title: `Pair & sync with ${pcName}`,
+        titleNoData: 'Pair & sync Google login',
+        lead: 'Keep your phone on the same Wi-Fi as your PC to connect and transfer your Google login automatically.',
+        leadNoData: 'Open Phone remote on your PC and scan the Sync Google login QR code to link this phone.',
+        openBtn: 'Open App & Sync',
+        goInstall: 'Don’t have the app yet? Download it →',
+        privacy: 'Your pairing key stays on your phone and is never sent to any web server.',
+        missPill: 'App not detected',
+        missTitle: 'Mobile app not installed',
+        missLead: 'Install the Android app first, then return here to pair and sync your Google login.',
+        missBtn: 'Go to Android App Download →',
+        retryBtn: 'I already installed it — Try again',
+        disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
+      },
+      'pt-BR': {
+        checking: 'Verificando se o app está instalado…',
+        opened: 'Abrindo o app…',
+        noData: 'Pronto para parear',
+        title: `Parear e sincronizar com ${pcName}`,
+        titleNoData: 'Parear e sincronizar login',
+        lead: 'Mantenha o celular no mesmo Wi-Fi do seu PC para conectar e transferir seu login Google automaticamente.',
+        leadNoData: 'Abra Controle no celular no PC e escaneie o QR code de sincronizar login Google.',
+        openBtn: 'Abrir app e sincronizar',
+        goInstall: 'Ainda não tem o app? Baixar agora →',
+        privacy: 'Sua chave de pareamento fica apenas no celular e nunca é enviada a nenhum servidor.',
+        missPill: 'App não encontrado',
+        missTitle: 'App ainda não instalado',
+        missLead: 'Instale o app Android primeiro e depois volte aqui para parear e sincronizar seu login Google.',
+        missBtn: 'Ir para o download do app →',
+        retryBtn: 'Já instalei — Tentar novamente',
+        disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
+      },
+    };
+
+    let lang = (() => {
+      try {
+        const s = localStorage.getItem('encore_site_lang');
+        if (s === 'en' || s === 'pt-BR') return s;
+      } catch {}
+      return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+    })();
+
+    const $ = (id) => document.getElementById(id);
+    let state = hasPair ? 'checking' : 'nodata';
+
+    function render() {
+      const d = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+      $('statusText').textContent = state === 'opened' ? d.opened : state === 'nodata' ? d.noData : d.checking;
+      $('pairTitle').textContent = hasPair ? d.title : d.titleNoData;
+      $('pairLead').textContent = hasPair ? d.lead : d.leadNoData;
+      $('openPairBtn').textContent = d.openBtn;
+      $('openPairBtn').hidden = !hasPair;
+      $('goInstallLink').textContent = d.goInstall;
+      $('privacyNote').textContent = d.privacy;
+      $('missPill').textContent = d.missPill;
+      $('missTitle').textContent = d.missTitle;
+      $('missLead').textContent = d.missLead;
+      $('missInstallBtn').textContent = d.missBtn;
+      $('retryOpenBtn').textContent = d.retryBtn;
+      $('disclaimer').textContent = d.disclaimer;
+    }
+
+    function probeApp() {
+      if (!hasPair) return;
+      state = 'checking';
+      $('pairCard').hidden = false;
+      $('missingCard').hidden = true;
+      render();
+
+      let appOpened = false;
+      const markOpened = () => {
+        appOpened = true;
+        state = 'opened';
+        render();
+      };
+      const onVis = () => { if (document.hidden) markOpened(); };
+      document.addEventListener('visibilitychange', onVis);
+      window.addEventListener('blur', markOpened, { once: true });
+      window.addEventListener('pagehide', markOpened, { once: true });
+
+      try {
+        location.href = pairUri;
+      } catch {}
+
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVis);
+        if (!appOpened && !document.hidden) {
+          $('pairCard').hidden = true;
+          $('missingCard').hidden = false;
+        }
+      }, 1400);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+        try { localStorage.setItem('encore_site_lang', lang); } catch {}
+        render();
+      }),
+    );
+
+    $('openPairBtn').addEventListener('click', () => {
+      if (pairUri) location.href = pairUri;
+    });
+    $('retryOpenBtn').addEventListener('click', probeApp);
+
+    render();
+    if (hasPair) {
+      setTimeout(probeApp, 150);
+    }
+  </script>
+</body>
+</html>
