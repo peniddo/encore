@@ -17,7 +17,9 @@
       --mut: #9e9eab;
       --dim: #6e6e7a;
       --champagne: #e8dcc8;
-      --good: #62d89f;
+      --warn: #f0b85a;
+      --warn-bg: rgba(240, 184, 90, 0.11);
+      --warn-line: rgba(240, 184, 90, 0.34);
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
@@ -25,8 +27,8 @@
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
-        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.06), transparent 45%),
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240, 184, 90, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(232, 220, 200, 0.06), transparent 45%),
         var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -96,15 +98,15 @@
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 5px 12px;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 700;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--line-strong);
-      color: var(--champagne);
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn);
     }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px var(--warn); }
     h1 {
       margin: 0;
       font-size: clamp(24px, 5.5vw, 31px);
@@ -112,6 +114,35 @@
       letter-spacing: -.03em;
     }
     .lead { margin: 0; color: var(--mut); font-size: 14.5px; line-height: 1.5; }
+
+    .wifi-callout {
+      display: grid;
+      gap: 8px;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+    }
+    .wifi-callout b {
+      color: #ffd894;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    .wifi-callout p {
+      margin: 0;
+      color: rgba(245, 245, 247, 0.86);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .wifi-list {
+      margin: 2px 0 0;
+      padding-left: 18px;
+      color: rgba(245, 245, 247, 0.84);
+      font-size: 12.8px;
+      line-height: 1.5;
+      display: grid;
+      gap: 4px;
+    }
 
     .step {
       display: grid;
@@ -203,18 +234,29 @@
     <section class="card">
       <div class="eyebrow">
         <span class="dot"></span>
-        <span id="eyebrowText">Works over Wi-Fi, 4G, or 5G</span>
+        <span id="eyebrowText">Recommended: connect to your PC’s Wi-Fi first</span>
       </div>
       <h1 id="pageTitle">Install the Android app</h1>
-      <p class="lead" id="pageLead">Download the companion app directly from GitHub Releases — works from any network, no same Wi-Fi required for download.</p>
+      <p class="lead" id="pageLead">For the best setup experience, make sure your phone is on the exact same Wi-Fi network as your PC before downloading.</p>
+
+      <div class="wifi-callout">
+        <b id="wifiWarnTitle">Strongly recommended: stay on the same Wi-Fi as your PC</b>
+        <p id="wifiWarnBody">Downloading over mobile data (4G/5G) or a different Wi-Fi is discouraged:</p>
+        <ul class="wifi-list">
+          <li id="wifiB1"><b>Automatic Google login sync</b> only works on the same local Wi-Fi — your account stays private and never crosses the internet.</li>
+          <li id="wifiB2"><b>Instant 1-tap PC pairing</b> requires both devices on the same Wi-Fi network right after install.</li>
+          <li id="wifiB3">If you’re on mobile data or another network, switch to your PC’s Wi-Fi first before continuing.</li>
+        </ul>
+      </div>
 
       <div class="step">
         <div class="step-head">
           <span class="step-num">1</span>
           <span id="s1Title">Download &amp; install the APK</span>
         </div>
-        <p id="s1Desc">Tap below to download the Android installer. Open the downloaded file and allow installing from your browser if prompted.</p>
+        <p id="s1Desc">Once connected to your PC’s Wi-Fi, tap below to download the Android installer. Open the file and allow installing from your browser if prompted.</p>
         <a class="btn btn-primary" id="dlApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk">Download Android App (.apk)</a>
+        <p class="note" id="offWifiNote">Not near your PC’s Wi-Fi? You can still download the APK anyway, but PC pairing and automatic Google login won’t work until both devices share the same Wi-Fi.</p>
       </div>
 
       <div class="step" id="pairStep" hidden>
@@ -222,7 +264,7 @@
           <span class="step-num">2</span>
           <span id="s2Title">Pair &amp; sync Google login with PC</span>
         </div>
-        <p id="s2Desc">After installing, tap below to link the app to your PC and transfer your Google session automatically (requires both devices on the same Wi-Fi).</p>
+        <p id="s2Desc">After installing, tap below (on the same Wi-Fi) to link the app to your PC and transfer your Google session automatically with zero password typing.</p>
         <button type="button" class="btn btn-ghost" id="pairAppBtn">Open &amp; Pair with PC</button>
       </div>
 
@@ -264,27 +306,39 @@
 
     const I18N = {
       en: {
-        eyebrow: 'Works over Wi-Fi, 4G, or 5G',
+        eyebrow: 'Recommended: connect to your PC’s Wi-Fi first',
         title: 'Install the Android app',
-        lead: 'Download the companion app directly from GitHub Releases — works from any network, no same Wi-Fi required to download.',
+        lead: 'For the best setup experience, make sure your phone is on the exact same Wi-Fi network as your PC before downloading.',
+        wifiWarnTitle: 'Strongly recommended: stay on the same Wi-Fi as your PC',
+        wifiWarnBody: 'Downloading over mobile data (4G/5G) or a different Wi-Fi is discouraged:',
+        wifiB1: '<b>Automatic Google login sync</b> only works on the same local Wi-Fi — your account stays private and never crosses the internet.',
+        wifiB2: '<b>Instant 1-tap PC pairing</b> requires both devices on the same Wi-Fi network right after install.',
+        wifiB3: 'If you’re currently on 4G/5G or another network, switch to your PC’s Wi-Fi first before continuing.',
         s1Title: 'Download & install the APK',
-        s1Desc: `Tap below to download ${apkFile}. Open the downloaded file and allow installing from your browser if Android asks.`,
+        s1Desc: `Once connected to your PC’s Wi-Fi, tap below to download ${apkFile}. Open the downloaded file and allow installing from your browser if Android asks.`,
         dlBtn: `Download ${apkFile}`,
+        offWifiNote: 'On another network? You can still download the APK anyway, but PC pairing and automatic Google login will not work until both devices are on the same Wi-Fi.',
         s2Title: `Pair & sync Google login with ${pcName}`,
-        s2Desc: 'After installing, tap below to open the app, connect to your PC, and sync your Google login automatically (requires both devices on the same Wi-Fi).',
+        s2Desc: 'After installing, tap below (while on the same Wi-Fi) to open the app, connect to your PC, and transfer your Google login automatically.',
         pairBtn: `Open & Pair with ${pcName}`,
         privacy: 'Your PC pairing key stays strictly inside your phone’s browser and is never transmitted to any web server.',
         disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
       },
       'pt-BR': {
-        eyebrow: 'Funciona no Wi-Fi, 4G ou 5G',
+        eyebrow: 'Recomendado: conecte-se ao Wi-Fi do seu PC primeiro',
         title: 'Instale o app Android',
-        lead: 'Baixe o aplicativo direto do GitHub Releases — funciona em qualquer rede, sem precisar estar no mesmo Wi-Fi para baixar.',
+        lead: 'Para a melhor experiência, conecte o celular exatamente no mesmo Wi-Fi do seu PC antes de baixar.',
+        wifiWarnTitle: 'Fortemente recomendado: use o mesmo Wi-Fi do seu PC',
+        wifiWarnBody: 'Baixar pelos dados móveis (4G/5G) ou em outro Wi-Fi não é recomendado:',
+        wifiB1: '<b>Login Google automático</b> só funciona no mesmo Wi-Fi local — sua conta continua privada e nunca trafega pela internet.',
+        wifiB2: '<b>Pareamento instantâneo com o PC</b> exige os dois dispositivos no mesmo Wi-Fi logo após a instalação.',
+        wifiB3: 'Se estiver no 4G/5G ou em outra rede, mude para o Wi-Fi do seu PC antes de continuar.',
         s1Title: 'Baixe e instale o APK',
-        s1Desc: `Toque abaixo para baixar o ${apkFile}. Abra o arquivo baixado e permita a instalação pelo navegador se o Android pedir.`,
+        s1Desc: `Com o celular no mesmo Wi-Fi do PC, toque abaixo para baixar o ${apkFile}. Abra o arquivo baixado e permita instalar pelo navegador se o Android pedir.`,
         dlBtn: `Baixar ${apkFile}`,
+        offWifiNote: 'Em outra rede? Você ainda pode baixar o APK mesmo assim, mas o pareamento com o PC e o login automático não funcionarão até ambos estarem no mesmo Wi-Fi.',
         s2Title: `Parear e sincronizar login com ${pcName}`,
-        s2Desc: 'Depois de instalar, toque abaixo para abrir o app, conectar ao seu PC e transferir seu login Google automaticamente (precisa estar no mesmo Wi-Fi).',
+        s2Desc: 'Depois de instalar, toque abaixo (no mesmo Wi-Fi) para abrir o app, conectar ao PC e transferir seu login Google automaticamente.',
         pairBtn: `Abrir e parear com ${pcName}`,
         privacy: 'Sua chave de pareamento fica apenas no navegador do celular e nunca é enviada a nenhum servidor.',
         disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
@@ -312,9 +366,15 @@
       $('eyebrowText').textContent = d.eyebrow;
       $('pageTitle').textContent = d.title;
       $('pageLead').textContent = d.lead;
+      $('wifiWarnTitle').textContent = d.wifiWarnTitle;
+      $('wifiWarnBody').textContent = d.wifiWarnBody;
+      $('wifiB1').innerHTML = d.wifiB1;
+      $('wifiB2').innerHTML = d.wifiB2;
+      $('wifiB3').textContent = d.wifiB3;
       $('s1Title').textContent = d.s1Title;
       $('s1Desc').textContent = d.s1Desc;
       $('dlApkBtn').textContent = d.dlBtn;
+      $('offWifiNote').textContent = d.offWifiNote;
       $('s2Title').textContent = d.s2Title;
       $('s2Desc').textContent = d.s2Desc;
       $('pairAppBtn').textContent = d.pairBtn;
