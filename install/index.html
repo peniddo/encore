@@ -5,18 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#060608">
   <meta name="referrer" content="no-referrer">
-  <title>Install Mobile App — Encore</title>
+  <title>Download Android App — Encore</title>
   <link rel="icon" href="../icon.png" type="image/png">
   <style>
     :root {
       --bg: #060608;
-      --surface: rgba(20, 20, 26, 0.82);
+      --surface: rgba(20, 20, 26, 0.84);
       --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
       --ink: #f5f5f7;
       --mut: #9e9eab;
       --dim: #6e6e7a;
-      --champagne: #e8dcc8;
       --warn: #f0b85a;
       --warn-bg: rgba(240, 184, 90, 0.11);
       --warn-line: rgba(240, 184, 90, 0.34);
@@ -28,7 +26,6 @@
       min-height: 100vh;
       background:
         radial-gradient(ellipse 80% 50% at 50% -10%, rgba(240, 184, 90, 0.11), transparent 60%),
-        radial-gradient(circle at 85% 25%, rgba(232, 220, 200, 0.06), transparent 45%),
         var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -37,19 +34,19 @@
       flex-direction: column;
     }
     .wrap {
-      width: min(540px, 100%);
+      width: min(460px, 100%);
       margin: 0 auto;
       padding: 20px 16px 48px;
       flex: 1;
       display: grid;
       gap: 18px;
-      align-content: start;
+      align-content: center;
     }
     .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--line);
     }
     .brand {
@@ -62,7 +59,7 @@
       text-decoration: none;
       color: var(--ink);
     }
-    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
     .lang-switch {
       display: inline-flex;
       background: rgba(255,255,255,0.06);
@@ -83,138 +80,55 @@
       cursor: pointer;
     }
     .lang-btn.on { background: var(--ink); color: #060608; }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 24px 20px;
+      padding: 26px 22px;
       backdrop-filter: blur(18px);
       display: grid;
       gap: 16px;
+      text-align: center;
+      justify-items: center;
     }
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      width: fit-content;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 700;
+    .wifi-banner {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
       background: var(--warn-bg);
       border: 1px solid var(--warn-line);
-      color: var(--warn);
-    }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--warn); box-shadow: 0 0 8px var(--warn); }
-    h1 {
-      margin: 0;
-      font-size: clamp(24px, 5.5vw, 31px);
-      line-height: 1.15;
-      letter-spacing: -.03em;
-    }
-    .lead { margin: 0; color: var(--mut); font-size: 14.5px; line-height: 1.5; }
-
-    .wifi-callout {
-      display: grid;
-      gap: 8px;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-line);
-    }
-    .wifi-callout b {
       color: #ffd894;
-      font-size: 14px;
-      line-height: 1.35;
-    }
-    .wifi-callout p {
-      margin: 0;
-      color: rgba(245, 245, 247, 0.86);
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.45;
+      font-weight: 600;
     }
-    .wifi-list {
-      margin: 2px 0 0;
-      padding-left: 18px;
-      color: rgba(245, 245, 247, 0.84);
-      font-size: 12.8px;
-      line-height: 1.5;
-      display: grid;
-      gap: 4px;
-    }
-
-    .step {
-      display: grid;
-      gap: 10px;
-      padding: 16px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--line);
-    }
-    .step-head {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 15px;
-    }
-    .step-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      color: var(--ink);
-      display: grid;
-      place-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      flex: 0 0 auto;
-    }
-    .step p { margin: 0; color: var(--mut); font-size: 13.5px; line-height: 1.48; }
-
+    h1 { margin: 0; font-size: clamp(24px, 5.5vw, 30px); line-height: 1.15; letter-spacing: -.03em; }
+    .lead { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.5; max-width: 360px; }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
-      border: 1px solid transparent;
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 14px 22px;
       font: inherit;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       text-decoration: none;
-      cursor: pointer;
-      transition: transform .12s, background .12s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
       color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
       box-shadow: 0 8px 24px rgba(255,255,255,0.14);
     }
-    .btn-ghost {
-      background: rgba(255,255,255,0.06);
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
-
-    .note {
-      font-size: 12.5px;
-      color: var(--dim);
-      line-height: 1.5;
-      margin: 0;
-    }
+    .btn:active { transform: scale(0.98); }
+    .link { color: var(--mut); font-size: 13px; text-decoration: none; font-weight: 600; }
+    .link:hover { color: var(--ink); }
     footer {
       border-top: 1px solid var(--line);
-      padding: 20px 16px 32px;
+      padding: 18px 16px 28px;
       text-align: center;
       color: var(--dim);
       font-size: 12px;
-      line-height: 1.55;
+      line-height: 1.5;
     }
   </style>
 </head>
@@ -223,7 +137,7 @@
     <header class="nav-bar">
       <a class="brand" href="../">
         <img src="../icon.png" alt="Encore">
-        <span id="brandTitle">Encore</span>
+        <span>Encore</span>
       </a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" class="lang-btn on" data-lang="en">EN</button>
@@ -231,44 +145,16 @@
       </div>
     </header>
 
-    <section class="card">
-      <div class="eyebrow">
-        <span class="dot"></span>
-        <span id="eyebrowText">Recommended: connect to your PC’s Wi-Fi first</span>
-      </div>
-      <h1 id="pageTitle">Install the Android app</h1>
-      <p class="lead" id="pageLead">For the best setup experience, make sure your phone is on the exact same Wi-Fi network as your PC before downloading.</p>
+    <section class="card" id="checkingCard" hidden>
+      <h1 id="checkTitle">Checking for mobile app…</h1>
+      <p class="lead" id="checkLead">If it’s already installed, we’ll take you straight to pairing &amp; login sync.</p>
+    </section>
 
-      <div class="wifi-callout">
-        <b id="wifiWarnTitle">Strongly recommended: stay on the same Wi-Fi as your PC</b>
-        <p id="wifiWarnBody">Downloading over mobile data (4G/5G) or a different Wi-Fi is discouraged:</p>
-        <ul class="wifi-list">
-          <li id="wifiB1"><b>Automatic Google login sync</b> only works on the same local Wi-Fi — your account stays private and never crosses the internet.</li>
-          <li id="wifiB2"><b>Instant 1-tap PC pairing</b> requires both devices on the same Wi-Fi network right after install.</li>
-          <li id="wifiB3">If you’re on mobile data or another network, switch to your PC’s Wi-Fi first before continuing.</li>
-        </ul>
-      </div>
-
-      <div class="step">
-        <div class="step-head">
-          <span class="step-num">1</span>
-          <span id="s1Title">Download &amp; install the APK</span>
-        </div>
-        <p id="s1Desc">Once connected to your PC’s Wi-Fi, tap below to download the Android installer. Open the file and allow installing from your browser if prompted.</p>
-        <a class="btn btn-primary" id="dlApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk">Download Android App (.apk)</a>
-        <p class="note" id="offWifiNote">Not near your PC’s Wi-Fi? You can still download the APK anyway, but PC pairing and automatic Google login won’t work until both devices share the same Wi-Fi.</p>
-      </div>
-
-      <div class="step" id="pairStep" hidden>
-        <div class="step-head">
-          <span class="step-num">2</span>
-          <span id="s2Title">Pair &amp; sync Google login with PC</span>
-        </div>
-        <p id="s2Desc">After installing, tap below (on the same Wi-Fi) to link the app to your PC and transfer your Google session automatically with zero password typing.</p>
-        <button type="button" class="btn btn-ghost" id="pairAppBtn">Open &amp; Pair with PC</button>
-      </div>
-
-      <p class="note" id="privacyNote">Your PC pairing key stays strictly inside your phone’s browser (in the URL fragment) and is never sent to any web server.</p>
+    <section class="card" id="downloadCard">
+      <h1 id="dlTitle">Download Android App</h1>
+      <div class="wifi-banner" id="wifiBanner">Connect to the same Wi-Fi as your PC before downloading so pairing &amp; Google login sync work automatically.</div>
+      <a class="btn" id="dlBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk">Download Android App</a>
+      <a class="link" id="alreadyLink" href="../pair/">Already have the app? Pair &amp; sync login →</a>
     </section>
   </div>
 
@@ -277,9 +163,6 @@
   </footer>
 
   <script>
-    // Parse pairing info from URL fragment (#...) — browsers never send fragments over HTTP.
-    // Cache in sessionStorage (tab-scoped, never sent over network) so Step 2 survives if
-    // Android reloads the browser tab while installing the APK.
     const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : '';
     let pairData = null;
     if (rawHash) {
@@ -296,51 +179,32 @@
     } else {
       try { pairData = JSON.parse(sessionStorage.getItem('encore_install_pair') || 'null'); } catch {}
     }
+
     const brand = pairData && pairData.brand === 'encore' ? 'encore' : 'ytm';
     const host = (pairData && pairData.host) || '';
     const port = (pairData && pairData.port) || '42857';
     const pcName = (pairData && pairData.pcName) || host || 'PC';
     const token = (pairData && pairData.token) || '';
-    const apkFile = brand === 'encore' ? 'Encore.apk' : 'YTM.apk';
-    const apkUrl = `https://github.com/peniddo/encore/releases/latest/download/${apkFile}`;
+    const assetName = brand === 'encore' ? 'Encore.apk' : 'YTM.apk';
+    document.getElementById('dlBtn').href = `https://github.com/peniddo/encore/releases/latest/download/${assetName}`;
 
     const I18N = {
       en: {
-        eyebrow: 'Recommended: connect to your PC’s Wi-Fi first',
-        title: 'Install the Android app',
-        lead: 'For the best setup experience, make sure your phone is on the exact same Wi-Fi network as your PC before downloading.',
-        wifiWarnTitle: 'Strongly recommended: stay on the same Wi-Fi as your PC',
-        wifiWarnBody: 'Downloading over mobile data (4G/5G) or a different Wi-Fi is discouraged:',
-        wifiB1: '<b>Automatic Google login sync</b> only works on the same local Wi-Fi — your account stays private and never crosses the internet.',
-        wifiB2: '<b>Instant 1-tap PC pairing</b> requires both devices on the same Wi-Fi network right after install.',
-        wifiB3: 'If you’re currently on 4G/5G or another network, switch to your PC’s Wi-Fi first before continuing.',
-        s1Title: 'Download & install the APK',
-        s1Desc: `Once connected to your PC’s Wi-Fi, tap below to download ${apkFile}. Open the downloaded file and allow installing from your browser if Android asks.`,
-        dlBtn: `Download ${apkFile}`,
-        offWifiNote: 'On another network? You can still download the APK anyway, but PC pairing and automatic Google login will not work until both devices are on the same Wi-Fi.',
-        s2Title: `Pair & sync Google login with ${pcName}`,
-        s2Desc: 'After installing, tap below (while on the same Wi-Fi) to open the app, connect to your PC, and transfer your Google login automatically.',
-        pairBtn: `Open & Pair with ${pcName}`,
-        privacy: 'Your PC pairing key stays strictly inside your phone’s browser and is never transmitted to any web server.',
+        checkTitle: 'Checking for mobile app…',
+        checkLead: 'If it’s already installed, we’ll take you straight to pairing & login sync.',
+        title: 'Download Android App',
+        wifi: 'Connect to the same Wi-Fi as your PC before downloading so pairing & Google login sync work automatically.',
+        btn: 'Download Android App',
+        already: 'Already have the app? Pair & sync login →',
         disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
       },
       'pt-BR': {
-        eyebrow: 'Recomendado: conecte-se ao Wi-Fi do seu PC primeiro',
-        title: 'Instale o app Android',
-        lead: 'Para a melhor experiência, conecte o celular exatamente no mesmo Wi-Fi do seu PC antes de baixar.',
-        wifiWarnTitle: 'Fortemente recomendado: use o mesmo Wi-Fi do seu PC',
-        wifiWarnBody: 'Baixar pelos dados móveis (4G/5G) ou em outro Wi-Fi não é recomendado:',
-        wifiB1: '<b>Login Google automático</b> só funciona no mesmo Wi-Fi local — sua conta continua privada e nunca trafega pela internet.',
-        wifiB2: '<b>Pareamento instantâneo com o PC</b> exige os dois dispositivos no mesmo Wi-Fi logo após a instalação.',
-        wifiB3: 'Se estiver no 4G/5G ou em outra rede, mude para o Wi-Fi do seu PC antes de continuar.',
-        s1Title: 'Baixe e instale o APK',
-        s1Desc: `Com o celular no mesmo Wi-Fi do PC, toque abaixo para baixar o ${apkFile}. Abra o arquivo baixado e permita instalar pelo navegador se o Android pedir.`,
-        dlBtn: `Baixar ${apkFile}`,
-        offWifiNote: 'Em outra rede? Você ainda pode baixar o APK mesmo assim, mas o pareamento com o PC e o login automático não funcionarão até ambos estarem no mesmo Wi-Fi.',
-        s2Title: `Parear e sincronizar login com ${pcName}`,
-        s2Desc: 'Depois de instalar, toque abaixo (no mesmo Wi-Fi) para abrir o app, conectar ao PC e transferir seu login Google automaticamente.',
-        pairBtn: `Abrir e parear com ${pcName}`,
-        privacy: 'Sua chave de pareamento fica apenas no navegador do celular e nunca é enviada a nenhum servidor.',
+        checkTitle: 'Verificando se o app está instalado…',
+        checkLead: 'Se já estiver instalado, vamos direto para o pareamento e login.',
+        title: 'Baixar app Android',
+        wifi: 'Conecte-se ao mesmo Wi-Fi do seu PC antes de baixar para o pareamento e o login Google funcionarem automaticamente.',
+        btn: 'Baixar app Android',
+        already: 'Já tem o app? Parear e sincronizar login →',
         disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
       },
     };
@@ -354,31 +218,16 @@
     })();
 
     const $ = (id) => document.getElementById(id);
-    $('dlApkBtn').href = apkUrl;
-    if (host && token) {
-      $('pairStep').hidden = false;
-    }
-
     function render() {
       const d = I18N[lang] || I18N.en;
       document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
-      $('eyebrowText').textContent = d.eyebrow;
-      $('pageTitle').textContent = d.title;
-      $('pageLead').textContent = d.lead;
-      $('wifiWarnTitle').textContent = d.wifiWarnTitle;
-      $('wifiWarnBody').textContent = d.wifiWarnBody;
-      $('wifiB1').innerHTML = d.wifiB1;
-      $('wifiB2').innerHTML = d.wifiB2;
-      $('wifiB3').textContent = d.wifiB3;
-      $('s1Title').textContent = d.s1Title;
-      $('s1Desc').textContent = d.s1Desc;
-      $('dlApkBtn').textContent = d.dlBtn;
-      $('offWifiNote').textContent = d.offWifiNote;
-      $('s2Title').textContent = d.s2Title;
-      $('s2Desc').textContent = d.s2Desc;
-      $('pairAppBtn').textContent = d.pairBtn;
-      $('privacyNote').textContent = d.privacy;
+      $('checkTitle').textContent = d.checkTitle;
+      $('checkLead').textContent = d.checkLead;
+      $('dlTitle').textContent = d.title;
+      $('wifiBanner').textContent = d.wifi;
+      $('dlBtn').textContent = d.btn;
+      $('alreadyLink').textContent = d.already;
       $('disclaimer').textContent = d.disclaimer;
     }
 
@@ -390,12 +239,36 @@
       }),
     );
 
-    $('pairAppBtn').addEventListener('click', () => {
-      if (!host || !token) return;
-      location.href = `encoreremote://pair?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(pcName)}`;
-    });
-
     render();
+
+    // If opened from the PC QR code, detect whether the mobile app is already installed.
+    // Installed users are redirected straight to the dedicated Pair & Sync page.
+    if (host && token && rawHash) {
+      $('downloadCard').hidden = true;
+      $('checkingCard').hidden = false;
+      let detected = false;
+      const onFound = () => {
+        detected = true;
+        location.replace('../pair/');
+      };
+      const onVis = () => { if (document.hidden) onFound(); };
+      document.addEventListener('visibilitychange', onVis);
+      window.addEventListener('blur', onFound, { once: true });
+      window.addEventListener('pagehide', onFound, { once: true });
+
+      const probeUri = `encoreremote://pair?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(pcName)}`;
+      try {
+        location.href = probeUri;
+      } catch {}
+
+      setTimeout(() => {
+        document.removeEventListener('visibilitychange', onVis);
+        if (!detected && !document.hidden) {
+          $('checkingCard').hidden = true;
+          $('downloadCard').hidden = false;
+        }
+      }, 1250);
+    }
   </script>
 </body>
 </html>
