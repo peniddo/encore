@@ -100,40 +100,40 @@
       color: transparent;
     }
     .lead { margin: 0; color: var(--mut); font-size: 17px; line-height: 1.58; max-width: 640px; }
-    .cta-stack { display: grid; gap: 14px; justify-items: center; width: 100%; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
+    .cta-stack { display: grid; gap: 12px; justify-items: center; width: 100%; }
+    .cta-row { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       border-radius: 999px;
-      padding: 15px 30px;
+      padding: 16px 34px;
       font-weight: 800;
-      font-size: 15.5px;
+      font-size: 16px;
       text-decoration: none;
       color: #060608;
       background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
-      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.16);
       transition: transform .14s, box-shadow .14s;
     }
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 255, 255, 0.22); }
-    .btn-sec {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 255, 255, 0.24); }
+    .btn-apk-subtle {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
       border-radius: 999px;
-      padding: 13px 22px;
-      font-weight: 700;
-      font-size: 14px;
-      text-decoration: none;
-      color: var(--ink);
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--line-strong);
-      transition: background .15s, transform .14s;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255,255,255,0.22);
+      transition: color .15s, background .15s;
     }
-    .btn-sec:hover { background: rgba(255,255,255,0.11); transform: translateY(-1px); }
+    .btn-apk-subtle:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
     .pc-first-tip {
       font-size: 13px;
       line-height: 1.5;
@@ -142,9 +142,62 @@
       border-radius: 14px;
       background: rgba(255,255,255,0.035);
       border: 1px solid var(--line);
-      max-width: 720px;
+      max-width: 700px;
     }
     .pc-first-tip b { color: var(--ink); }
+
+    /* PC-First Modal when clicking Android APK */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop[hidden] { display: none; }
+    .modal-card {
+      width: min(460px, 100%);
+      background: #111117;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.85);
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .modal-x {
+      border: 0;
+      background: rgba(255,255,255,0.07);
+      color: var(--mut);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex: none;
+    }
+    .modal-x:hover { color: var(--ink); background: rgba(255,255,255,0.14); }
+    .modal-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--mut); }
+    .modal-list { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 13.5px; color: var(--mut); line-height: 1.45; }
+    .modal-list b { color: var(--ink); }
+    .modal-acts { display: grid; gap: 10px; justify-items: center; margin-top: 4px; }
+    .modal-acts .btn-primary { width: 100%; }
+    .modal-anyway {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dim);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 4px 8px;
+    }
+    .modal-anyway:hover { color: var(--mut); }
 
     /* Real PC App Screenshot Showcase */
     .preview-frame {
@@ -228,7 +281,7 @@
         <div class="cta-stack">
           <div class="cta-row">
             <a class="btn-primary" id="primaryWin" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows" data-t="hero.dlWin">Download for Windows</a>
-            <a class="btn-sec" id="primaryApk" href="https://github.com/peniddo/encore/releases/latest/download/Encore.apk" data-umami-event="download-android" data-t="hero.dlApk">Download Android APK</a>
+            <button type="button" class="btn-apk-subtle" id="openApkModalBtn" data-t="hero.dlApk">Or download Android APK directly</button>
           </div>
           <div class="pc-first-tip" data-t="hero.tip">
             <b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.
@@ -296,6 +349,25 @@
     <a href="./privacy/" data-t="nav.privacy">Privacy</a>
   </footer>
 
+  <div class="modal-backdrop" id="apkModal" hidden role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="apkModalTitle" data-t="m.title">Download the Windows PC app first</h2>
+        <button type="button" class="modal-x" id="apkModalClose" aria-label="Close">×</button>
+      </div>
+      <p data-t="m.lead">We strongly recommend installing Encore on your Windows PC first and getting the Android app from inside it:</p>
+      <ul class="modal-list">
+        <li data-t="m.b1"><b>Automatic Google login:</b> scan the PC QR code to transfer your session securely over Wi-Fi without typing your password on your phone.</li>
+        <li data-t="m.b2"><b>Instant PC pairing:</b> your phone connects to control your PC over Wi-Fi right away — zero manual setup.</li>
+        <li data-t="m.b3"><b>Always in sync:</b> host Jams from PC and receive 1-tap updates directly over Wi-Fi.</li>
+      </ul>
+      <div class="modal-acts">
+        <a class="btn-primary" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows" data-t="m.pcBtn">Download for Windows (Recommended)</a>
+        <a class="modal-anyway" id="apkDirectLink" href="https://github.com/peniddo/encore/releases/latest/download/Encore.apk" data-umami-event="download-android" data-t="m.apkAnyway">Download Android APK anyway</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       var T = {
@@ -308,7 +380,14 @@
           'hero.title': 'YouTube Music for PC & Phone — the way Spotify works.',
           'hero.lead': "An independent, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.",
           'hero.dlWin': 'Download for Windows',
-          'hero.dlApk': 'Download Android APK',
+          'hero.dlApk': 'Or download Android APK directly',
+          'm.title': 'Download the Windows PC app first',
+          'm.lead': 'We strongly recommend installing Encore on your Windows PC first and getting the Android app from inside it:',
+          'm.b1': '<b>Automatic Google login:</b> scan the PC QR code to transfer your session securely over Wi-Fi without typing your password on your phone.',
+          'm.b2': '<b>Instant PC pairing:</b> your phone connects to control your PC over Wi-Fi right away — zero manual setup.',
+          'm.b3': '<b>Always in sync:</b> host Jams from PC and receive 1-tap updates directly over Wi-Fi.',
+          'm.pcBtn': 'Download for Windows (Recommended)',
+          'm.apkAnyway': 'Download Android APK anyway',
           'hero.tip': '<b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.',
           'feat.heading': 'Built to feel effortless.',
           'feat.sub': 'Everything people love about Spotify Connect, Jam, and native desktop music apps — powered by your YouTube Music library, with automatic updates on Windows and Android.',
@@ -338,7 +417,14 @@
           'hero.title': 'YouTube Music para PC e Celular — do jeito que o Spotify funciona.',
           'hero.lead': 'Um player independente e nativo para Windows integrado ao aplicativo de celular. Controle o som do seu PC pelo sofá, crie sessões Jam ao vivo com amigos e mostre o que está ouvindo no Discord.',
           'hero.dlWin': 'Baixar para Windows',
-          'hero.dlApk': 'Baixar APK Android',
+          'hero.dlApk': 'Ou baixar APK Android diretamente',
+          'm.title': 'Baixe o app de Windows primeiro',
+          'm.lead': 'Recomendamos fortemente instalar o Encore no seu PC Windows primeiro e baixar o app Android por lá:',
+          'm.b1': '<b>Login Google automático:</b> escaneie o QR code no PC para transferir sua conta pelo Wi-Fi sem digitar senha no celular.',
+          'm.b2': '<b>Pareamento instantâneo:</b> o celular já conecta para controlar o PC pelo Wi-Fi sem precisar configurar nada.',
+          'm.b3': '<b>Sempre sincronizado:</b> crie sessões Jam no PC e receba atualizações com 1 toque pelo Wi-Fi.',
+          'm.pcBtn': 'Baixar para Windows (Recomendado)',
+          'm.apkAnyway': 'Baixar APK Android mesmo assim',
           'hero.tip': '<b>Melhor forma de instalar no celular:</b> Instale o Encore no Windows primeiro, abra <b>Controle no celular</b> e escaneie o QR code — o celular instala o app, sincroniza seu login Google pelo Wi-Fi e recebe atualizações com 1 toque.',
           'feat.heading': 'Feito para ser simples.',
           'feat.sub': 'Tudo o que você gosta no Spotify Connect, Jam e apps de música para desktop — usando sua biblioteca do YouTube Music, com atualizações automáticas no Windows e Android.',
@@ -367,7 +453,7 @@
         document.querySelectorAll('[data-t]').forEach(function (el) {
           var k = el.getAttribute('data-t');
           if (!dict[k]) return;
-          if (k === 'hero.tip') el.innerHTML = dict[k];
+          if (k === 'hero.tip' || k === 'm.b1' || k === 'm.b2' || k === 'm.b3') el.innerHTML = dict[k];
           else el.textContent = dict[k];
         });
         document.querySelectorAll('.lang-btn').forEach(function (b) {
@@ -385,6 +471,20 @@
         var saved = localStorage.getItem('encore_site_lang');
         if (saved === 'pt-BR') setSiteLang('pt-BR');
       } catch (e) {}
+
+      var apkModal = document.getElementById('apkModal');
+      document.getElementById('openApkModalBtn').addEventListener('click', function () {
+        apkModal.hidden = false;
+      });
+      document.getElementById('apkModalClose').addEventListener('click', function () {
+        apkModal.hidden = true;
+      });
+      apkModal.addEventListener('click', function (e) {
+        if (e.target === apkModal) apkModal.hidden = true;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !apkModal.hidden) apkModal.hidden = true;
+      });
 
       fetch('https://api.github.com/repos/peniddo/encore/releases')
         .then(function (r) { return r.json(); })
