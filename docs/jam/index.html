@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#62d89f">
+  <title>Join my Encore Jam — Queue songs together live</title>
+  <meta name="description" content="Search YouTube Music and add tracks straight to the host's Up next queue from any network — no login required.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/jam/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/jam/">
+  <meta property="og:title" content="Join my Encore Jam — Queue songs together live">
+  <meta property="og:description" content="Search YouTube Music and add tracks straight to the host's Up next queue from any network — no login required.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-jam.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-jam.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore Jam live collaborative queue preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Join my Encore Jam — Queue songs together live">
+  <meta name="twitter:description" content="Search YouTube Music and add tracks straight to the host's Up next queue from any network — no login required.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-jam.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore Jam live collaborative queue preview">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.78);
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+      --warn: #f0b85a;
+      --bad: #ff6b72;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .wrap {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px max(48px, env(safe-area-inset-bottom));
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 16px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--champagne);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mut); }
+    .dot.ok { background: var(--good); box-shadow: 0 0 8px var(--good); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .lead { margin: 0; color: var(--mut); font-size: 14.5px; line-height: 1.5; }
+    .code-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      padding: 8px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      width: fit-content;
+    }
+
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--mut); letter-spacing: .02em; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+      outline: none;
+    }
+    .input:focus { border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.09); }
+    .input.code-in {
+      text-transform: uppercase;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      font-size: 17px;
+    }
+
+    .btn-row { display: grid; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .12s, opacity .12s, background .12s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      color: #060608;
+      box-shadow: 0 8px 24px rgba(255,255,255,0.14);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .btn-danger {
+      background: rgba(255, 107, 114, 0.14);
+      border-color: rgba(255, 107, 114, 0.35);
+      color: #ff9ba0;
+    }
+    .btn-sm { padding: 8px 14px; font-size: 12.5px; width: auto; }
+    .err { color: var(--bad); font-size: 13px; margin: 0; min-height: 18px; }
+    .muted { color: var(--mut); font-size: 13px; }
+    .divider { height: 1px; background: var(--line); }
+
+    /* Live Jam Room UI */
+    .room-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .room-meta { display: grid; gap: 3px; }
+    .room-meta b { font-size: 16px; }
+    .room-meta small { color: var(--mut); font-size: 12.5px; }
+
+    .now-card {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+    }
+    .now-art {
+      width: 76px;
+      height: 76px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.06);
+    }
+    .now-info { min-width: 0; display: grid; gap: 4px; }
+    .now-title { font-weight: 800; font-size: 15.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .now-artist { color: var(--mut); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .prog-wrap { display: grid; gap: 5px; margin-top: 4px; }
+    .prog-track { height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); overflow: hidden; }
+    .prog-fill { height: 100%; width: 0%; background: #fff; border-radius: 999px; transition: width .25s linear; }
+    .prog-times { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+    .ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .ctrl-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .ctrl-btn.play { width: 52px; height: 52px; background: #fff; color: #060608; border-color: #fff; }
+    .ctrl-btn:active { transform: scale(0.94); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255,255,255,0.05);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tab-btn.on { background: var(--ink); color: #060608; }
+
+    .search-form { display: flex; gap: 8px; }
+    .search-form .input { flex: 1; }
+    .search-form .btn { width: auto; padding: 0 18px; }
+
+    .track-list { display: grid; gap: 8px; }
+    .track-row {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) auto;
+      gap: 11px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .track-row.cur {
+      background: rgba(232, 220, 200, 0.11);
+      border-color: rgba(232, 220, 200, 0.3);
+    }
+    .track-art {
+      width: 48px;
+      height: 48px;
+      border-radius: 9px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.08);
+    }
+    .track-meta { min-width: 0; display: grid; gap: 2px; }
+    .track-title { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { color: var(--mut); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .contrib-pill {
+      display: inline-block;
+      margin-top: 2px;
+      width: fit-content;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 220, 200, 0.16);
+      color: var(--champagne);
+    }
+    .track-acts { display: flex; gap: 6px; align-items: center; }
+    .add-btn {
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.08);
+      color: var(--ink);
+      font: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .add-btn.pri { background: #fff; color: #060608; border-color: #fff; }
+    .add-btn:disabled { opacity: 0.45; }
+
+    .promo-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--line);
+    }
+    .promo-strip p { margin: 0; font-size: 13px; color: var(--mut); line-height: 1.45; }
+    .promo-strip b { color: var(--ink); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 16px 32px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    footer a { color: var(--mut); text-decoration: none; }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 24, 30, 0.96);
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 999;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px 14px; border-radius: 18px; }
+      .now-card { grid-template-columns: 62px minmax(0, 1fr); gap: 11px; padding: 11px; }
+      .now-art { width: 62px; height: 62px; }
+      .search-form .input { min-height: 44px; font-size: 15px; }
+      .search-form .btn { min-height: 44px; padding: 0 16px; }
+      .track-row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+      .track-art { width: 44px; height: 44px; }
+      .track-acts { grid-column: 1 / -1; justify-content: flex-end; }
+      .add-btn { padding: 8px 13px; font-size: 12px; }
+      .promo-strip .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore Jam</span>
+      </a>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- LOBBY / JOIN CARD -->
+    <section class="card" id="lobbyView">
+      <div class="eyebrow">
+        <span class="dot" id="lobbyDot"></span>
+        <span id="lobbyStatus">Checking Jam session…</span>
+      </div>
+      <h1 id="lobbyTitle">Join a live Jam session</h1>
+      <p class="lead" id="lobbySub">Search YouTube Music and queue songs directly on the host’s PC from any network — no Google login needed.</p>
+
+      <div id="codeBadgeWrap" hidden>
+        <div class="code-badge" id="codeBadge">------</div>
+      </div>
+
+      <div class="field" id="manualCodeField">
+        <label for="codeInput" id="codeLabel">6-character Jam code</label>
+        <div style="display:flex;gap:8px;">
+          <input id="codeInput" class="input code-in" type="text" maxlength="6" placeholder="ABC123" autocomplete="off">
+          <button type="button" class="btn btn-ghost btn-sm" id="checkCodeBtn">Check</button>
+        </div>
+      </div>
+
+      <div class="field" id="nickField">
+        <label for="nickInput" id="nickLabel">Your nickname</label>
+        <input id="nickInput" class="input" type="text" maxlength="24" placeholder="e.g. Alex">
+      </div>
+
+      <p class="err" id="lobbyErr"></p>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" id="joinWebBtn">Join Jam right now</button>
+        <button type="button" class="btn btn-ghost" id="openAppBtn" hidden>Open in Android App</button>
+        <a class="btn btn-ghost" id="downloadApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk" hidden>Download Android App</a>
+      </div>
+    </section>
+
+    <!-- LIVE JAM ROOM -->
+    <section class="card" id="roomView" hidden>
+      <div class="room-head">
+        <div class="room-meta">
+          <b id="roomTitle">Host’s Jam</b>
+          <small id="roomSub">Connected</small>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" id="leaveBtn">Leave</button>
+      </div>
+
+      <div class="now-card">
+        <img id="nowArt" class="now-art" alt="">
+        <div class="now-info">
+          <div class="now-title" id="nowTitle">Nothing playing</div>
+          <div class="now-artist" id="nowArtist">—</div>
+          <div class="prog-wrap">
+            <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+            <div class="prog-times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-bar" id="ctrlBar" hidden>
+        <button type="button" class="ctrl-btn" id="btnPrev" aria-label="Previous">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button type="button" class="ctrl-btn play" id="btnPlay" aria-label="Play / Pause">
+          <svg id="playSvg" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg>
+        </button>
+        <button type="button" class="ctrl-btn" id="btnNext" aria-label="Next">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn on" id="tabSearch" role="tab" aria-selected="true">Add songs</button>
+        <button type="button" class="tab-btn" id="tabQueue" role="tab" aria-selected="false">Up next</button>
+      </div>
+
+      <div id="paneSearch" style="display:grid;gap:12px;">
+        <form class="search-form" id="searchForm">
+          <input id="searchInput" class="input" type="search" placeholder="Search YouTube Music…" autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm" id="searchSubmit">Search</button>
+        </form>
+        <div class="track-list" id="searchResults">
+          <p class="muted" id="searchHint">Search any song or artist to add it straight to the host’s Up next queue.</p>
+        </div>
+      </div>
+
+      <div id="paneQueue" hidden style="display:grid;gap:10px;">
+        <div class="track-list" id="queueList">
+          <p class="muted">Loading queue…</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="promo-strip">
+      <p id="promoText"><b>Want to host your own Jams?</b> Download Encore for Windows PC — includes Phone Remote, Discord Rich Presence, and 1-click Android pairing.</p>
+      <a class="btn btn-ghost btn-sm" href="../" id="promoBtn">Get Encore for PC</a>
+    </div>
+  </main>
+
+  <footer>
+    <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Filled automatically after deploying encore-jam-relay to Cloudflare Workers.
+    const JAM_RELAY_HTTP = 'https://encore-jam-relay.peniddo.workers.dev';
+    const RELAY_WS = JAM_RELAY_HTTP ? JAM_RELAY_HTTP.replace(/^http(s?):\/\//i, 'ws$1://').replace(/\/+$/, '') : '';
+    const IS_ANDROID = /Android/i.test(navigator.userAgent);
+
+    const I18N = {
+      en: {
+        checking: 'Checking Jam session…',
+        enterCode: 'Enter a Jam code to join',
+        liveOne: 'Live · 1 guest joined',
+        liveMany: 'Live · {n} guests joined',
+        liveZero: 'Live · Ready to join',
+        notActive: 'Session ended or invalid code',
+        relayUnset: 'Cloud Jam relay not configured yet',
+        joinHost: 'Join {host}’s Jam',
+        lobbyDefaultTitle: 'Join a live Jam session',
+        lobbySub: 'Search YouTube Music and queue songs directly on the host’s PC from any network — no Google login needed.',
+        codeLabel: '6-character Jam code',
+        check: 'Check',
+        nickLabel: 'Your nickname',
+        nickPh: 'e.g. Alex',
+        joinWeb: 'Join Jam right now',
+        openApp: 'Open in Android App',
+        dlApk: 'Download Android App',
+        errCode: 'Enter a valid 6-character Jam code.',
+        errNick: 'Pick a nickname so everyone knows who queued each song.',
+        errNotActive: 'That Jam session is no longer active. Ask the host for a fresh code.',
+        connecting: 'Connecting to Jam…',
+        connectedAs: 'Connected as {nick}',
+        leave: 'Leave',
+        nothing: 'Nothing playing',
+        tabSearch: 'Add songs',
+        tabQueue: 'Up next',
+        searchPh: 'Search YouTube Music…',
+        searchBtn: 'Search',
+        searchHint: 'Search any song or artist to add it straight to the host’s Up next queue.',
+        searching: 'Searching…',
+        noResults: 'No songs found.',
+        playNext: '+ Next',
+        addEnd: '+ Queue',
+        addedNext: 'Added to play next!',
+        addedEnd: 'Added to queue!',
+        addedBy: 'Added by {name}',
+        queueEmpty: 'Queue is empty.',
+        leftJam: 'Left Jam session',
+        jamEnded: 'Jam session ended by host',
+        waitingApproval: 'Waiting for {host} to approve…',
+        reqDeclined: 'Join request was declined by host',
+        reconnecting: 'Reconnecting…',
+        promoHtml: '<b>Want to host your own Jams?</b> Download Encore for Windows PC — includes Phone Remote, Discord Rich Presence, and 1-click Android pairing.',
+        promoBtn: 'Get Encore for PC',
+        disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
+      },
+      'pt-BR': {
+        checking: 'Verificando sessão Jam…',
+        enterCode: 'Digite um código Jam para entrar',
+        liveOne: 'Ao vivo · 1 convidado',
+        liveMany: 'Ao vivo · {n} convidados',
+        liveZero: 'Ao vivo · Pronto para entrar',
+        notActive: 'Sessão encerrada ou código inválido',
+        relayUnset: 'Servidor Cloud Jam ainda não configurado',
+        joinHost: 'Entrar no Jam de {host}',
+        lobbyDefaultTitle: 'Entrar em uma sessão Jam',
+        lobbySub: 'Busque no YouTube Music e adicione músicas direto na fila do PC do anfitrião de qualquer rede — sem precisar fazer login.',
+        codeLabel: 'Código Jam de 6 caracteres',
+        check: 'Verificar',
+        nickLabel: 'Seu apelido',
+        nickPh: 'ex.: Alex',
+        joinWeb: 'Entrar no Jam agora',
+        openApp: 'Abrir no app Android',
+        dlApk: 'Baixar app Android',
+        errCode: 'Digite um código Jam válido de 6 caracteres.',
+        errNick: 'Escolha um apelido para todos saberem quem adicionou cada música.',
+        errNotActive: 'Essa sessão Jam não está mais ativa. Peça um novo código ao anfitrião.',
+        connecting: 'Conectando ao Jam…',
+        connectedAs: 'Conectado como {nick}',
+        leave: 'Sair',
+        nothing: 'Nada tocando',
+        tabSearch: 'Adicionar músicas',
+        tabQueue: 'A seguir',
+        searchPh: 'Buscar no YouTube Music…',
+        searchBtn: 'Buscar',
+        searchHint: 'Busque qualquer música ou artista para adicionar direto na fila do anfitrião.',
+        searching: 'Buscando…',
+        noResults: 'Nenhuma música encontrada.',
+        playNext: '+ Próx.',
+        addEnd: '+ Fila',
+        addedNext: 'Adicionada como próxima!',
+        addedEnd: 'Adicionada à fila!',
+        addedBy: 'Adicionada por {name}',
+        queueEmpty: 'A fila está vazia.',
+        leftJam: 'Você saiu do Jam',
+        jamEnded: 'O anfitrião encerrou o Jam',
+        waitingApproval: 'Aguardando {host} aprovar…',
+        reqDeclined: 'O anfitrião recusou o pedido para entrar',
+        reconnecting: 'Reconectando…',
+        promoHtml: '<b>Quer criar seus próprios Jams?</b> Baixe o Encore para Windows PC — inclui controle pelo celular, Discord Rich Presence e pareamento em 1 clique.',
+        promoBtn: 'Baixar Encore para PC',
+        disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
+      },
+    };
+
+    let lang = (() => {
+      try {
+        const saved = localStorage.getItem('encore_site_lang');
+        if (saved === 'en' || saved === 'pt-BR') return saved;
+      } catch {}
+      return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+    })();
+
+    const tr = (k, vars) => {
+      let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+      if (vars) for (const [vk, vv] of Object.entries(vars)) s = s.split('{' + vk + '}').join(String(vv));
+      return s;
+    };
+
+    const $ = (id) => document.getElementById(id);
+    let toastTimer = null;
+    function toast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function fmtTime(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const s = Math.floor(sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    }
+
+    const params = new URLSearchParams(location.search);
+    let activeCode = (params.get('c') || params.get('code') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+    let roomInfo = null;
+    let deepLinkTried = false;
+    let ws = null;
+    let pingTimer = null;
+    let reconnectTimer = null;
+    let reqCounter = 1;
+    const pendingReqs = new Map();
+    let curNickname = '';
+    let curHostName = 'PC';
+    let guestControls = true;
+    let contributors = {};
+    let curState = null;
+    let stateAnchorPos = 0;
+    let stateAnchorAt = 0;
+    let activeTab = 'search';
+
+    try {
+      const savedNick = localStorage.getItem('encore_jam_nick') || '';
+      if (savedNick) $('nickInput').value = savedNick;
+    } catch {}
+
+    function applyLangUi() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+      $('lobbySub').textContent = tr('lobbySub');
+      $('codeLabel').textContent = tr('codeLabel');
+      $('checkCodeBtn').textContent = tr('check');
+      $('nickLabel').textContent = tr('nickLabel');
+      $('nickInput').placeholder = tr('nickPh');
+      $('joinWebBtn').textContent = tr('joinWeb');
+      $('openAppBtn').textContent = tr('openApp');
+      $('downloadApkBtn').textContent = tr('dlApk');
+      $('leaveBtn').textContent = tr('leave');
+      $('tabSearch').textContent = tr('tabSearch');
+      $('tabQueue').textContent = tr('tabQueue');
+      $('searchInput').placeholder = tr('searchPh');
+      $('searchSubmit').textContent = tr('searchBtn');
+      const sh = $('searchHint');
+      if (sh) sh.textContent = tr('searchHint');
+      $('promoText').innerHTML = tr('promoHtml');
+      $('promoBtn').textContent = tr('promoBtn');
+      $('disclaimer').textContent = tr('disclaimer');
+      renderLobbyInfo();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+        try { localStorage.setItem('encore_site_lang', lang); } catch {}
+        applyLangUi();
+      }),
+    );
+
+    function triggerAndroidDeepLink(code, hostName, hostAccountHash) {
+      const uri = `encoreremote://jam?relay=1&code=${encodeURIComponent(code)}&hostName=${encodeURIComponent(hostName || 'PC')}${hostAccountHash ? `&hostHash=${encodeURIComponent(hostAccountHash)}` : ''}`;
+      try {
+        const iframe = document.createElement('iframe');
+        iframe.style.display = 'none';
+        iframe.src = uri;
+        document.body.appendChild(iframe);
+        setTimeout(() => iframe.remove(), 1200);
+      } catch {}
+      location.href = uri;
+    }
+
+    function renderLobbyInfo() {
+      if (!JAM_RELAY_HTTP) {
+        $('lobbyDot').className = 'dot warn';
+        $('lobbyStatus').textContent = tr('relayUnset');
+        $('lobbyTitle').textContent = tr('lobbyDefaultTitle');
+        $('joinWebBtn').disabled = true;
+        return;
+      }
+      if (!activeCode) {
+        $('lobbyDot').className = 'dot';
+        $('lobbyStatus').textContent = tr('enterCode');
+        $('lobbyTitle').textContent = tr('lobbyDefaultTitle');
+        $('codeBadgeWrap').hidden = true;
+        $('manualCodeField').hidden = false;
+        $('openAppBtn').hidden = true;
+        $('downloadApkBtn').hidden = !IS_ANDROID;
+        $('joinWebBtn').disabled = false;
+        return;
+      }
+      $('codeBadge').textContent = activeCode;
+      $('codeBadgeWrap').hidden = false;
+      $('codeInput').value = activeCode;
+      if (!roomInfo) {
+        $('lobbyDot').className = 'dot warn';
+        $('lobbyStatus').textContent = tr('checking');
+        return;
+      }
+      if (roomInfo.active) {
+        $('lobbyDot').className = 'dot ok';
+        const n = Number(roomInfo.participantCount || 0);
+        $('lobbyStatus').textContent = n === 0 ? tr('liveZero') : n === 1 ? tr('liveOne') : tr('liveMany', { n });
+        $('lobbyTitle').textContent = tr('joinHost', { host: roomInfo.hostName || 'PC' });
+        $('manualCodeField').hidden = Boolean(params.get('c') || params.get('code'));
+        $('joinWebBtn').disabled = false;
+        $('openAppBtn').hidden = !IS_ANDROID;
+        $('downloadApkBtn').hidden = !IS_ANDROID;
+        $('lobbyErr').textContent = '';
+      } else {
+        $('lobbyDot').className = 'dot bad';
+        $('lobbyStatus').textContent = tr('notActive');
+        $('lobbyTitle').textContent = tr('lobbyDefaultTitle');
+        $('manualCodeField').hidden = false;
+        $('openAppBtn').hidden = true;
+        $('downloadApkBtn').hidden = !IS_ANDROID;
+        $('joinWebBtn').disabled = true;
+        $('lobbyErr').textContent = tr('errNotActive');
+      }
+    }
+
+    async function checkRoom(code, autoOpenApp = false) {
+      activeCode = (code || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      roomInfo = null;
+      renderLobbyInfo();
+      if (!activeCode || !JAM_RELAY_HTTP) return;
+      try {
+        const res = await fetch(`${JAM_RELAY_HTTP.replace(/\/+$/, '')}/api/jam-info?code=${encodeURIComponent(activeCode)}`, { cache: 'no-store' });
+        const data = await res.json();
+        roomInfo = data;
+        renderLobbyInfo();
+        if (autoOpenApp && IS_ANDROID && data.active && !deepLinkTried) {
+          deepLinkTried = true;
+          triggerAndroidDeepLink(activeCode, data.hostName || 'PC', data.hostAccountHash || '');
+        }
+      } catch {
+        roomInfo = { active: false };
+        renderLobbyInfo();
+      }
+    }
+
+    $('checkCodeBtn').addEventListener('click', () => {
+      const c = $('codeInput').value.trim().toUpperCase();
+      if (c.length !== 6) {
+        $('lobbyErr').textContent = tr('errCode');
+        return;
+      }
+      $('lobbyErr').textContent = '';
+      checkRoom(c, false);
+    });
+
+    $('openAppBtn').addEventListener('click', () => {
+      if (!activeCode) return;
+      triggerAndroidDeepLink(activeCode, roomInfo?.hostName || 'PC', roomInfo?.hostAccountHash || '');
+    });
+
+    function rpc(payload) {
+      return new Promise((resolve, reject) => {
+        if (!ws || ws.readyState !== WebSocket.OPEN) return reject(new Error('Not connected'));
+        const reqId = `w${reqCounter++}`;
+        const timer = setTimeout(() => {
+          pendingReqs.delete(reqId);
+          reject(new Error('Request timed out'));
+        }, 15000);
+        pendingReqs.set(reqId, { resolve, reject, timer });
+        ws.send(JSON.stringify({ ...payload, reqId }));
+      });
+    }
+
+    function sendCmd(command) {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      ws.send(JSON.stringify({ type: 'command', command }));
+    }
+
+    function renderNowPlaying() {
+      const t = curState && curState.track;
+      $('nowTitle').textContent = (t && t.title) || tr('nothing');
+      $('nowArtist').textContent = t ? [t.artist, t.album].filter(Boolean).join(' · ') : '—';
+      if (t && t.artwork) $('nowArt').src = t.artwork;
+      else $('nowArt').removeAttribute('src');
+      const playing = curState && (curState.status === 'playing' || curState.status === 'buffering');
+      $('playSvg').innerHTML = playing
+        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+        : '<path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/>';
+      $('ctrlBar').hidden = !guestControls;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const dur = (curState && curState.duration) || 0;
+      let pos = stateAnchorPos;
+      if (curState && curState.status === 'playing' && stateAnchorAt > 0) {
+        pos += ((performance.now() - stateAnchorAt) / 1000) * (curState.playbackRate || 1);
+      }
+      if (dur > 0) pos = Math.min(dur, Math.max(0, pos));
+      $('tCur').textContent = fmtTime(pos);
+      $('tDur').textContent = fmtTime(dur);
+      $('progFill').style.width = dur > 0 ? `${Math.min(100, (pos / dur) * 100)}%` : '0%';
+    }
+    setInterval(updateProgress, 500);
+
+    async function loadQueue() {
+      if (!ws || ws.readyState !== WebSocket.OPEN) return;
+      try {
+        const items = await rpc({ type: 'getQueue' });
+        const list = $('queueList');
+        list.innerHTML = '';
+        if (!Array.isArray(items) || !items.length) {
+          list.innerHTML = `<p class="muted">${tr('queueEmpty')}</p>`;
+          return;
+        }
+        for (const item of items) {
+          const row = document.createElement('div');
+          row.className = 'track-row' + (item.current ? ' cur' : '');
+          const img = document.createElement('img');
+          img.className = 'track-art';
+          if (item.artwork) img.src = item.artwork;
+          img.alt = '';
+          const meta = document.createElement('div');
+          meta.className = 'track-meta';
+          const ttl = document.createElement('div');
+          ttl.className = 'track-title';
+          ttl.textContent = item.title || '';
+          const sub = document.createElement('div');
+          sub.className = 'track-sub';
+          sub.textContent = [item.artist, item.duration].filter(Boolean).join(' · ');
+          meta.append(ttl, sub);
+          const who = item.videoId && contributors[item.videoId];
+          if (who) {
+            const pill = document.createElement('span');
+            pill.className = 'contrib-pill';
+            pill.textContent = tr('addedBy', { name: who });
+            meta.append(pill);
+          }
+          const right = document.createElement('div');
+          right.className = 'track-acts';
+          if (item.current) {
+            const dot = document.createElement('span');
+            dot.className = 'dot ok';
+            right.append(dot);
+          }
+          row.append(img, meta, right);
+          list.append(row);
+        }
+      } catch {
+        // Ignore transient fetch errors
+      }
+    }
+
+    function renderSearchResults(page) {
+      const box = $('searchResults');
+      box.innerHTML = '';
+      const tracks = [];
+      const seen = new Set();
+      if (page && Array.isArray(page.sections)) {
+        for (const sec of page.sections) {
+          if (!Array.isArray(sec.items)) continue;
+          for (const it of sec.items) {
+            if (it && it.videoId && !seen.has(it.videoId)) {
+              seen.add(it.videoId);
+              tracks.push(it);
+            }
+          }
+        }
+      }
+      if (!tracks.length) {
+        box.innerHTML = `<p class="muted">${tr('noResults')}</p>`;
+        return;
+      }
+      for (const item of tracks.slice(0, 25)) {
+        const row = document.createElement('div');
+        row.className = 'track-row';
+        const img = document.createElement('img');
+        img.className = 'track-art';
+        if (item.artwork) img.src = item.artwork;
+        img.alt = '';
+        const meta = document.createElement('div');
+        meta.className = 'track-meta';
+        const ttl = document.createElement('div');
+        ttl.className = 'track-title';
+        ttl.textContent = item.title || '';
+        const sub = document.createElement('div');
+        sub.className = 'track-sub';
+        sub.textContent = [item.subtitle, item.duration].filter(Boolean).join(' · ');
+        meta.append(ttl, sub);
+
+        const acts = document.createElement('div');
+        acts.className = 'track-acts';
+        const bNext = document.createElement('button');
+        bNext.type = 'button';
+        bNext.className = 'add-btn pri';
+        bNext.textContent = tr('playNext');
+        bNext.addEventListener('click', async () => {
+          bNext.disabled = true;
+          try {
+            await rpc({ type: 'jamAddTrack', videoId: item.videoId, position: 'next' });
+            toast(tr('addedNext'));
+          } catch (e) {
+            toast(e.message || 'Failed');
+          } finally {
+            setTimeout(() => (bNext.disabled = false), 800);
+          }
+        });
+        const bEnd = document.createElement('button');
+        bEnd.type = 'button';
+        bEnd.className = 'add-btn';
+        bEnd.textContent = tr('addEnd');
+        bEnd.addEventListener('click', async () => {
+          bEnd.disabled = true;
+          try {
+            await rpc({ type: 'jamAddTrack', videoId: item.videoId, position: 'end' });
+            toast(tr('addedEnd'));
+          } catch (e) {
+            toast(e.message || 'Failed');
+          } finally {
+            setTimeout(() => (bEnd.disabled = false), 800);
+          }
+        });
+        acts.append(bNext, bEnd);
+        row.append(img, meta, acts);
+        box.append(row);
+      }
+    }
+
+    function disconnectRoom(reason) {
+      clearTimeout(reconnectTimer);
+      clearInterval(pingTimer);
+      reconnectTimer = null;
+      pingTimer = null;
+      if (ws) {
+        const s = ws;
+        ws = null;
+        try { s.close(1000, 'Left'); } catch {}
+      }
+      for (const [, p] of pendingReqs) {
+        clearTimeout(p.timer);
+        p.reject(new Error('Disconnected'));
+      }
+      pendingReqs.clear();
+      $('roomView').hidden = true;
+      $('lobbyView').hidden = false;
+      if (reason) toast(reason);
+      if (activeCode) checkRoom(activeCode, false);
+    }
+
+    function connectRoom() {
+      if (!RELAY_WS || !activeCode || !curNickname) return;
+      clearTimeout(reconnectTimer);
+      $('lobbyView').hidden = true;
+      $('roomView').hidden = false;
+      $('roomTitle').textContent = `${roomInfo?.hostName || curHostName}’s Jam`;
+      $('roomSub').textContent = tr('connecting');
+
+      const sock = new WebSocket(
+        `${RELAY_WS}/ws?code=${encodeURIComponent(activeCode)}&role=guest&nickname=${encodeURIComponent(curNickname)}`,
+      );
+      ws = sock;
+
+      sock.addEventListener('open', () => {
+        clearInterval(pingTimer);
+        pingTimer = setInterval(() => {
+          if (sock.readyState === WebSocket.OPEN) sock.send('{"type":"ping"}');
+        }, 20000);
+      });
+
+      sock.addEventListener('message', (ev) => {
+        if (ws !== sock) return;
+        let msg;
+        try { msg = JSON.parse(String(ev.data)); } catch { return; }
+        if (msg.type === 'pong') return;
+        if (msg.type === 'jamPending') {
+          $('roomSub').textContent = tr('waitingApproval', { host: msg.hostName || curHostName });
+          return;
+        }
+        if (msg.type === 'hello') {
+          curHostName = msg.hostName || curHostName;
+          guestControls = msg.allowGuestPlaybackControls !== false && msg.guestControls !== false;
+          if (msg.jam && msg.jam.contributors) contributors = msg.jam.contributors;
+          $('roomTitle').textContent = `${curHostName}’s Jam`;
+          $('roomSub').textContent = tr('connectedAs', { nick: curNickname });
+          renderNowPlaying();
+          if (activeTab === 'queue') loadQueue();
+          return;
+        }
+        if (msg.type === 'state' && msg.state) {
+          curState = msg.state;
+          const age = typeof msg.ageMs === 'number' ? msg.ageMs / 1000 : 0;
+          stateAnchorPos = (curState.position || 0) + (curState.status === 'playing' ? age * (curState.playbackRate || 1) : 0);
+          stateAnchorAt = performance.now();
+          renderNowPlaying();
+          return;
+        }
+        if (msg.type === 'jamUpdate' && msg.jam) {
+          guestControls = msg.jam.guestControls !== false;
+          if (msg.jam.contributors) contributors = msg.jam.contributors;
+          renderNowPlaying();
+          if (activeTab === 'queue') loadQueue();
+          return;
+        }
+        if (msg.type === 'queueChanged') {
+          if (activeTab === 'queue') loadQueue();
+          return;
+        }
+        if (msg.type === 'res' && msg.reqId) {
+          const p = pendingReqs.get(msg.reqId);
+          if (!p) return;
+          pendingReqs.delete(msg.reqId);
+          clearTimeout(p.timer);
+          if (msg.ok) p.resolve(msg.data);
+          else p.reject(new Error(msg.error || 'Request failed'));
+        }
+      });
+
+      sock.addEventListener('close', (ev) => {
+        clearInterval(pingTimer);
+        if (ws !== sock) return;
+        ws = null;
+        if (ev.code === 4007) {
+          disconnectRoom(ev.reason || tr('reqDeclined'));
+          return;
+        }
+        if (ev.code === 4003 || ev.code === 4004) {
+          disconnectRoom(ev.reason || tr('jamEnded'));
+          return;
+        }
+        $('roomSub').textContent = tr('reconnecting');
+        reconnectTimer = setTimeout(connectRoom, 1800);
+      });
+    }
+
+    $('joinWebBtn').addEventListener('click', async () => {
+      const typedCode = $('codeInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const code = typedCode || activeCode;
+      if (code.length !== 6) {
+        $('lobbyErr').textContent = tr('errCode');
+        return;
+      }
+      const nick = $('nickInput').value.trim().slice(0, 24);
+      if (!nick) {
+        $('lobbyErr').textContent = tr('errNick');
+        $('nickInput').focus();
+        return;
+      }
+      $('lobbyErr').textContent = '';
+      if (!roomInfo || activeCode !== code) {
+        await checkRoom(code, false);
+      }
+      if (!roomInfo || !roomInfo.active) {
+        $('lobbyErr').textContent = tr('errNotActive');
+        return;
+      }
+      curNickname = nick;
+      try { localStorage.setItem('encore_jam_nick', nick); } catch {}
+      connectRoom();
+    });
+
+    $('leaveBtn').addEventListener('click', () => disconnectRoom(tr('leftJam')));
+    $('btnPrev').addEventListener('click', () => sendCmd('prev'));
+    $('btnPlay').addEventListener('click', () => sendCmd('toggle'));
+    $('btnNext').addEventListener('click', () => sendCmd('next'));
+
+    $('tabSearch').addEventListener('click', () => {
+      activeTab = 'search';
+      $('tabSearch').classList.add('on');
+      $('tabQueue').classList.remove('on');
+      $('paneSearch').hidden = false;
+      $('paneQueue').hidden = true;
+    });
+    $('tabQueue').addEventListener('click', () => {
+      activeTab = 'queue';
+      $('tabQueue').classList.add('on');
+      $('tabSearch').classList.remove('on');
+      $('paneQueue').hidden = false;
+      $('paneSearch').hidden = true;
+      loadQueue();
+    });
+
+    $('searchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const q = $('searchInput').value.trim();
+      if (!q) return;
+      $('searchResults').innerHTML = `<p class="muted">${tr('searching')}</p>`;
+      try {
+        const page = await rpc({ type: 'search', query: q });
+        renderSearchResults(page);
+      } catch (err) {
+        $('searchResults').innerHTML = `<p class="err">${err.message || 'Search failed'}</p>`;
+      }
+    });
+
+    applyLangUi();
+    if (activeCode) {
+      checkRoom(activeCode, true);
+    } else {
+      renderLobbyInfo();
+    }
+  </script>
+</body>
+</html>
