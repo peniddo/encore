@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060608">
+  <meta name="referrer" content="no-referrer">
+  <title>Install Mobile App — Encore</title>
+  <link rel="icon" href="../icon.png" type="image/png">
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.82);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    .wrap {
+      width: min(540px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 16px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--champagne);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 5.5vw, 31px);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .lead { margin: 0; color: var(--mut); font-size: 14.5px; line-height: 1.5; }
+
+    .step {
+      display: grid;
+      gap: 10px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+    }
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+    .step p { margin: 0; color: var(--mut); font-size: 13.5px; line-height: 1.48; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .12s, background .12s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      color: #060608;
+      box-shadow: 0 8px 24px rgba(255,255,255,0.14);
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+
+    .note {
+      font-size: 12.5px;
+      color: var(--dim);
+      line-height: 1.5;
+      margin: 0;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 16px 32px;
+      text-align: center;
+      color: var(--dim);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav-bar">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span id="brandTitle">Encore</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn on" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="eyebrow">
+        <span class="dot"></span>
+        <span id="eyebrowText">Works over Wi-Fi, 4G, or 5G</span>
+      </div>
+      <h1 id="pageTitle">Install the Android app</h1>
+      <p class="lead" id="pageLead">Download the companion app directly from GitHub Releases — works from any network, no same Wi-Fi required for download.</p>
+
+      <div class="step">
+        <div class="step-head">
+          <span class="step-num">1</span>
+          <span id="s1Title">Download &amp; install the APK</span>
+        </div>
+        <p id="s1Desc">Tap below to download the Android installer. Open the downloaded file and allow installing from your browser if prompted.</p>
+        <a class="btn btn-primary" id="dlApkBtn" href="https://github.com/peniddo/encore/releases/latest/download/YTM.apk">Download Android App (.apk)</a>
+      </div>
+
+      <div class="step" id="pairStep" hidden>
+        <div class="step-head">
+          <span class="step-num">2</span>
+          <span id="s2Title">Pair &amp; sync Google login with PC</span>
+        </div>
+        <p id="s2Desc">After installing, tap below to link the app to your PC and transfer your Google session automatically (requires both devices on the same Wi-Fi).</p>
+        <button type="button" class="btn btn-ghost" id="pairAppBtn">Open &amp; Pair with PC</button>
+      </div>
+
+      <p class="note" id="privacyNote">Your PC pairing key stays strictly inside your phone’s browser (in the URL fragment) and is never sent to any web server.</p>
+    </section>
+  </div>
+
+  <footer>
+    <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
+  </footer>
+
+  <script>
+    // Parse pairing info from URL fragment (#...) — browsers never send fragments over HTTP.
+    // Cache in sessionStorage (tab-scoped, never sent over network) so Step 2 survives if
+    // Android reloads the browser tab while installing the APK.
+    const rawHash = location.hash.startsWith('#') ? location.hash.slice(1) : '';
+    let pairData = null;
+    if (rawHash) {
+      const hp = new URLSearchParams(rawHash);
+      pairData = {
+        brand: hp.get('brand') === 'encore' ? 'encore' : 'ytm',
+        host: (hp.get('host') || '').trim(),
+        port: /^\d+$/.test(hp.get('port') || '') ? hp.get('port') : '42857',
+        pcName: (hp.get('name') || hp.get('host') || 'PC').trim(),
+        token: (hp.get('token') || '').trim(),
+      };
+      try { sessionStorage.setItem('encore_install_pair', JSON.stringify(pairData)); } catch {}
+      try { history.replaceState(null, '', location.pathname); } catch {}
+    } else {
+      try { pairData = JSON.parse(sessionStorage.getItem('encore_install_pair') || 'null'); } catch {}
+    }
+    const brand = pairData && pairData.brand === 'encore' ? 'encore' : 'ytm';
+    const host = (pairData && pairData.host) || '';
+    const port = (pairData && pairData.port) || '42857';
+    const pcName = (pairData && pairData.pcName) || host || 'PC';
+    const token = (pairData && pairData.token) || '';
+    const apkFile = brand === 'encore' ? 'Encore.apk' : 'YTM.apk';
+    const apkUrl = `https://github.com/peniddo/encore/releases/latest/download/${apkFile}`;
+
+    const I18N = {
+      en: {
+        eyebrow: 'Works over Wi-Fi, 4G, or 5G',
+        title: 'Install the Android app',
+        lead: 'Download the companion app directly from GitHub Releases — works from any network, no same Wi-Fi required to download.',
+        s1Title: 'Download & install the APK',
+        s1Desc: `Tap below to download ${apkFile}. Open the downloaded file and allow installing from your browser if Android asks.`,
+        dlBtn: `Download ${apkFile}`,
+        s2Title: `Pair & sync Google login with ${pcName}`,
+        s2Desc: 'After installing, tap below to open the app, connect to your PC, and sync your Google login automatically (requires both devices on the same Wi-Fi).',
+        pairBtn: `Open & Pair with ${pcName}`,
+        privacy: 'Your PC pairing key stays strictly inside your phone’s browser and is never transmitted to any web server.',
+        disclaimer: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.',
+      },
+      'pt-BR': {
+        eyebrow: 'Funciona no Wi-Fi, 4G ou 5G',
+        title: 'Instale o app Android',
+        lead: 'Baixe o aplicativo direto do GitHub Releases — funciona em qualquer rede, sem precisar estar no mesmo Wi-Fi para baixar.',
+        s1Title: 'Baixe e instale o APK',
+        s1Desc: `Toque abaixo para baixar o ${apkFile}. Abra o arquivo baixado e permita a instalação pelo navegador se o Android pedir.`,
+        dlBtn: `Baixar ${apkFile}`,
+        s2Title: `Parear e sincronizar login com ${pcName}`,
+        s2Desc: 'Depois de instalar, toque abaixo para abrir o app, conectar ao seu PC e transferir seu login Google automaticamente (precisa estar no mesmo Wi-Fi).',
+        pairBtn: `Abrir e parear com ${pcName}`,
+        privacy: 'Sua chave de pareamento fica apenas no navegador do celular e nunca é enviada a nenhum servidor.',
+        disclaimer: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do YouTube, Google ou Spotify.',
+      },
+    };
+
+    let lang = (() => {
+      try {
+        const s = localStorage.getItem('encore_site_lang');
+        if (s === 'en' || s === 'pt-BR') return s;
+      } catch {}
+      return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+    })();
+
+    const $ = (id) => document.getElementById(id);
+    $('dlApkBtn').href = apkUrl;
+    if (host && token) {
+      $('pairStep').hidden = false;
+    }
+
+    function render() {
+      const d = I18N[lang] || I18N.en;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('on', b.dataset.lang === lang));
+      $('eyebrowText').textContent = d.eyebrow;
+      $('pageTitle').textContent = d.title;
+      $('pageLead').textContent = d.lead;
+      $('s1Title').textContent = d.s1Title;
+      $('s1Desc').textContent = d.s1Desc;
+      $('dlApkBtn').textContent = d.dlBtn;
+      $('s2Title').textContent = d.s2Title;
+      $('s2Desc').textContent = d.s2Desc;
+      $('pairAppBtn').textContent = d.pairBtn;
+      $('privacyNote').textContent = d.privacy;
+      $('disclaimer').textContent = d.disclaimer;
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((b) =>
+      b.addEventListener('click', () => {
+        lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+        try { localStorage.setItem('encore_site_lang', lang); } catch {}
+        render();
+      }),
+    );
+
+    $('pairAppBtn').addEventListener('click', () => {
+      if (!host || !token) return;
+      location.href = `encoreremote://pair?host=${encodeURIComponent(host)}&port=${encodeURIComponent(port)}&token=${encodeURIComponent(token)}&name=${encodeURIComponent(pcName)}`;
+    });
+
+    render();
+  </script>
+</body>
+</html>
