@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b492">
+  <title>Encore — YouTube Music for PC &amp; Phone, the way Spotify works</title>
+  <meta name="description" content="Native Windows desktop player paired with a companion phone app. Control your PC from the couch, host live Jam sessions, and show your music on Discord.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/">
+  <link rel="icon" href="./icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/">
+  <meta property="og:title" content="Encore — YouTube Music for PC &amp; Phone, the way Spotify works">
+  <meta property="og:description" content="Native Windows desktop player paired with a companion phone app. Control your PC from the couch, host live Jam sessions, and show your music on Discord.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Encore — YouTube Music for PC &amp; Phone, the way Spotify works">
+  <meta name="twitter:description" content="Native Windows desktop player paired with a companion phone app. Control your PC from the couch, host live Jam sessions, and show your music on Discord.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Encore",
+    "operatingSystem": "Windows, Android",
+    "applicationCategory": "MultimediaApplication",
+    "url": "https://peniddo.github.io/encore/",
+    "image": "https://peniddo.github.io/encore/og-card.jpg?v=1",
+    "description": "Independent Windows desktop and companion mobile player for YouTube Music with Phone Remote, Live Jam sessions, and Discord Rich Presence.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.72);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.06), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified sticky frosted-glass header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -.02em;
+      text-decoration: none;
+      color: var(--ink);
+      flex: none;
+    }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .nav-desktop {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+    .nav-desktop a {
+      color: var(--mut);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: color .15s, background .15s;
+      white-space: nowrap;
+    }
+    .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .lang-switch {
+      display: inline-flex;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle svg { width: 18px; height: 18px; display: block; }
+    .mobile-drawer {
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .mobile-drawer a {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mut);
+      text-decoration: none;
+      transition: background .14s, color .14s;
+    }
+    .mobile-drawer a:active, .mobile-drawer a:hover { background: rgba(255,255,255,0.07); color: var(--ink); }
+    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
+    .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
+
+    .wrap {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      padding: 40px 24px 72px;
+      flex: 1;
+      display: grid;
+      gap: 60px;
+    }
+    #features, #how { scroll-margin-top: 76px; }
+
+    /* Hero */
+    .hero { display: grid; gap: 32px; justify-items: center; text-align: center; }
+    .hero-copy { display: grid; gap: 18px; justify-items: center; max-width: 780px; width: 100%; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line-strong);
+      color: var(--champagne);
+    }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
+    h1 {
+      margin: 0;
+      padding-bottom: 0.14em;
+      font-size: clamp(29px, 5vw, 56px);
+      line-height: 1.14;
+      letter-spacing: -.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .lead { margin: 0; color: var(--mut); font-size: 17px; line-height: 1.58; max-width: 640px; }
+    .cta-stack { display: grid; gap: 12px; justify-items: center; width: 100%; }
+    .cta-row { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: center; width: 100%; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 16px 34px;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.16);
+      transition: transform .14s, box-shadow .14s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(255, 255, 255, 0.24); }
+    .btn-apk-subtle {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(255,255,255,0.22);
+      transition: color .15s, background .15s;
+    }
+    .btn-apk-subtle:hover { color: var(--ink); background: rgba(255,255,255,0.05); }
+    .pc-first-tip {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--mut);
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--line);
+      max-width: 700px;
+      width: 100%;
+    }
+    .pc-first-tip b { color: var(--ink); }
+
+    /* PC-First Modal when clicking Android download */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+    .modal-card {
+      width: min(460px, 100%);
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #111117;
+      border: 1px solid var(--line-strong);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 28px 80px rgba(0,0,0,0.85);
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .modal-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .modal-x {
+      border: 0;
+      background: rgba(255,255,255,0.07);
+      color: var(--mut);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      flex: none;
+    }
+    .modal-x:hover { color: var(--ink); background: rgba(255,255,255,0.14); }
+    .modal-card p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--mut); }
+    .modal-list { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 13.5px; color: var(--mut); line-height: 1.45; }
+    .modal-list b { color: var(--ink); }
+    .modal-acts { display: grid; gap: 10px; justify-items: center; margin-top: 4px; }
+    .modal-acts .btn-primary { width: 100%; max-width: none; }
+    .modal-anyway {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--dim);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 6px 10px;
+    }
+    .modal-anyway:hover { color: var(--mut); }
+
+    /* Real PC App Screenshot Showcase */
+    .preview-frame {
+      width: 100%;
+      border-radius: 20px;
+      padding: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+      box-shadow: 0 32px 90px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    .preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      background: #0b0b0e;
+    }
+
+    /* Sections */
+    .sec-head { display: grid; gap: 8px; margin-bottom: 20px; }
+    .sec-head h2 { margin: 0; font-size: clamp(23px, 3vw, 32px); letter-spacing: -.025em; }
+    .sec-head p { margin: 0; color: var(--mut); font-size: 15px; max-width: 620px; line-height: 1.5; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+      transition: border-color .18s;
+    }
+    .card:hover { border-color: var(--line-strong); }
+    .card-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--champagne); }
+    .card h3 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
+    .card p { margin: 0; color: var(--mut); font-size: 14px; line-height: 1.55; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; }
+    .step-num { font-size: 12px; font-weight: 800; color: var(--champagne); }
+    .step b { font-size: 15.5px; }
+    .step span { font-size: 13.5px; color: var(--mut); line-height: 1.5; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 16px max(28px, env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--dim);
+      display: grid;
+      gap: 8px;
+      justify-items: center;
+    }
+    .disclaimer {
+      max-width: 720px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--mut);
+    }
+    footer a { color: var(--mut); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    /* Mobile responsive */
+    @media (max-width: 780px) {
+      .nav-inner { height: 56px; padding: 0 16px; }
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .wrap { padding: 28px 16px 56px; gap: 44px; }
+      .hero { gap: 24px; }
+      .hero-copy { gap: 14px; }
+      h1 { font-size: clamp(29px, 7.6vw, 44px); }
+      .lead { font-size: 15px; line-height: 1.55; }
+      .btn-primary { width: 100%; max-width: 340px; padding: 15px 24px; font-size: 15.5px; }
+      .pc-first-tip { text-align: left; padding: 14px 16px; }
+      .preview-frame { padding: 5px; border-radius: 14px; }
+      .preview-img { border-radius: 10px; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .steps { grid-template-columns: 1fr; gap: 12px; }
+      .card, .step { padding: 18px; border-radius: 16px; }
+      .modal-card { padding: 20px; border-radius: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#features" data-t="nav.features">Features</a>
+        <a href="#how" data-t="nav.how">How it works</a>
+        <a href="./technical/" data-t="nav.tech">Under the Hood</a>
+        <a href="./stats/" data-t="nav.stats">Stats</a>
+        <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
+      <a href="#features" data-t="nav.features">Features</a>
+      <a href="#how" data-t="nav.how">How it works</a>
+      <a href="./technical/" data-t="nav.tech">Under the Hood</a>
+      <a href="./stats/" data-t="nav.stats">Stats</a>
+      <a href="./privacy/" data-t="nav.privacy">Privacy</a>
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="dot-live"></i><span id="dlBadge">Windows &amp; Phone · v0.2.11</span></span>
+        <h1 data-t="hero.title">YouTube Music for PC &amp; Phone — the way Spotify works.</h1>
+        <p class="lead" data-t="hero.lead">An independent, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.</p>
+
+        <div class="cta-stack">
+          <div class="cta-row">
+            <a class="btn-primary" id="primaryWin" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows" data-t="hero.dlWin">Download for Windows</a>
+            <button type="button" class="btn-apk-subtle" id="openApkModalBtn" data-t="hero.dlApk">Or download for Android directly</button>
+          </div>
+          <div class="pc-first-tip" data-t="hero.tip">
+            <b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.
+          </div>
+        </div>
+      </div>
+
+      <div class="preview-frame">
+        <img class="preview-img" src="./pc-preview.jpg" alt="Encore desktop player interface showing playlists, recommendations, Up Next queue, and playback bar">
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2 data-t="feat.heading">Built to feel effortless.</h2>
+        <p data-t="feat.sub">Everything people love about Spotify Connect, Jam, and native desktop music apps — powered by your YouTube Music library, with automatic updates on Windows and Android.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-kicker" data-t="f1.k">PC + Phone</span>
+          <h3 data-t="f1.t">Control your PC from your phone</h3>
+          <p data-t="f1.p">Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it works on iPhone too via QR code.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-t="f2.k">Social</span>
+          <h3 data-t="f2.t">Live Jam sessions with friends</h3>
+          <p data-t="f2.p">Start a Jam from the player bar and let friends scan the QR code or enter the code from any network (Wi-Fi or 4G/5G). Friends with the app stay on their own account; friends on iPhone or without the app just pick a nickname and queue songs in the browser.</p>
+        </article>
+        <article class="card">
+          <span class="card-kicker" data-t="f3.k">Discord</span>
+          <h3 data-t="f3.t">Discord Rich Presence</h3>
+          <p data-t="f3.p">Show the track, artist, album art, and live progress bar on your Discord profile and server activity tabs — complete with a one-click Listen Along button.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="sec-head">
+        <h2 data-t="how.heading">Up and running in 30 seconds.</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">01</span>
+          <b data-t="s1.t">Install on Windows</b>
+          <span data-t="s1.p">Run the Windows installer and sign in to your Google account once. Future updates download and install automatically.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <b data-t="s2.t">Scan from your phone</b>
+          <span data-t="s2.p">Open Phone remote on PC and scan the QR code. Android installs the app and syncs your login over Wi-Fi; iPhone opens the full-screen remote.</span>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <b data-t="s3.t">Listen together</b>
+          <span data-t="s3.p">Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="./technical/" data-t="nav.tech">Under the Hood</a> ·
+      <a href="./stats/" data-t="nav.stats">Stats</a> ·
+      <a href="./privacy/" data-t="nav.privacy">Privacy</a> ·
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="disclaimer" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
+  </footer>
+
+  <!-- PC-First Modal when clicking direct Android download -->
+  <div class="modal-backdrop" id="apkModal" hidden role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="apkModalTitle" data-t="m.title">Download the Windows PC app first</h2>
+        <button type="button" class="modal-x" id="apkModalClose" aria-label="Close">×</button>
+      </div>
+      <p data-t="m.lead">We strongly recommend installing Encore on your Windows PC first and getting the Android app from inside it:</p>
+      <ul class="modal-list">
+        <li data-t="m.b1"><b>Automatic Google login:</b> scan the PC QR code to transfer your session securely over Wi-Fi without typing your password on your phone.</li>
+        <li data-t="m.b2"><b>Instant PC pairing:</b> your phone connects to control your PC over Wi-Fi right away — zero manual setup.</li>
+        <li data-t="m.b3"><b>Always in sync:</b> host Jams from PC and receive 1-tap updates directly over Wi-Fi.</li>
+      </ul>
+      <div class="modal-acts">
+        <a class="btn-primary" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows" data-t="m.pcBtn">Download for Windows (Recommended)</a>
+        <a class="modal-anyway" id="apkDirectLink" href="https://github.com/peniddo/encore/releases/latest/download/Encore.apk" data-umami-event="download-android" data-t="m.apkAnyway">Download Android App anyway</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var T = {
+        en: {
+          'nav.features': 'Features',
+          'nav.how': 'How it works',
+          'nav.tech': 'Under the Hood',
+          'nav.stats': 'Stats',
+          'nav.privacy': 'Privacy',
+          'hero.title': 'YouTube Music for PC & Phone — the way Spotify works.',
+          'hero.lead': "An independent, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.",
+          'hero.dlWin': 'Download for Windows',
+          'hero.dlApk': 'Or download for Android directly',
+          'm.title': 'Download the Windows PC app first',
+          'm.lead': 'We strongly recommend installing Encore on your Windows PC first and getting the Android app from inside it:',
+          'm.b1': '<b>Automatic Google login:</b> scan the PC QR code to transfer your session securely over Wi-Fi without typing your password on your phone.',
+          'm.b2': '<b>Instant PC pairing:</b> your phone connects to control your PC over Wi-Fi right away — zero manual setup.',
+          'm.b3': '<b>Always in sync:</b> host Jams from PC and receive 1-tap updates directly over Wi-Fi.',
+          'm.pcBtn': 'Download for Windows (Recommended)',
+          'm.apkAnyway': 'Download Android App anyway',
+          'hero.tip': '<b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.',
+          'feat.heading': 'Built to feel effortless.',
+          'feat.sub': 'Everything people love about Spotify Connect, Jam, and native desktop music apps — powered by your YouTube Music library, with automatic updates on Windows and Android.',
+          'f1.k': 'PC + Phone',
+          'f1.t': 'Control your PC from your phone',
+          'f1.p': 'Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it works on iPhone too via QR code.',
+          'f2.k': 'Social',
+          'f2.t': 'Live Jam sessions with friends',
+          'f2.p': 'Start a Jam from the player bar and let friends scan the QR code or enter the code from any network (Wi-Fi or 4G/5G). Friends with the app stay on their own account; friends on iPhone or without the app just pick a nickname and queue songs in the browser.',
+          'f3.k': 'Discord',
+          'f3.t': 'Discord Rich Presence',
+          'f3.p': 'Show the track, artist, album art, and live progress bar on your Discord profile and server activity tabs — complete with a one-click Listen Along button.',
+          'how.heading': 'Up and running in 30 seconds.',
+          's1.t': 'Install on Windows',
+          's1.p': 'Run the Windows installer and sign in to your Google account once. Future updates download and install automatically.',
+          's2.t': 'Scan from your phone',
+          's2.p': 'Open Phone remote on PC and scan the QR code. Android installs the app and syncs your login over Wi-Fi; iPhone opens the full-screen remote.',
+          's3.t': 'Listen together',
+          's3.p': 'Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
+        },
+        'pt-BR': {
+          'nav.features': 'Recursos',
+          'nav.how': 'Como funciona',
+          'nav.tech': 'Detalhes técnicos',
+          'nav.stats': 'Estatísticas',
+          'nav.privacy': 'Privacidade',
+          'hero.title': 'YouTube Music para PC e Celular — do jeito que o Spotify funciona.',
+          'hero.lead': 'Um player independente e nativo para Windows integrado ao aplicativo de celular. Controle o som do seu PC pelo sofá, crie sessões Jam ao vivo com amigos e mostre o que está ouvindo no Discord.',
+          'hero.dlWin': 'Baixar para Windows',
+          'hero.dlApk': 'Ou baixar para Android diretamente',
+          'm.title': 'Baixe o app de Windows primeiro',
+          'm.lead': 'Recomendamos fortemente instalar o Encore no seu PC Windows primeiro e baixar o app Android por lá:',
+          'm.b1': '<b>Login Google automático:</b> escaneie o QR code no PC para transferir sua conta pelo Wi-Fi sem digitar senha no celular.',
+          'm.b2': '<b>Pareamento instantâneo:</b> o celular já conecta para controlar o PC pelo Wi-Fi sem precisar configurar nada.',
+          'm.b3': '<b>Sempre sincronizado:</b> crie sessões Jam no PC e receba atualizações com 1 toque pelo Wi-Fi.',
+          'm.pcBtn': 'Baixar para Windows (Recomendado)',
+          'm.apkAnyway': 'Baixar app Android mesmo assim',
+          'hero.tip': '<b>Melhor forma de instalar no celular:</b> Instale o Encore no Windows primeiro, abra <b>Controle no celular</b> e escaneie o QR code — o celular instala o app, sincroniza seu login Google pelo Wi-Fi e recebe atualizações com 1 toque.',
+          'feat.heading': 'Feito para ser simples.',
+          'feat.sub': 'Tudo o que você gosta no Spotify Connect, Jam e apps de música para desktop — usando sua biblioteca do YouTube Music, com atualizações automáticas no Windows e Android.',
+          'f1.k': 'PC + Celular',
+          'f1.t': 'Controle o PC pelo celular',
+          'f1.p': 'Alterne entre tocar no celular ou controlar o PC com um toque. Botões de volume, tela de bloqueio e fila ficam sincronizados em tempo real — e também funciona no iPhone via QR code.',
+          'f2.k': 'Social',
+          'f2.t': 'Sessões Jam ao vivo com amigos',
+          'f2.p': 'Inicie um Jam na barra do player e deixe amigos entrarem pelo QR code ou código de qualquer rede (Wi-Fi ou 4G/5G). Quem já tem o app continua na própria conta; quem está no iPhone ou sem o app só escolhe um apelido e adiciona músicas pelo navegador.',
+          'f3.k': 'Discord',
+          'f3.t': 'Discord Rich Presence',
+          'f3.p': 'Exiba música, artista, capa do álbum e barra de tempo no seu perfil e na aba de atividades dos servidores do Discord — com botão para ouvir junto.',
+          'how.heading': 'Pronto em 30 segundos.',
+          's1.t': 'Instale no Windows',
+          's1.p': 'Execute o instalador do Windows e faça login na sua conta Google uma vez. Futuras atualizações são baixadas e instaladas automaticamente.',
+          's2.t': 'Escaneie com o celular',
+          's2.p': 'Abra Controle no celular no PC e aponte a câmera. No Android instala o app e sincroniza seu login; no iPhone abre o controle em tela cheia.',
+          's3.t': 'Ouçam juntos',
+          's3.p': 'Controle a música de longe, abra um Jam na festa e atualize com 1 toque.',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.'
+        }
+      };
+
+      function setSiteLang(lang) {
+        var dict = T[lang] || T.en;
+        document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : 'en';
+        document.querySelectorAll('[data-t]').forEach(function (el) {
+          var k = el.getAttribute('data-t');
+          if (!dict[k]) return;
+          if (k === 'hero.tip' || k === 'm.b1' || k === 'm.b2' || k === 'm.b3') el.innerHTML = dict[k];
+          else el.textContent = dict[k];
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+        });
+        try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          setSiteLang(b.getAttribute('data-lang') || 'en');
+        });
+      });
+      try {
+        var saved = localStorage.getItem('encore_site_lang');
+        if (saved === 'pt-BR') setSiteLang('pt-BR');
+      } catch (e) {}
+
+      // Mobile navigation drawer
+      var menuBtn = document.getElementById('menuToggle');
+      var menuIcon = document.getElementById('menuIcon');
+      var mobileNav = document.getElementById('mobileNav');
+      function setMenuOpen(open) {
+        mobileNav.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIcon.innerHTML = open
+          ? '<path d="M6 6l12 12M18 6L6 18"/>'
+          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(mobileNav.hidden);
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenuOpen(false); });
+      });
+      document.addEventListener('click', function (e) {
+        if (!mobileNav.hidden && !e.target.closest('.site-header')) setMenuOpen(false);
+      });
+
+      var apkModal = document.getElementById('apkModal');
+      document.getElementById('openApkModalBtn').addEventListener('click', function () {
+        apkModal.hidden = false;
+      });
+      document.getElementById('apkModalClose').addEventListener('click', function () {
+        apkModal.hidden = true;
+      });
+      apkModal.addEventListener('click', function (e) {
+        if (e.target === apkModal) apkModal.hidden = true;
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!apkModal.hidden) apkModal.hidden = true;
+          if (!mobileNav.hidden) setMenuOpen(false);
+        }
+      });
+
+      fetch('https://api.github.com/repos/peniddo/encore/releases')
+        .then(function (r) { return r.json(); })
+        .then(function (releases) {
+          if (!Array.isArray(releases)) throw new Error('bad');
+          var total = 0;
+          var latestTag = 'v0.2.11';
+          if (releases[0] && releases[0].tag_name) latestTag = releases[0].tag_name;
+          for (var i = 0; i < releases.length; i++) {
+            var assets = releases[i].assets || [];
+            for (var j = 0; j < assets.length; j++) total += (assets[j].download_count || 0);
+          }
+          document.getElementById('dlBadge').textContent = latestTag + ' · ' + total.toLocaleString() + ' downloads';
+        })
+        .catch(function () {
+          document.getElementById('dlBadge').textContent = 'Windows & Phone · v0.2.11';
+        });
+    })();
+  </script>
+</body>
+</html>
