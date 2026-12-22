@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b492">
+  <title>Encore — Under the Hood &amp; Keyboard Shortcuts</title>
+  <meta name="description" content="Keyboard shortcuts, local audio architecture, LAN and cloud relay details, and how Encore runs cleanly on Windows and Android.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/technical/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/technical/">
+  <meta property="og:title" content="Encore — Under the Hood &amp; Keyboard Shortcuts">
+  <meta property="og:description" content="Keyboard shortcuts, local audio architecture, LAN and cloud relay details, and how Encore runs cleanly on Windows and Android.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Encore — Under the Hood &amp; Keyboard Shortcuts">
+  <meta name="twitter:description" content="Keyboard shortcuts, local audio architecture, LAN and cloud relay details, and how Encore runs cleanly on Windows and Android.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.72);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 220, 200, 0.09), transparent 60%), var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; flex: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .nav-desktop { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .nav-desktop a { color: var(--mut); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap; }
+    .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle svg { width: 18px; height: 18px; display: block; }
+    .mobile-drawer {
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .mobile-drawer a {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mut);
+      text-decoration: none;
+    }
+    .mobile-drawer a:hover, .mobile-drawer a:active { background: rgba(255,255,255,0.07); color: var(--ink); }
+    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
+    .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
+
+    .wrap { width: min(960px, 100%); margin: 0 auto; padding: 36px 24px 64px; flex: 1; display: grid; gap: 32px; align-content: start; }
+    h1 { margin: 0; font-size: clamp(26px, 3.6vw, 38px); letter-spacing: -.03em; line-height: 1.15; }
+    .lead { margin: 8px 0 0; color: var(--mut); font-size: 15px; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 8px; align-content: start; }
+    .card h2 { margin: 0; font-size: 16px; color: var(--champagne); }
+    .card p { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--mut); }
+    .tbl-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .kbd-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .kbd-table th, .kbd-table td { padding: 11px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .kbd-table td:first-child { white-space: nowrap; }
+    .kbd-table th { color: var(--champagne); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kbd-table tr:last-child td { border-bottom: 0; }
+    kbd { display: inline-block; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.08); border: 1px solid var(--line-strong); font-family: ui-monospace, monospace; font-size: 12px; color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
+    footer a { color: var(--mut); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .nav-inner { height: 56px; padding: 0 16px; }
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .wrap { padding: 24px 16px 52px; gap: 26px; }
+      .kbd-table th, .kbd-table td { padding: 10px 12px; font-size: 13px; }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+      .card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="../" data-t="nav.home">Home</a>
+        <a href="./" class="active" data-t="nav.tech">Under the Hood</a>
+        <a href="../stats/" data-t="nav.stats">Stats</a>
+        <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+        <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
+      <a href="../" data-t="nav.home">Home</a>
+      <a href="./" class="active" data-t="nav.tech">Under the Hood</a>
+      <a href="../stats/" data-t="nav.stats">Stats</a>
+      <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div>
+      <h1 data-t="title">Under the Hood</h1>
+      <p class="lead" data-t="lead">Architecture, audio quality, LAN security, auto-updates, and desktop keyboard shortcuts.</p>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h2 data-t="c1.t">Audio &amp; Playback Engine</h2>
+        <p data-t="c1.p">Streams directly from YouTube Music with selectable Low, Normal, or High quality (up to 256 kbps AAC / Opus with Premium). Adaptive polling and gapless Up Next guard prevent MSE pre-buffer skips.</p>
+      </div>
+      <div class="card">
+        <h2 data-t="c2.t">60 fps Word-Synced Lyrics</h2>
+        <p data-t="c2.p">Fetches synchronized word/line lyrics from multiple providers with per-track millisecond offset nudging, tap-to-seek, adjustable text scale, and double-tap ±10s cover seeking.</p>
+      </div>
+      <div class="card">
+        <h2 data-t="c3.t">Encrypted LAN Sync &amp; Jam Security</h2>
+        <p data-t="c3.p">Session cookie transfer uses AES-256-GCM encrypted with your pairing token over local Wi-Fi. Jam guests connect with a 6-character code and are strictly blocked from host cookies, library, and settings.</p>
+      </div>
+      <div class="card">
+        <h2 data-t="c4.t">Auto-Updater &amp; Verification</h2>
+        <p data-t="c4.p">Windows installed builds check GitHub Releases, stream the installer in the background, verify file size, PE header, and SHA-256 checksums, and apply silently preserving your brand choice. Android checks GitHub and connected PCs for 1-tap Android app updates.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="tbl-wrap">
+        <table class="kbd-table">
+          <thead>
+            <tr><th data-t="th.key">Shortcut</th><th data-t="th.act">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>Space</kbd> / <kbd>K</kbd></td><td data-t="k.play">Play / Pause</td></tr>
+            <tr><td><kbd>J</kbd> / <kbd>L</kbd></td><td data-t="k.seek10">Seek −10s / +10s</td></tr>
+            <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td data-t="k.seek5">Seek −5s / +5s</td></tr>
+            <tr><td><kbd>Shift+P</kbd> / <kbd>Shift+N</kbd></td><td data-t="k.track">Previous / Next track</td></tr>
+            <tr><td><kbd>0</kbd> – <kbd>9</kbd></td><td data-t="k.pct">Jump to 0%–90% of track</td></tr>
+            <tr><td><kbd>↑</kbd> / <kbd>↓</kbd></td><td data-t="k.vol">Volume ±5%</td></tr>
+            <tr><td><kbd>M</kbd></td><td data-t="k.mute">Mute / Unmute</td></tr>
+            <tr><td><kbd>C</kbd> / <kbd>F</kbd></td><td data-t="k.lyr">Toggle Center Lyrics / Full-screen Lyrics</td></tr>
+            <tr><td><kbd>Q</kbd></td><td data-t="k.tab">Toggle Up Next / Lyrics side tab</td></tr>
+            <tr><td><kbd>S</kbd> / <kbd>R</kbd></td><td data-t="k.sr">Shuffle / Repeat</td></tr>
+            <tr><td><kbd>+</kbd> / <kbd>-</kbd></td><td data-t="k.size">Increase / Decrease lyrics font size</td></tr>
+            <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td data-t="k.off">Nudge lyrics sync −0.25s / +0.25s</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td data-t="k.esc">Close active panel, dialog, or overlay</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a></div>
+    <div style="margin-top:8px;color:var(--mut);font-size:12px;" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var T = {
+        en: {
+          'nav.home': 'Home',
+          'nav.tech': 'Under the Hood',
+          'nav.stats': 'Stats',
+          'nav.privacy': 'Privacy',
+          title: 'Under the Hood',
+          lead: 'Architecture, audio quality, LAN security, auto-updates, and desktop keyboard shortcuts.',
+          'c1.t': 'Audio & Playback Engine',
+          'c1.p': 'Streams directly from YouTube Music with selectable Low, Normal, or High quality (up to 256 kbps AAC / Opus with Premium). Adaptive polling and gapless Up Next guard prevent MSE pre-buffer skips.',
+          'c2.t': '60 fps Word-Synced Lyrics',
+          'c2.p': 'Fetches synchronized word/line lyrics from multiple providers with per-track millisecond offset nudging, tap-to-seek, adjustable text scale, and double-tap ±10s cover seeking.',
+          'c3.t': 'Encrypted LAN Sync & Jam Security',
+          'c3.p': 'Session cookie transfer uses AES-256-GCM encrypted with your pairing token over local Wi-Fi. Jam guests connect with a 6-character code and are strictly blocked from host cookies, library, and settings.',
+          'c4.t': 'Auto-Updater & Verification',
+          'c4.p': 'Windows installed builds check GitHub Releases, stream the installer in the background, verify file size, PE header, and SHA-256 checksums, and apply silently preserving your brand choice. Android checks GitHub and connected PCs for 1-tap Android app updates.',
+          'th.key': 'Shortcut',
+          'th.act': 'Action',
+          'k.play': 'Play / Pause',
+          'k.seek10': 'Seek −10s / +10s',
+          'k.seek5': 'Seek −5s / +5s',
+          'k.track': 'Previous / Next track',
+          'k.pct': 'Jump to 0%–90% of track',
+          'k.vol': 'Volume ±5%',
+          'k.mute': 'Mute / Unmute',
+          'k.lyr': 'Toggle Center Lyrics / Full-screen Lyrics',
+          'k.tab': 'Toggle Up Next / Lyrics side tab',
+          'k.sr': 'Shuffle / Repeat',
+          'k.size': 'Increase / Decrease lyrics font size',
+          'k.off': 'Nudge lyrics sync −0.25s / +0.25s',
+          'k.esc': 'Close active panel, dialog, or overlay',
+          'foot.back': '← Back to Encore',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
+        },
+        'pt-BR': {
+          'nav.home': 'Início',
+          'nav.tech': 'Detalhes técnicos',
+          'nav.stats': 'Estatísticas',
+          'nav.privacy': 'Privacidade',
+          title: 'Detalhes Técnicos',
+          lead: 'Arquitetura, qualidade de áudio, segurança na rede local, atualizações automáticas e atalhos de teclado.',
+          'c1.t': 'Motor de Áudio e Reprodução',
+          'c1.p': 'Reproduz diretamente do YouTube Music com qualidade Baixa, Normal ou Alta (até 256 kbps AAC / Opus com Premium). Polling adaptativo e proteção da fila evitam pulos de faixas.',
+          'c2.t': 'Letras Sincronizadas em 60 fps',
+          'c2.p': 'Busca letras sincronizadas por palavra/linha com ajuste fino de tempo por faixa, clique para pular, controle de tamanho do texto e toque duplo na capa (±10s).',
+          'c3.t': 'Sincronização Criptografada e Jam',
+          'c3.p': 'A transferência de sessão usa AES-256-GCM com o token de pareamento na rede local. Convidados do Jam usam código de 6 caracteres e não têm acesso a cookies, biblioteca ou configurações do anfitrião.',
+          'c4.t': 'Atualizador Automático e Verificação',
+          'c4.p': 'No Windows, verifica o GitHub Releases, baixa em segundo plano, valida tamanho, cabeçalho PE e SHA-256, e instala silenciosamente mantendo seu visual. No Android, verifica GitHub e PC conectado para atualizar com 1 toque.',
+          'th.key': 'Atalho',
+          'th.act': 'Ação',
+          'k.play': 'Reproduzir / Pausar',
+          'k.seek10': 'Avançar / Voltar 10s',
+          'k.seek5': 'Avançar / Voltar 5s',
+          'k.track': 'Faixa anterior / Próxima',
+          'k.pct': 'Ir para 0%–90% da música',
+          'k.vol': 'Volume ±5%',
+          'k.mute': 'Silenciar / Ativar som',
+          'k.lyr': 'Alternar Letras no centro / Tela cheia',
+          'k.tab': 'Alternar aba A seguir / Letras',
+          'k.sr': 'Ordem aleatória / Repetir',
+          'k.size': 'Aumentar / Diminuir tamanho da letra',
+          'k.off': 'Ajustar sincronia −0.25s / +0.25s',
+          'k.esc': 'Fechar painel, janela ou tela cheia',
+          'foot.back': '← Voltar para o Encore',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.'
+        }
+      };
+      function setLang(lang) {
+        var d = T[lang] || T.en;
+        document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : 'en';
+        document.querySelectorAll('[data-t]').forEach(function (el) {
+          var k = el.getAttribute('data-t');
+          if (d[k]) el.textContent = d[k];
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+        });
+        try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-lang') || 'en'); });
+      });
+      try { if (localStorage.getItem('encore_site_lang') === 'pt-BR') setLang('pt-BR'); } catch (e) {}
+
+      var menuBtn = document.getElementById('menuToggle');
+      var menuIcon = document.getElementById('menuIcon');
+      var mobileNav = document.getElementById('mobileNav');
+      function setMenuOpen(open) {
+        mobileNav.hidden = !open;
+        menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIcon.innerHTML = open
+          ? '<path d="M6 6l12 12M18 6L6 18"/>'
+          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setMenuOpen(mobileNav.hidden);
+      });
+      mobileNav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { setMenuOpen(false); });
+      });
+      document.addEventListener('click', function (e) {
+        if (!mobileNav.hidden && !e.target.closest('.site-header')) setMenuOpen(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !mobileNav.hidden) setMenuOpen(false);
+      });
+    })();
+  </script>
+</body>
+</html>
