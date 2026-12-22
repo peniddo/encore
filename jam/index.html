@@ -38,22 +38,33 @@
       display: flex;
       flex-direction: column;
     }
-    .wrap {
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
       width: min(720px, 100%);
       margin: 0 auto;
-      padding: 18px 16px 48px;
-      flex: 1;
-      display: grid;
-      gap: 20px;
-      align-content: start;
-    }
-    .nav-bar {
+      height: 56px;
+      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
+    }
+    .wrap {
+      width: min(720px, 100%);
+      margin: 0 auto;
+      padding: 20px 16px max(48px, env(safe-area-inset-bottom));
+      flex: 1;
+      display: grid;
+      gap: 18px;
+      align-content: start;
     }
     .brand {
       display: flex;
@@ -378,11 +389,24 @@
       text-align: center;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 480px) {
+      .card { padding: 18px 14px; border-radius: 18px; }
+      .now-card { grid-template-columns: 62px minmax(0, 1fr); gap: 11px; padding: 11px; }
+      .now-art { width: 62px; height: 62px; }
+      .search-form .input { min-height: 44px; font-size: 15px; }
+      .search-form .btn { min-height: 44px; padding: 0 16px; }
+      .track-row { grid-template-columns: 44px minmax(0, 1fr); gap: 10px; }
+      .track-art { width: 44px; height: 44px; }
+      .track-acts { grid-column: 1 / -1; justify-content: flex-end; }
+      .add-btn { padding: 8px 13px; font-size: 12px; }
+      .promo-strip .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav-bar">
+  <header class="site-header">
+    <div class="nav-inner">
       <a class="brand" href="../">
         <img src="../icon.png" alt="Encore">
         <span>Encore Jam</span>
@@ -393,7 +417,10 @@
           <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
         </div>
       </div>
-    </header>
+    </div>
+  </header>
+
+  <main class="wrap">
 
     <!-- LOBBY / JOIN CARD -->
     <section class="card" id="lobbyView">
@@ -490,7 +517,7 @@
       <p id="promoText"><b>Want to host your own Jams?</b> Download Encore for Windows PC — includes Phone Remote, Discord Rich Presence, and 1-click Android pairing.</p>
       <a class="btn btn-ghost btn-sm" href="../" id="promoBtn">Get Encore for PC</a>
     </div>
-  </div>
+  </main>
 
   <footer>
     <div id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by YouTube, Google, or Spotify.</div>
