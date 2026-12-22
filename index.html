@@ -5,14 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060608">
   <title>Encore — YouTube Music for PC &amp; Phone, the way Spotify works</title>
-  <meta name="description" content="A sleek YouTube Music desktop and mobile experience. Control your PC from your phone, host live Jam sessions with friends, and show off your music on Discord.">
-  <link rel="icon" href="./icon-ytm.png" type="image/png">
+  <meta name="description" content="Encore is an independent Windows desktop and mobile player for YouTube Music. Control your PC from your phone, host live Jam sessions with friends, and show your music on Discord.">
+  <link rel="icon" href="./icon.png" type="image/png">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
   <style>
     :root {
       --bg: #060608;
       --surface: rgba(20, 20, 26, 0.72);
-      --surface-solid: #111116;
       --line: rgba(255, 255, 255, 0.09);
       --line-strong: rgba(255, 255, 255, 0.18);
       --ink: #f5f5f7;
@@ -36,7 +35,7 @@
       display: flex;
       flex-direction: column;
     }
-    .wrap { width: min(1080px, 100%); margin: 0 auto; padding: 26px 24px 72px; flex: 1; display: grid; gap: 64px; }
+    .wrap { width: min(1100px, 100%); margin: 0 auto; padding: 26px 24px 72px; flex: 1; display: grid; gap: 60px; }
     .nav-bar {
       display: flex;
       align-items: center;
@@ -73,22 +72,14 @@
     .lang-btn.on { background: var(--ink); color: #060608; }
 
     /* Hero */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-    @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; }
-    }
-    .hero-copy { display: grid; gap: 20px; align-content: start; }
+    .hero { display: grid; gap: 32px; justify-items: center; text-align: center; }
+    .hero-copy { display: grid; gap: 18px; justify-items: center; max-width: 780px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       width: fit-content;
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
@@ -100,7 +91,7 @@
     .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
     h1 {
       margin: 0;
-      font-size: clamp(32px, 4.6vw, 52px);
+      font-size: clamp(34px, 5vw, 56px);
       line-height: 1.06;
       letter-spacing: -.035em;
       background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%);
@@ -108,16 +99,16 @@
       background-clip: text;
       color: transparent;
     }
-    .lead { margin: 0; color: var(--mut); font-size: 16.5px; line-height: 1.58; max-width: 560px; }
-    .cta-stack { display: grid; gap: 12px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .lead { margin: 0; color: var(--mut); font-size: 17px; line-height: 1.58; max-width: 640px; }
+    .cta-stack { display: grid; gap: 14px; justify-items: center; width: 100%; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; }
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       border-radius: 999px;
-      padding: 15px 28px;
+      padding: 15px 30px;
       font-weight: 800;
       font-size: 15.5px;
       text-decoration: none;
@@ -133,7 +124,7 @@
       justify-content: center;
       gap: 8px;
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 13px 22px;
       font-weight: 700;
       font-size: 14px;
       text-decoration: none;
@@ -147,55 +138,40 @@
       font-size: 13px;
       line-height: 1.5;
       color: var(--mut);
-      padding: 12px 15px;
+      padding: 12px 18px;
       border-radius: 14px;
       background: rgba(255,255,255,0.035);
       border: 1px solid var(--line);
+      max-width: 720px;
     }
     .pc-first-tip b { color: var(--ink); }
 
-    /* Showcase Mockup */
-    .showcase {
-      position: relative;
-      background: var(--surface);
-      border: 1px solid var(--line-strong);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 30px 70px rgba(0,0,0,0.75);
-      display: grid;
-      gap: 14px;
+    /* Real PC App Screenshot Showcase */
+    .preview-frame {
+      width: 100%;
+      border-radius: 20px;
+      padding: 8px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.03));
+      box-shadow: 0 32px 90px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.06);
     }
-    .mock-win {
-      background: #0c0c10;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 14px;
-      display: grid;
-      gap: 12px;
+    .preview-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 13px;
+      background: #0b0b0e;
     }
-    .mock-top { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--mut); }
-    .mock-dots { display: flex; gap: 6px; }
-    .mock-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); display: block; }
-    .mock-track { display: flex; align-items: center; gap: 12px; }
-    .mock-art { width: 50px; height: 50px; border-radius: 10px; background: linear-gradient(135deg, #2b2b36, #14141a); border: 1px solid var(--line-strong); display: grid; place-items: center; font-weight: 800; color: var(--champagne); }
-    .mock-meta b { display: block; font-size: 14px; }
-    .mock-meta span { font-size: 12px; color: var(--mut); }
-    .mock-bar { height: 4px; border-radius: 99px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .mock-bar i { display: block; width: 64%; height: 100%; background: #ffffff; }
-    .mock-pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .mock-pill { font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--ink); }
-    .mock-pill.ok { color: var(--good); border-color: rgba(98, 216, 159, 0.35); background: rgba(98, 216, 159, 0.1); }
 
     /* Sections */
     .sec-head { display: grid; gap: 8px; margin-bottom: 22px; }
     .sec-head h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); letter-spacing: -.025em; }
     .sec-head p { margin: 0; color: var(--mut); font-size: 15px; max-width: 620px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
-      padding: 22px;
+      padding: 24px;
       display: grid;
       gap: 10px;
       align-content: start;
@@ -227,7 +203,7 @@
   <div class="wrap">
     <header class="nav-bar">
       <a class="brand" href="./">
-        <img src="./icon-ytm.png" alt="Encore">
+        <img src="./icon.png" alt="Encore">
         <span>Encore</span>
       </a>
       <nav class="nav-links">
@@ -247,77 +223,44 @@
       <div class="hero-copy">
         <span class="eyebrow"><i class="dot-live"></i><span id="dlBadge">Windows &amp; Phone · v0.2.0</span></span>
         <h1 data-t="hero.title">YouTube Music for PC &amp; Phone — the way Spotify works.</h1>
-        <p class="lead" data-t="hero.lead">A fast, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.</p>
+        <p class="lead" data-t="hero.lead">An independent, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.</p>
 
         <div class="cta-stack">
           <div class="cta-row">
             <a class="btn-primary" id="primaryWin" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows" data-t="hero.dlWin">Download for Windows</a>
-            <a class="btn-sec" id="primaryApk" href="https://github.com/peniddo/encore/releases/latest/download/YouTube-Music.apk" data-umami-event="download-android" data-t="hero.dlApk">Download Android APK</a>
+            <a class="btn-sec" id="primaryApk" href="https://github.com/peniddo/encore/releases/latest/download/Encore.apk" data-umami-event="download-android" data-t="hero.dlApk">Download Android APK</a>
           </div>
           <div class="pc-first-tip" data-t="hero.tip">
-            <b>Tip:</b> Install on Windows first, then open <b>Phone remote</b> inside the PC app to scan the QR code — your phone gets the app, connects over Wi-Fi, and syncs your look automatically. You can switch between <b>YouTube Music</b> and <b>Encore</b> icons anytime during setup or in Settings.
+            <b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.
           </div>
         </div>
       </div>
 
-      <div class="showcase" aria-hidden="true">
-        <div class="mock-win">
-          <div class="mock-top">
-            <span class="mock-dots"><i></i><i></i><i></i></span>
-            <span data-t="mock.pcLabel">Windows Desktop · Up Next &amp; Lyrics</span>
-          </div>
-          <div class="mock-track">
-            <div class="mock-art">YM</div>
-            <div class="mock-meta">
-              <b>Midnight City</b>
-              <span>M83 · Hurry Up, We're Dreaming</span>
-            </div>
-          </div>
-          <div class="mock-bar"><i></i></div>
-          <div class="mock-pills">
-            <span class="mock-pill ok" data-t="mock.pillRemote">Phone Connected</span>
-            <span class="mock-pill" data-t="mock.pillJam">Jam · 3 Guests</span>
-            <span class="mock-pill" data-t="mock.pillDiscord">Discord Active</span>
-          </div>
-        </div>
-        <div class="mock-win">
-          <div class="mock-top">
-            <span data-t="mock.phoneLabel">Phone Companion · Standalone or PC Remote</span>
-            <span class="mock-pill ok">Wi-Fi</span>
-          </div>
-          <div class="mock-meta">
-            <b data-t="mock.phoneSub">Control your PC from anywhere on your Wi-Fi</b>
-            <span data-t="mock.phoneHint">Instant queue sync · Auto-disconnects off Wi-Fi · Works on iPhone via QR</span>
-          </div>
-        </div>
+      <div class="preview-frame">
+        <img class="preview-img" src="./pc-preview.jpg" alt="Encore desktop player interface showing playlists, recommendations, Up Next queue, and playback bar">
       </div>
     </section>
 
     <section id="features">
       <div class="sec-head">
         <h2 data-t="feat.heading">Built to feel effortless.</h2>
-        <p data-t="feat.sub">Everything people love about Spotify Connect, Jam, and desktop music apps — powered by your YouTube Music account.</p>
+        <p data-t="feat.sub">Everything people love about Spotify Connect, Jam, and native desktop music apps — powered by your YouTube Music library, with automatic updates on Windows and Android.</p>
       </div>
-      <div class="grid-2">
+      <div class="grid-3">
         <article class="card">
           <span class="card-kicker" data-t="f1.k">PC + Phone</span>
           <h3 data-t="f1.t">Control your PC from your phone</h3>
-          <p data-t="f1.p">Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it automatically switches back when Wi-Fi disconnects.</p>
+          <p data-t="f1.p">Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it works on iPhone too via QR code.</p>
         </article>
         <article class="card">
           <span class="card-kicker" data-t="f2.k">Social</span>
           <h3 data-t="f2.t">Live Jam sessions with friends</h3>
-          <p data-t="f2.p">Open a Jam from the player bar and let friends scan the QR code. Friends with the app stay on their own account; friends without it just pick a nickname and add songs right away.</p>
+          <p data-t="f2.p">Start a Jam from the player bar and let friends scan the QR code. Friends with the app stay on their own account; friends without it just pick a nickname and add songs right away.</p>
         </article>
         <article class="card">
           <span class="card-kicker" data-t="f3.k">Discord</span>
           <h3 data-t="f3.t">Discord Rich Presence</h3>
           <p data-t="f3.p">Show the track, artist, album art, and live progress bar on your Discord profile and server activity tabs — complete with a one-click Listen Along button.</p>
-        </article>
-        <article class="card">
-          <span class="card-kicker" data-t="f4.k">Your Style</span>
-          <h3 data-t="f4.t">YouTube Music or Encore look</h3>
-          <p data-t="f4.p">Pick the sleek black YouTube Music look or the custom Encore theme during installation or anytime in Settings. Includes automatic updates on both Windows and Android.</p>
         </article>
       </div>
     </section>
@@ -330,24 +273,24 @@
         <div class="step">
           <span class="step-num">01</span>
           <b data-t="s1.t">Install on Windows</b>
-          <span data-t="s1.p">Run Encore-Setup.exe, pick YouTube Music or Encore style, and sign in to your Google account once.</span>
+          <span data-t="s1.p">Run Encore-Setup.exe and sign in to your Google account once. Future updates download and install automatically.</span>
         </div>
         <div class="step">
           <span class="step-num">02</span>
           <b data-t="s2.t">Scan from your phone</b>
-          <span data-t="s2.p">Click Phone remote on PC and scan the QR code. Android installs the APK cleanly; iPhone opens the full-screen web remote.</span>
+          <span data-t="s2.p">Open Phone remote on PC and scan the QR code. Android installs the app and syncs your login over Wi-Fi; iPhone opens the full-screen remote.</span>
         </div>
         <div class="step">
           <span class="step-num">03</span>
           <b data-t="s3.t">Listen together</b>
-          <span data-t="s3.p">Control playback from across the room, start a Jam at a party, and stay automatically updated.</span>
+          <span data-t="s3.p">Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.</span>
         </div>
       </div>
     </section>
   </div>
 
   <footer>
-    Independent open-source client · Not affiliated with Google LLC or Discord Inc. ·
+    Encore · Independent open-source client · Not affiliated with Google LLC or Discord Inc. ·
     <a href="./technical/" data-t="nav.tech">Under the Hood</a> ·
     <a href="./stats/" data-t="nav.stats">Stats</a> ·
     <a href="./privacy/" data-t="nav.privacy">Privacy</a>
@@ -363,38 +306,28 @@
           'nav.stats': 'Stats',
           'nav.privacy': 'Privacy',
           'hero.title': 'YouTube Music for PC & Phone — the way Spotify works.',
-          'hero.lead': "A fast, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.",
+          'hero.lead': "An independent, native Windows desktop player paired with a companion phone app. Control the music on your PC from your couch, host live Jam sessions with friends, and display what you're listening to on Discord.",
           'hero.dlWin': 'Download for Windows',
           'hero.dlApk': 'Download Android APK',
-          'hero.tip': '<b>Tip:</b> Install on Windows first, then open <b>Phone remote</b> inside the PC app to scan the QR code — your phone gets the app, connects over Wi-Fi, and syncs your look automatically. You can switch between <b>YouTube Music</b> and <b>Encore</b> icons anytime during setup or in Settings.',
-          'mock.pcLabel': 'Windows Desktop · Up Next & Lyrics',
-          'mock.pillRemote': 'Phone Connected',
-          'mock.pillJam': 'Jam · 3 Guests',
-          'mock.pillDiscord': 'Discord Active',
-          'mock.phoneLabel': 'Phone Companion · Standalone or PC Remote',
-          'mock.phoneSub': 'Control your PC from anywhere on your Wi-Fi',
-          'mock.phoneHint': 'Instant queue sync · Auto-disconnects off Wi-Fi · Works on iPhone via QR',
+          'hero.tip': '<b>Best way to get the phone app:</b> Install Encore on Windows first, then open <b>Phone remote</b> and scan the QR code — your phone installs the app, syncs your Google login securely over Wi-Fi, and gets 1-tap updates automatically.',
           'feat.heading': 'Built to feel effortless.',
-          'feat.sub': 'Everything people love about Spotify Connect, Jam, and desktop music apps — powered by your YouTube Music account.',
+          'feat.sub': 'Everything people love about Spotify Connect, Jam, and native desktop music apps — powered by your YouTube Music library, with automatic updates on Windows and Android.',
           'f1.k': 'PC + Phone',
           'f1.t': 'Control your PC from your phone',
-          'f1.p': 'Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it automatically switches back when Wi-Fi disconnects.',
+          'f1.p': 'Switch between playing on your phone and controlling your Windows PC with a single toggle. Volume buttons, lock screen, and queue stay synced in real time — and it works on iPhone too via QR code.',
           'f2.k': 'Social',
           'f2.t': 'Live Jam sessions with friends',
-          'f2.p': 'Open a Jam from the player bar and let friends scan the QR code. Friends with the app stay on their own account; friends without it just pick a nickname and add songs right away.',
+          'f2.p': 'Start a Jam from the player bar and let friends scan the QR code. Friends with the app stay on their own account; friends without it just pick a nickname and add songs right away.',
           'f3.k': 'Discord',
           'f3.t': 'Discord Rich Presence',
           'f3.p': 'Show the track, artist, album art, and live progress bar on your Discord profile and server activity tabs — complete with a one-click Listen Along button.',
-          'f4.k': 'Your Style',
-          'f4.t': 'YouTube Music or Encore look',
-          'f4.p': 'Pick the sleek black YouTube Music look or the custom Encore theme during installation or anytime in Settings. Includes automatic updates on both Windows and Android.',
           'how.heading': 'Up and running in 30 seconds.',
           's1.t': 'Install on Windows',
-          's1.p': 'Run Encore-Setup.exe, pick YouTube Music or Encore style, and sign in to your Google account once.',
+          's1.p': 'Run Encore-Setup.exe and sign in to your Google account once. Future updates download and install automatically.',
           's2.t': 'Scan from your phone',
-          's2.p': 'Click Phone remote on PC and scan the QR code. Android installs the APK cleanly; iPhone opens the full-screen web remote.',
+          's2.p': 'Open Phone remote on PC and scan the QR code. Android installs the app and syncs your login over Wi-Fi; iPhone opens the full-screen remote.',
           's3.t': 'Listen together',
-          's3.p': 'Control playback from across the room, start a Jam at a party, and stay automatically updated.'
+          's3.p': 'Control playback from across the room, start a Jam when friends come over, and enjoy 1-tap updates.'
         },
         'pt-BR': {
           'nav.features': 'Recursos',
@@ -403,38 +336,28 @@
           'nav.stats': 'Estatísticas',
           'nav.privacy': 'Privacidade',
           'hero.title': 'YouTube Music para PC e Celular — do jeito que o Spotify funciona.',
-          'hero.lead': 'Um player nativo para Windows integrado ao aplicativo de celular. Controle o som do seu PC pelo sofá, crie sessões Jam ao vivo com amigos e mostre o que está ouvindo no Discord.',
+          'hero.lead': 'Um player independente e nativo para Windows integrado ao aplicativo de celular. Controle o som do seu PC pelo sofá, crie sessões Jam ao vivo com amigos e mostre o que está ouvindo no Discord.',
           'hero.dlWin': 'Baixar para Windows',
           'hero.dlApk': 'Baixar APK Android',
-          'hero.tip': '<b>Dica:</b> Instale no Windows primeiro e abra <b>Controle no celular</b> no app do PC para escanear o QR code — o celular baixa o app, conecta no Wi-Fi e sincroniza o visual automaticamente. Você pode alternar entre os ícones <b>YouTube Music</b> e <b>Encore</b> a qualquer momento.',
-          'mock.pcLabel': 'Windows · Fila e Letras',
-          'mock.pillRemote': 'Celular Conectado',
-          'mock.pillJam': 'Jam · 3 Convidados',
-          'mock.pillDiscord': 'Discord Ativo',
-          'mock.phoneLabel': 'App de Celular · Independente ou Controle do PC',
-          'mock.phoneSub': 'Controle o seu PC de qualquer lugar no Wi-Fi',
-          'mock.phoneHint': 'Fila sincronizada · Desconecta ao sair do Wi-Fi · Funciona no iPhone via QR',
+          'hero.tip': '<b>Melhor forma de instalar no celular:</b> Instale o Encore no Windows primeiro, abra <b>Controle no celular</b> e escaneie o QR code — o celular instala o app, sincroniza seu login Google pelo Wi-Fi e recebe atualizações com 1 toque.',
           'feat.heading': 'Feito para ser simples.',
-          'feat.sub': 'Tudo o que você gosta no Spotify Connect, Jam e apps de música para desktop — usando a sua conta do YouTube Music.',
+          'feat.sub': 'Tudo o que você gosta no Spotify Connect, Jam e apps de música para desktop — usando sua biblioteca do YouTube Music, com atualizações automáticas no Windows e Android.',
           'f1.k': 'PC + Celular',
           'f1.t': 'Controle o PC pelo celular',
-          'f1.p': 'Alterne entre tocar no celular ou controlar o PC com um toque. Botões de volume, tela de bloqueio e fila ficam sincronizados em tempo real — e desconecta automaticamente se o Wi-Fi cair.',
+          'f1.p': 'Alterne entre tocar no celular ou controlar o PC com um toque. Botões de volume, tela de bloqueio e fila ficam sincronizados em tempo real — e também funciona no iPhone via QR code.',
           'f2.k': 'Social',
           'f2.t': 'Sessões Jam ao vivo com amigos',
           'f2.p': 'Inicie um Jam na barra do player e deixe amigos escanearem o QR code. Quem já tem o app continua na própria conta; quem não tem só escolhe um apelido e já adiciona músicas.',
           'f3.k': 'Discord',
           'f3.t': 'Discord Rich Presence',
           'f3.p': 'Exiba música, artista, capa do álbum e barra de tempo no seu perfil e na aba de atividades dos servidores do Discord — com botão para ouvir junto.',
-          'f4.k': 'Seu Estilo',
-          'f4.t': 'Visual YouTube Music ou Encore',
-          'f4.p': 'Escolha o visual preto do YouTube Music ou o tema Encore na instalação ou nas Configurações. Inclui atualizações automáticas no Windows e no Android.',
           'how.heading': 'Pronto em 30 segundos.',
           's1.t': 'Instale no Windows',
-          's1.p': 'Execute o Encore-Setup.exe, escolha o visual YouTube Music ou Encore e faça login na sua conta Google.',
+          's1.p': 'Execute o Encore-Setup.exe e faça login na sua conta Google uma vez. Futuras atualizações são baixadas e instaladas automaticamente.',
           's2.t': 'Escaneie com o celular',
-          's2.p': 'Clique em Controle no celular no PC e aponte a câmera. No Android instala o APK; no iPhone abre o controle em tela cheia.',
+          's2.p': 'Abra Controle no celular no PC e aponte a câmera. No Android instala o app e sincroniza seu login; no iPhone abre o controle em tela cheia.',
           's3.t': 'Ouçam juntos',
-          's3.p': 'Controle a música de longe, abra um Jam na festa e receba atualizações automáticas.'
+          's3.p': 'Controle a música de longe, abra um Jam na festa e atualize com 1 toque.'
         }
       };
 
