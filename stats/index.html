@@ -146,7 +146,8 @@
   </div>
 
   <footer>
-    <a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+    <div><a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a></div>
+    <div style="margin-top:8px;color:var(--mut);font-size:12px;" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
   </footer>
 
   <script>
@@ -167,7 +168,8 @@
           'map.btn': 'Open Country & Traffic Map →',
           'rel.title': 'GitHub Releases Breakdown',
           'rel.loading': 'Loading release statistics from GitHub…',
-          'foot.back': '← Back to Encore'
+          'foot.back': '← Back to Encore',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
         },
         'pt-BR': {
           'nav.home': 'Início',
@@ -184,7 +186,8 @@
           'map.btn': 'Abrir Mapa de Países e Tráfego →',
           'rel.title': 'Detalhamento por Versão no GitHub',
           'rel.loading': 'Carregando estatísticas do GitHub…',
-          'foot.back': '← Voltar para o Encore'
+          'foot.back': '← Voltar para o Encore',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.'
         }
       };
 
@@ -230,8 +233,8 @@
             (rel.assets || []).forEach(function (a) {
               var c = Number(a.download_count || 0);
               tot += c;
-              if (/.exe$/i.test(a.name)) win += c;
-              if (/.apk$/i.test(a.name)) apk += c;
+              if (/\.exe$/i.test(a.name)) win += c;
+              if (/\.apk$/i.test(a.name)) apk += c;
               var tr = document.createElement('tr');
               var tdRel = document.createElement('td');
               tdRel.textContent = rel.tag_name || '';
