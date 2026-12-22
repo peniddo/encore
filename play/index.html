@@ -35,7 +35,7 @@
     <div class="status" id="status"></div>
     <div class="actions">
       <a class="btn" id="openAppBtn" href="../" data-umami-event="open-in-app">Open in App</a>
-      <a class="btn sec" id="dlPrimaryBtn" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows">Download for Windows (.exe)</a>
+      <a class="btn sec" id="dlPrimaryBtn" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows">Download for Windows</a>
       <a class="btn ghost" id="webYtmBtn" href="https://music.youtube.com/" data-umami-event="listen-ytm-web">Listen in browser on YouTube Music →</a>
     </div>
     <div class="foot">
@@ -68,7 +68,7 @@
 
       if (isAndroid) {
         dlPrimaryBtn.href = 'https://github.com/peniddo/encore/releases/latest/download/YTM.apk';
-        dlPrimaryBtn.textContent = 'Download Android App (.apk)';
+        dlPrimaryBtn.textContent = 'Download Android App';
         dlPrimaryBtn.setAttribute('data-umami-event', 'download-android-ytm');
       } else if (isIOS) {
         openAppBtn.hidden = true;
