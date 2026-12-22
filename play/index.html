@@ -41,6 +41,7 @@
     <div class="foot">
       Don’t have Encore yet? Download free for Windows or Android. ·
       <a href="../">All Downloads</a> · <a href="../privacy/">Privacy</a>
+      <div style="margin-top:8px;font-size:11.5px;opacity:.85;">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
     </div>
   </main>
 
@@ -66,7 +67,7 @@
       var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
       if (isAndroid) {
-        dlPrimaryBtn.href = 'https://github.com/peniddo/encore/releases/latest/download/YouTube-Music.apk';
+        dlPrimaryBtn.href = 'https://github.com/peniddo/encore/releases/latest/download/YTM.apk';
         dlPrimaryBtn.textContent = 'Download Android App (.apk)';
         dlPrimaryBtn.setAttribute('data-umami-event', 'download-android-ytm');
       } else if (isIOS) {
@@ -76,8 +77,8 @@
       }
 
       if (!v) {
-        titleEl.textContent = 'Encore for YouTube Music';
-        artistEl.textContent = '60 fps lyrics & Wi-Fi phone remote';
+        titleEl.textContent = 'Encore';
+        artistEl.textContent = 'Independent desktop & phone music player';
         openAppBtn.href = '../';
         openAppBtn.textContent = 'View Downloads';
         return;
