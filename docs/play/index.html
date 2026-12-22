@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b492">
+  <title>Listen Along — Encore</title>
+  <meta name="description" content="Open this track directly in Encore on Windows or YouTube Music. Shared live from Discord Rich Presence.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/play/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/play/">
+  <meta property="og:title" content="Listen Along — Encore">
+  <meta property="og:description" content="Open this track directly in Encore on Windows or YouTube Music. Shared live from Discord Rich Presence.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Listen Along — Encore">
+  <meta name="twitter:description" content="Open this track directly in Encore on Windows or YouTube Music. Shared live from Discord Rich Presence.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.80);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.05), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(640px, 100%);
+      margin: 0 auto;
+      height: 56px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+    .brand img { width: 28px; height: 28px; border-radius: 8px; }
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+
+    .wrap {
+      width: min(460px, 100%);
+      margin: 0 auto;
+      padding: 28px 16px max(40px, env(safe-area-inset-bottom));
+      flex: 1;
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      backdrop-filter: blur(18px);
+      display: grid;
+      gap: 16px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+    }
+    .art {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      border-radius: 16px;
+      object-fit: cover;
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.6);
+    }
+    .meta { display: grid; gap: 4px; }
+    h1 { margin: 0; font-size: 21px; line-height: 1.25; letter-spacing: -.02em; }
+    .artist { margin: 0; font-size: 14px; color: var(--mut); }
+    .status { font-size: 12.5px; color: var(--good); min-height: 18px; }
+    .actions { display: grid; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.12);
+    }
+    .btn.sec {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      box-shadow: none;
+    }
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid var(--line);
+      color: var(--mut);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      box-shadow: none;
+    }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 18px 16px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+    footer a { color: var(--mut); text-decoration: none; }
+    footer a:hover { color: var(--ink); }
+
+    @media (max-width: 420px) {
+      .art { width: 176px; height: 176px; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn on" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <img class="art" id="art" alt="">
+      <div class="meta">
+        <h1 id="title">Listen on Encore</h1>
+        <p class="artist" id="artist">YouTube Music</p>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="actions">
+        <a class="btn" id="openAppBtn" href="../" data-umami-event="open-in-app">Open in App</a>
+        <a class="btn sec" id="dlPrimaryBtn" href="https://github.com/peniddo/encore/releases/latest/download/Encore-Setup.exe" data-umami-event="download-windows">Download for Windows</a>
+        <a class="btn ghost" id="webYtmBtn" href="https://music.youtube.com/" data-umami-event="listen-ytm-web">Listen in browser on YouTube Music →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div><a href="../" id="allDlLink">All Downloads</a> · <a href="../privacy/" id="privLink">Privacy</a></div>
+    <div style="margin-top:6px;color:var(--mut);" id="disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var rawV = params.get('v') || '';
+      var v = /^[A-Za-z0-9_-]{6,20}$/.test(rawV) ? rawV : '';
+      var t = params.get('t') || '';
+      var a = params.get('a') || '';
+
+      var art = document.getElementById('art');
+      var titleEl = document.getElementById('title');
+      var artistEl = document.getElementById('artist');
+      var statusEl = document.getElementById('status');
+      var openAppBtn = document.getElementById('openAppBtn');
+      var dlPrimaryBtn = document.getElementById('dlPrimaryBtn');
+      var webYtmBtn = document.getElementById('webYtmBtn');
+
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var isWindows = /Windows/i.test(ua);
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      var I18N = {
+        en: {
+          openApp: 'Open in App',
+          dlWin: 'Download for Windows',
+          dlAndroid: 'Download Android App',
+          getPc: 'Get Encore for Windows PC',
+          viewDl: 'View Downloads',
+          webYtm: 'Listen in browser on YouTube Music →',
+          trying: 'Trying to open Encore… if nothing happens, download below.',
+          allDl: 'All Downloads',
+          priv: 'Privacy',
+          disc: 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.',
+          subDefault: 'Independent desktop & phone music player'
+        },
+        'pt-BR': {
+          openApp: 'Abrir no App',
+          dlWin: 'Baixar para Windows',
+          dlAndroid: 'Baixar app Android',
+          getPc: 'Baixar Encore para Windows PC',
+          viewDl: 'Ver Downloads',
+          webYtm: 'Ouvir no navegador no YouTube Music →',
+          trying: 'Tentando abrir o Encore… se não abrir, baixe abaixo.',
+          allDl: 'Todos os Downloads',
+          priv: 'Privacidade',
+          disc: 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.',
+          subDefault: 'Player independente para PC e celular'
+        }
+      };
+
+      var lang = (function () {
+        try {
+          var s = localStorage.getItem('encore_site_lang');
+          if (s === 'en' || s === 'pt-BR') return s;
+        } catch (e) {}
+        return (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt-BR' : 'en';
+      })();
+
+      function applyLang() {
+        var d = I18N[lang] || I18N.en;
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(function (b) {
+          b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+        });
+        openAppBtn.textContent = v ? d.openApp : d.viewDl;
+        if (isAndroid) {
+          dlPrimaryBtn.href = 'https://github.com/peniddo/encore/releases/latest/download/YTM.apk';
+          dlPrimaryBtn.textContent = d.dlAndroid;
+          dlPrimaryBtn.setAttribute('data-umami-event', 'download-android-ytm');
+        } else if (isIOS) {
+          openAppBtn.hidden = true;
+          dlPrimaryBtn.href = '../';
+          dlPrimaryBtn.textContent = d.getPc;
+        } else {
+          dlPrimaryBtn.textContent = d.dlWin;
+        }
+        webYtmBtn.textContent = d.webYtm;
+        document.getElementById('allDlLink').textContent = d.allDl;
+        document.getElementById('privLink').textContent = d.priv;
+        document.getElementById('disclaimer').textContent = d.disc;
+        if (!v) {
+          titleEl.textContent = 'Encore';
+          artistEl.textContent = d.subDefault;
+          art.hidden = true;
+        } else if (isWindows || isAndroid) {
+          statusEl.textContent = d.trying;
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          lang = b.getAttribute('data-lang') === 'pt-BR' ? 'pt-BR' : 'en';
+          try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+          applyLang();
+        });
+      });
+
+      if (!v) {
+        openAppBtn.href = '../';
+        applyLang();
+        return;
+      }
+
+      art.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(v) + '/hqdefault.jpg';
+      if (t) titleEl.textContent = t;
+      if (a) artistEl.textContent = a;
+      webYtmBtn.href = 'https://music.youtube.com/watch?v=' + encodeURIComponent(v);
+
+      var deepLink = 'encoreremote://play?v=' + encodeURIComponent(v);
+      openAppBtn.href = deepLink;
+      applyLang();
+
+      if (!t) {
+        fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + v) + '&format=json')
+          .then(function (r) { return r.json(); })
+          .then(function (info) {
+            if (info && info.title) titleEl.textContent = info.title;
+            if (info && info.author_name && !a) artistEl.textContent = info.author_name;
+          })
+          .catch(function () {});
+      }
+
+      if (isWindows || isAndroid) {
+        setTimeout(function () {
+          try { location.href = deepLink; } catch (e) {}
+        }, 120);
+      }
+    })();
+  </script>
+</body>
+</html>
