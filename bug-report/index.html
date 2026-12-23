@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b492">
+  <title>Report a Bug — Encore</title>
+  <meta name="description" content="Report a bug in Encore for Windows, Android, or Web. Auto-fills your app version and sends a clean report to the developer.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/bug-report/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/bug-report/">
+  <meta property="og:title" content="Report a Bug — Encore">
+  <meta property="og:description" content="Report a bug in Encore for Windows, Android, or Web. Auto-fills your app version and sends a clean report to the developer.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Report a Bug — Encore">
+  <meta name="twitter:description" content="Report a bug in Encore for Windows, Android, or Web. Auto-fills your app version and sends a clean report to the developer.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.78);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+      --bad: #ff7a80;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.05), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; flex: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .nav-desktop { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .nav-desktop a { color: var(--mut); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap; }
+    .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle svg { width: 18px; height: 18px; display: block; }
+    .mobile-drawer {
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .mobile-drawer a {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mut);
+      text-decoration: none;
+    }
+    .mobile-drawer a:hover, .mobile-drawer a:active { background: rgba(255,255,255,0.07); color: var(--ink); }
+    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
+    .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
+
+    .wrap { width: min(760px, 100%); margin: 0 auto; padding: 36px 24px 68px; flex: 1; display: grid; gap: 22px; align-content: start; }
+    .hero-h { display: grid; gap: 10px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong); color: var(--champagne); }
+    h1 { margin: 0; padding-bottom: 0.12em; line-height: 1.15; font-size: clamp(26px, 4vw, 38px); letter-spacing: -.03em; background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; color: var(--mut); font-size: 15px; line-height: 1.55; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 700; color: var(--champagne); letter-spacing: .04em; text-transform: uppercase; }
+    .input, .select, .textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: rgba(10, 10, 14, 0.9);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--champagne); }
+    .textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
+    .err { margin: 0; font-size: 13px; color: var(--bad); min-height: 18px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      box-shadow: 0 10px 26px rgba(255,255,255,0.12);
+      cursor: pointer;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--ink);
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); }
+    .note { margin: 0; font-size: 12.5px; color: var(--mut); line-height: 1.5; }
+    .note a { color: var(--champagne); text-decoration: none; font-weight: 600; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(22, 22, 28, 0.96);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 500;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
+    footer a { color: var(--mut); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .nav-inner { height: 56px; padding: 0 16px; }
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .wrap { padding: 24px 16px 52px; gap: 18px; }
+      .card { padding: 18px; border-radius: 16px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .btn-row > * { flex: 1 1 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="../" data-t="nav.home">Home</a>
+        <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+        <a href="../stats/" data-t="nav.stats">Stats</a>
+        <a href="../contact/" data-t="nav.contact">Contact</a>
+        <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+        <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
+      <a href="../" data-t="nav.home">Home</a>
+      <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+      <a href="../stats/" data-t="nav.stats">Stats</a>
+      <a href="../contact/" data-t="nav.contact">Contact</a>
+      <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-h">
+      <span class="eyebrow" data-t="eyebrow">Bug Report</span>
+      <h1 data-t="title">Report a bug in Encore</h1>
+      <p class="lead" data-t="lead">Tell us what broke and how to reproduce it. Your report goes straight to the developer.</p>
+    </div>
+
+    <form class="card" id="bugForm">
+      <div class="grid-2">
+        <div class="field">
+          <label for="platformSel" data-t="f.platform">Platform</label>
+          <select id="platformSel" class="select">
+            <option value="Windows PC">Windows PC</option>
+            <option value="Android App">Android App</option>
+            <option value="Web / iOS Browser">Web / iOS Browser</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="versionIn" data-t="f.version">App Version</label>
+          <input id="versionIn" class="input" type="text" maxlength="24" placeholder="e.g. 0.2.12">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="areaSel" data-t="f.area">Feature Area</label>
+        <select id="areaSel" class="select">
+          <option value="Playback & Queue">Playback &amp; Queue</option>
+          <option value="Phone Remote">Phone Remote</option>
+          <option value="Jam Session">Jam Session</option>
+          <option value="Discord Status">Discord Status</option>
+          <option value="Auto-Updates">Auto-Updates</option>
+          <option value="Lyrics">Lyrics</option>
+          <option value="UI / Other">UI / Other</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="titleIn" data-t="f.summary">Short Summary</label>
+        <input id="titleIn" class="input" type="text" maxlength="120" placeholder="e.g. Queue skips the next song after adding from phone">
+      </div>
+
+      <div class="field">
+        <label for="descIn" data-t="f.desc">What happened?</label>
+        <textarea id="descIn" class="textarea" maxlength="2000" placeholder="Describe what happened and what you expected instead..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="stepsIn" data-t="f.steps">Steps to reproduce (optional)</label>
+        <textarea id="stepsIn" class="textarea" maxlength="1500" placeholder="1. Open Encore&#10;2. ..."></textarea>
+      </div>
+
+      <p class="err" id="formErr"></p>
+
+      <div class="btn-row">
+        <button type="submit" class="btn-primary" id="emailSubmitBtn" data-t="btn.email">Send via Email (saklasdev@gmail.com)</button>
+        <button type="button" class="btn-ghost" id="ghSubmitBtn" data-t="btn.gh">Open on GitHub Issues ↗</button>
+        <button type="button" class="btn-ghost" id="copyReportBtn" data-t="btn.copy">Copy report</button>
+      </div>
+
+      <p class="note" data-t="note">Using webmail? Click <b>Copy report</b> and send it to <a href="mailto:saklasdev@gmail.com">saklasdev@gmail.com</a>.</p>
+    </form>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div><a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../contact/" data-t="nav.contact">Contact</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a></div>
+    <div style="margin-top:8px;color:var(--mut);font-size:12px;" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var T = {
+        en: {
+          'nav.home': 'Home',
+          'nav.tech': 'Under the Hood',
+          'nav.stats': 'Stats',
+          'nav.contact': 'Contact',
+          'nav.privacy': 'Privacy',
+          eyebrow: 'Bug Report',
+          title: 'Report a bug in Encore',
+          lead: 'Tell us what broke and how to reproduce it. Your report goes straight to the developer.',
+          'f.platform': 'Platform',
+          'f.version': 'App Version',
+          'f.area': 'Feature Area',
+          'f.summary': 'Short Summary',
+          'f.desc': 'What happened?',
+          'f.steps': 'Steps to reproduce (optional)',
+          'btn.email': 'Send via Email (saklasdev@gmail.com)',
+          'btn.gh': 'Open on GitHub Issues ↗',
+          'btn.copy': 'Copy report',
+          'err.empty': 'Please enter a short summary and description of the bug.',
+          'toast.copied': 'Report copied! Paste it in an email to saklasdev@gmail.com',
+          'foot.back': '← Back to Encore',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
+        },
+        'pt-BR': {
+          'nav.home': 'Início',
+          'nav.tech': 'Detalhes técnicos',
+          'nav.stats': 'Estatísticas',
+          'nav.contact': 'Contato',
+          'nav.privacy': 'Privacidade',
+          eyebrow: 'Reportar bug',
+          title: 'Reportar um bug no Encore',
+          lead: 'Conte o que aconteceu e como reproduzir. Seu relato vai direto para o desenvolvedor.',
+          'f.platform': 'Plataforma',
+          'f.version': 'Versão do App',
+          'f.area': 'Área afetada',
+          'f.summary': 'Resumo curto',
+          'f.desc': 'O que aconteceu?',
+          'f.steps': 'Passos para reproduzir (opcional)',
+          'btn.email': 'Enviar por E-mail (saklasdev@gmail.com)',
+          'btn.gh': 'Abrir no GitHub Issues ↗',
+          'btn.copy': 'Copiar relato',
+          'err.empty': 'Preencha um resumo curto e a descrição do bug.',
+          'toast.copied': 'Relato copiado! Cole em um e-mail para saklasdev@gmail.com',
+          'foot.back': '← Voltar para o Encore',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou YouTube.'
+        }
+      };
+
+      var lang = 'en';
+      try {
+        var saved = localStorage.getItem('encore_site_lang');
+        if (saved === 'en' || saved === 'pt-BR') lang = saved;
+        else if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) lang = 'pt-BR';
+      } catch (e) {}
+
+      function tr(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+        document.querySelectorAll('[data-t]').forEach(function (el) {
+          if (el.dataset.t === 'note') return;
+          el.textContent = tr(el.dataset.t);
+        });
+      }
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+          try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+          applyLang();
+        });
+      });
+
+      var qp = new URLSearchParams(location.search);
+      var qv = (qp.get('v') || '').trim();
+      var qplat = (qp.get('p') || '').trim().toLowerCase();
+      var qbrand = (qp.get('b') || '').trim();
+      if (qv) document.getElementById('versionIn').value = qv;
+      if (qplat === 'android') document.getElementById('platformSel').value = 'Android App';
+      else if (qplat === 'web') document.getElementById('platformSel').value = 'Web / iOS Browser';
+      else if (qplat === 'pc') document.getElementById('platformSel').value = 'Windows PC';
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
+      }
+
+      function buildReport() {
+        var title = document.getElementById('titleIn').value.trim();
+        var desc = document.getElementById('descIn').value.trim();
+        var steps = document.getElementById('stepsIn').value.trim();
+        var platform = document.getElementById('platformSel').value;
+        var version = document.getElementById('versionIn').value.trim() || 'Unknown';
+        var area = document.getElementById('areaSel').value;
+        var errEl = document.getElementById('formErr');
+        if (!title || !desc) {
+          errEl.textContent = tr('err.empty');
+          return null;
+        }
+        errEl.textContent = '';
+        var subject = '[Encore Bug] [' + platform + ' v' + version + '] ' + title;
+        var body = [
+          'Platform: ' + platform,
+          'Version: ' + version,
+          'Area: ' + area,
+          qbrand ? ('Style: ' + qbrand) : '',
+          '',
+          'What happened:',
+          desc,
+          steps ? ('\nSteps to reproduce:\n' + steps) : ''
+        ].filter(Boolean).join('\n');
+        return { subject: subject, body: body };
+      }
+
+      document.getElementById('bugForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = buildReport();
+        if (!r) return;
+        location.href = 'mailto:saklasdev@gmail.com?subject=' + encodeURIComponent(r.subject) + '&body=' + encodeURIComponent(r.body);
+      });
+
+      document.getElementById('ghSubmitBtn').addEventListener('click', function () {
+        var r = buildReport();
+        if (!r) return;
+        var url = 'https://github.com/peniddo/encore/issues/new?title=' + encodeURIComponent(r.subject) + '&body=' + encodeURIComponent(r.body);
+        window.open(url, '_blank', 'noopener');
+      });
+
+      document.getElementById('copyReportBtn').addEventListener('click', function () {
+        var r = buildReport();
+        if (!r) return;
+        var full = r.subject + '\n\n' + r.body;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(full).then(function () { toast(tr('toast.copied')); });
+        } else {
+          toast('saklasdev@gmail.com');
+        }
+      });
+
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileNav = document.getElementById('mobileNav');
+      var menuIcon = document.getElementById('menuIcon');
+      function setMenu(open) {
+        mobileNav.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIcon.innerHTML = open ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuToggle.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+      mobileNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mobileNav.hidden) setMenu(false); });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
