@@ -180,6 +180,29 @@
     td.mut { color: var(--mut); white-space: nowrap; }
     td:first-child { white-space: nowrap; }
 
+    .ver-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ver-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--mut);
+    }
+    .ver-pill b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .ver-list { display: grid; gap: 12px; }
+    .ver-row { display: grid; gap: 6px; }
+    .ver-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .ver-tag { font-weight: 800; font-size: 14.5px; color: var(--ink); }
+    .ver-meta { font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .ver-meta b { color: var(--good); }
+    .ver-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
+    .ver-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--champagne), var(--good)); }
+    .ver-note { font-size: 12.5px; color: var(--dim); }
+
     footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
     footer a { color: var(--mut); text-decoration: none; }
     footer a:hover { color: var(--ink); text-decoration: underline; }
@@ -212,6 +235,7 @@
         <a href="../" data-t="nav.home">Home</a>
         <a href="../technical/" data-t="nav.tech">Under the Hood</a>
         <a href="./" class="active" data-t="nav.stats">Stats</a>
+        <a href="../contact/" data-t="nav.contact">Contact</a>
         <a href="../privacy/" data-t="nav.privacy">Privacy</a>
         <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -229,6 +253,7 @@
       <a href="../" data-t="nav.home">Home</a>
       <a href="../technical/" data-t="nav.tech">Under the Hood</a>
       <a href="./" class="active" data-t="nav.stats">Stats</a>
+      <a href="../contact/" data-t="nav.contact">Contact</a>
       <a href="../privacy/" data-t="nav.privacy">Privacy</a>
       <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
     </nav>
@@ -245,6 +270,14 @@
       <div class="kpi"><small data-t="kpi.tot">Total Downloads</small><b id="totDl">—</b></div>
       <div class="kpi"><small data-t="kpi.win">Windows</small><b id="winDl">—</b></div>
       <div class="kpi"><small data-t="kpi.apk">Android</small><b id="apkDl">—</b></div>
+    </section>
+
+    <section class="panel">
+      <h2 data-t="ver.title">Active Users by Version (Last 30 Days)</h2>
+      <p data-t="ver.desc">Anonymous count and share of active Windows and Android devices running each Encore version.</p>
+      <div class="ver-kpis" id="verKpis" hidden></div>
+      <div class="ver-list" id="verBox"><p data-t="ver.loading">Loading active version distribution…</p></div>
+      <div class="ver-note" data-t="ver.note">Version adoption tracking starts with v0.2.13+ using an anonymous random install ID (no IP or Google account data).</div>
     </section>
 
     <section class="panel">
@@ -271,7 +304,13 @@
           'nav.home': 'Home',
           'nav.tech': 'Under the Hood',
           'nav.stats': 'Stats',
+          'nav.contact': 'Contact',
           'nav.privacy': 'Privacy',
+          'ver.title': 'Active Users by Version (Last 30 Days)',
+          'ver.desc': 'Anonymous count and share of active Windows and Android devices running each Encore version.',
+          'ver.loading': 'Loading active version distribution…',
+          'ver.empty': 'No active devices have reported yet (begins once users update to v0.2.13+).',
+          'ver.note': 'Version adoption tracking starts with v0.2.13+ using an anonymous random install ID (no IP or Google account data).',
           eyebrow: 'Live telemetry · Cookie-free',
           title: 'Download & Country Analytics',
           lead: 'Real-time release download counts from GitHub and anonymous country-level traffic powered by Umami Cloud.',
@@ -290,7 +329,13 @@
           'nav.home': 'Início',
           'nav.tech': 'Detalhes técnicos',
           'nav.stats': 'Estatísticas',
+          'nav.contact': 'Contato',
           'nav.privacy': 'Privacidade',
+          'ver.title': 'Usuários Ativos por Versão (Últimos 30 Dias)',
+          'ver.desc': 'Contagem anônima e porcentagem de dispositivos Windows e Android ativos em cada versão do Encore.',
+          'ver.loading': 'Carregando distribuição de versões ativas…',
+          'ver.empty': 'Nenhum dispositivo ativo reportou ainda (começa quando os usuários atualizarem para v0.2.13+).',
+          'ver.note': 'A contagem por versão começa na v0.2.13+ usando um ID aleatório anônimo (sem IP ou dados da conta Google).',
           eyebrow: 'Dados ao vivo · Sem cookies',
           title: 'Estatísticas de Downloads e Países',
           lead: 'Contagem de downloads em tempo real via GitHub Releases e mapa anônimo de visitantes por país via Umami Cloud.',
@@ -347,6 +392,51 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && !mobileNav.hidden) setMenuOpen(false);
       });
+
+      fetch('https://encore-jam-relay.peniddo.workers.dev/api/version-stats', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          var box = document.getElementById('verBox');
+          var kpis = document.getElementById('verKpis');
+          var curLang = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en';
+          var d = T[curLang] || T.en;
+          var list = Array.isArray(data && data.versions) ? data.versions : [];
+          var totalActive = Number((data && data.totalActive) || 0);
+          if (!list.length || totalActive === 0) {
+            box.textContent = d['ver.empty'];
+            return;
+          }
+          kpis.hidden = false;
+          kpis.innerHTML =
+            '<span class="ver-pill">Active (30d): <b>' + totalActive.toLocaleString() + '</b></span>' +
+            '<span class="ver-pill">Windows PC: <b>' + Number(data.pcActive || 0).toLocaleString() + '</b></span>' +
+            '<span class="ver-pill">Android: <b>' + Number(data.androidActive || 0).toLocaleString() + '</b></span>';
+          box.innerHTML = '';
+          list.forEach(function (v) {
+            var row = document.createElement('div');
+            row.className = 'ver-row';
+            var top = document.createElement('div');
+            top.className = 'ver-top';
+            var tag = document.createElement('span');
+            tag.className = 'ver-tag';
+            tag.textContent = 'v' + v.version;
+            var meta = document.createElement('span');
+            meta.className = 'ver-meta';
+            meta.innerHTML = '<b>' + Number(v.pct || 0).toFixed(1) + '%</b> · ' + Number(v.users || 0).toLocaleString() + ' users (' + Number(v.pc || 0) + ' PC, ' + Number(v.android || 0) + ' Android)';
+            top.append(tag, meta);
+            var bar = document.createElement('div');
+            bar.className = 'ver-bar';
+            var fill = document.createElement('div');
+            fill.className = 'ver-fill';
+            fill.style.width = Math.max(2, Math.min(100, Number(v.pct || 0))) + '%';
+            bar.appendChild(fill);
+            row.append(top, bar);
+            box.appendChild(row);
+          });
+        })
+        .catch(function () {
+          document.getElementById('verBox').textContent = 'Could not load version distribution right now.';
+        });
 
       fetch('https://api.github.com/repos/peniddo/encore/releases')
         .then(function (r) { return r.json(); })
