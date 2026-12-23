@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c9b492">
+  <title>Contact the Developer — Encore</title>
+  <meta name="description" content="Get in touch with the developer of Encore via email, visit the Saklas portfolio, or submit a bug report.">
+  <link rel="canonical" href="https://peniddo.github.io/encore/contact/">
+  <link rel="icon" href="../icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Encore">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta property="og:url" content="https://peniddo.github.io/encore/contact/">
+  <meta property="og:title" content="Contact the Developer — Encore">
+  <meta property="og:description" content="Get in touch with the developer of Encore via email, visit the Saklas portfolio, or submit a bug report.">
+  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact the Developer — Encore">
+  <meta name="twitter:description" content="Get in touch with the developer of Encore via email, visit the Saklas portfolio, or submit a bug report.">
+  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
+  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
+  <style>
+    :root {
+      --bg: #060608;
+      --surface: rgba(20, 20, 26, 0.76);
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --ink: #f5f5f7;
+      --mut: #9e9eab;
+      --dim: #6e6e7a;
+      --champagne: #e8dcc8;
+      --good: #62d89f;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(232, 220, 200, 0.11), transparent 60%),
+        radial-gradient(circle at 85% 25%, rgba(98, 216, 159, 0.05), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(6, 6, 8, 0.80);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: min(1100px, 100%);
+      margin: 0 auto;
+      height: 60px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; flex: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .nav-desktop { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+    .nav-desktop a { color: var(--mut); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap; }
+    .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
+    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
+    .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
+    .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
+    .lang-btn.on { background: var(--ink); color: #060608; }
+    .menu-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.06);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .menu-toggle svg { width: 18px; height: 18px; display: block; }
+    .mobile-drawer {
+      background: rgba(12, 12, 16, 0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-bottom: 1px solid var(--line-strong);
+      padding: 10px 16px 18px;
+      display: grid;
+      gap: 4px;
+    }
+    .mobile-drawer a {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--mut);
+      text-decoration: none;
+    }
+    .mobile-drawer a:hover, .mobile-drawer a:active { background: rgba(255,255,255,0.07); color: var(--ink); }
+    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
+    .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
+
+    .wrap { width: min(820px, 100%); margin: 0 auto; padding: 40px 24px 68px; flex: 1; display: grid; gap: 24px; align-content: start; }
+    .hero-h { display: grid; gap: 10px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong); color: var(--champagne); }
+    h1 { margin: 0; padding-bottom: 0.14em; line-height: 1.15; font-size: clamp(28px, 4vw, 42px); letter-spacing: -.03em; background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin: 0; color: var(--mut); font-size: 15.5px; line-height: 1.55; max-width: 600px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px;
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    .card-kicker { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--champagne); }
+    .card h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut); }
+    .email-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line-strong);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: break-all;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font: inherit;
+      font-weight: 800;
+      font-size: 14px;
+      text-decoration: none;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
+      box-shadow: 0 10px 26px rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: transform .14s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(255,255,255,0.05);
+      cursor: pointer;
+      transition: background .14s, transform .14s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(22, 22, 28, 0.96);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 500;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
+    footer a { color: var(--mut); text-decoration: none; }
+    footer a:hover { color: var(--ink); text-decoration: underline; }
+
+    @media (max-width: 780px) {
+      .nav-inner { height: 56px; padding: 0 16px; }
+      .nav-desktop { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .wrap { padding: 26px 16px 52px; gap: 20px; }
+      .card { padding: 20px; border-radius: 16px; }
+      .btn-row > * { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="../">
+        <img src="../icon.png" alt="Encore">
+        <span>Encore</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="../" data-t="nav.home">Home</a>
+        <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+        <a href="../stats/" data-t="nav.stats">Stats</a>
+        <a href="./" class="active" data-t="nav.contact">Contact</a>
+        <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+        <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn on" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="pt-BR">PT-BR</button>
+        </div>
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
+      <a href="../" data-t="nav.home">Home</a>
+      <a href="../technical/" data-t="nav.tech">Under the Hood</a>
+      <a href="../stats/" data-t="nav.stats">Stats</a>
+      <a href="./" class="active" data-t="nav.contact">Contact</a>
+      <a href="../privacy/" data-t="nav.privacy">Privacy</a>
+      <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero-h">
+      <span class="eyebrow" data-t="eyebrow">Developer Contact</span>
+      <h1 data-t="title">Talk to the developer</h1>
+      <p class="lead" data-t="lead">Questions, feature ideas, partnerships, or feedback about Encore? Reach out directly or explore more projects.</p>
+    </div>
+
+    <div class="cards">
+      <section class="card">
+        <span class="card-kicker" data-t="email.kicker">Direct Email</span>
+        <h2 data-t="email.title">Send an email</h2>
+        <p data-t="email.desc">The fastest way to reach the developer directly for questions, suggestions, or support.</p>
+        <div class="email-pill">saklasdev@gmail.com</div>
+        <div class="btn-row">
+          <a class="btn-primary" href="mailto:saklasdev@gmail.com?subject=Encore%20Contact" data-t="email.btn">Email saklasdev@gmail.com</a>
+          <button type="button" class="btn-ghost" id="copyEmailBtn" data-t="email.copy">Copy email</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="card-kicker" data-t="web.kicker">Developer Site</span>
+        <h2 data-t="web.title">Saklas</h2>
+        <p data-t="web.desc">Check out other apps, experiments, and projects built by the developer behind Encore.</p>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://saklas.pages.dev/" target="_blank" rel="noopener noreferrer" data-t="web.btn">Visit saklas.pages.dev →</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <span class="card-kicker" data-t="bug.kicker">Found a problem?</span>
+      <h2 data-t="bug.title">Report a bug</h2>
+      <p data-t="bug.desc">Use the structured bug report page so we get your app version, platform, and steps to reproduce cleanly.</p>
+      <div class="btn-row">
+        <a class="btn-primary" href="../bug-report/" data-t="bug.btn">Open Bug Report Form →</a>
+        <a class="btn-ghost" href="https://github.com/peniddo/encore/issues" target="_blank" rel="noopener" data-t="bug.gh">GitHub Issues ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <div><a href="../" data-t="foot.back">← Back to Encore</a> · <a href="../bug-report/" data-t="bug.title">Report a bug</a> · <a href="../privacy/" data-t="nav.privacy">Privacy</a></div>
+    <div style="margin-top:8px;color:var(--mut);font-size:12px;" data-t="foot.disclaimer">Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var T = {
+        en: {
+          'nav.home': 'Home',
+          'nav.tech': 'Under the Hood',
+          'nav.stats': 'Stats',
+          'nav.contact': 'Contact',
+          'nav.privacy': 'Privacy',
+          eyebrow: 'Developer Contact',
+          title: 'Talk to the developer',
+          lead: 'Questions, feature ideas, partnerships, or feedback about Encore? Reach out directly or explore more projects.',
+          'email.kicker': 'Direct Email',
+          'email.title': 'Send an email',
+          'email.desc': 'The fastest way to reach the developer directly for questions, suggestions, or support.',
+          'email.btn': 'Email saklasdev@gmail.com',
+          'email.copy': 'Copy email',
+          'email.copied': 'Email copied!',
+          'web.kicker': 'Developer Site',
+          'web.title': 'Saklas',
+          'web.desc': 'Check out other apps, experiments, and projects built by the developer behind Encore.',
+          'web.btn': 'Visit saklas.pages.dev →',
+          'bug.kicker': 'Found a problem?',
+          'bug.title': 'Report a bug',
+          'bug.desc': 'Use the structured bug report page so we get your app version, platform, and steps to reproduce cleanly.',
+          'bug.btn': 'Open Bug Report Form →',
+          'bug.gh': 'GitHub Issues ↗',
+          'foot.back': '← Back to Encore',
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
+        },
+        'pt-BR': {
+          'nav.home': 'Início',
+          'nav.tech': 'Detalhes técnicos',
+          'nav.stats': 'Estatísticas',
+          'nav.contact': 'Contato',
+          'nav.privacy': 'Privacidade',
+          eyebrow: 'Contato com o dev',
+          title: 'Fale com o desenvolvedor',
+          lead: 'Dúvidas, ideias de recursos, parcerias ou feedback sobre o Encore? Fale diretamente ou conheça outros projetos.',
+          'email.kicker': 'E-mail direto',
+          'email.title': 'Envie um e-mail',
+          'email.desc': 'A forma mais rápida de falar com o desenvolvedor para dúvidas, sugestões ou suporte.',
+          'email.btn': 'Enviar e-mail para saklasdev@gmail.com',
+          'email.copy': 'Copiar e-mail',
+          'email.copied': 'E-mail copiado!',
+          'web.kicker': 'Site do desenvolvedor',
+          'web.title': 'Saklas',
+          'web.desc': 'Conheça outros apps, experimentos e projetos feitos pelo desenvolvedor do Encore.',
+          'web.btn': 'Visitar saklas.pages.dev →',
+          'bug.kicker': 'Encontrou um problema?',
+          'bug.title': 'Reportar um bug',
+          'bug.desc': 'Use o formulário de bug para enviar a versão do app, plataforma e os passos para reproduzir.',
+          'bug.btn': 'Abrir página de Bug Report →',
+          'bug.gh': 'GitHub Issues ↗',
+          'foot.back': '← Voltar para o Encore',
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou YouTube.'
+        }
+      };
+
+      var lang = 'en';
+      try {
+        var saved = localStorage.getItem('encore_site_lang');
+        if (saved === 'en' || saved === 'pt-BR') lang = saved;
+        else if ((navigator.language || '').toLowerCase().indexOf('pt') === 0) lang = 'pt-BR';
+      } catch (e) {}
+
+      function tr(k) { return (T[lang] && T[lang][k]) || T.en[k] || k; }
+      function applyLang() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.lang === lang); });
+        document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = tr(el.dataset.t); });
+      }
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          lang = b.dataset.lang === 'pt-BR' ? 'pt-BR' : 'en';
+          try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+          applyLang();
+        });
+      });
+
+      var toastTimer = null;
+      function toast(msg) {
+        var el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+      }
+
+      document.getElementById('copyEmailBtn').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('saklasdev@gmail.com').then(function () {
+            toast(tr('email.copied'));
+          }).catch(function () {
+            toast('saklasdev@gmail.com');
+          });
+        } else {
+          toast('saklasdev@gmail.com');
+        }
+      });
+
+      var menuToggle = document.getElementById('menuToggle');
+      var mobileNav = document.getElementById('mobileNav');
+      var menuIcon = document.getElementById('menuIcon');
+      function setMenu(open) {
+        mobileNav.hidden = !open;
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuIcon.innerHTML = open ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<path d="M4 7h16M4 12h16M4 17h16"/>';
+      }
+      menuToggle.addEventListener('click', function () { setMenu(mobileNav.hidden); });
+      mobileNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mobileNav.hidden) setMenu(false); });
+
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
