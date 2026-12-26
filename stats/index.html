@@ -3,51 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#c9b492">
-  <title>Encore — Live Download &amp; Country Stats</title>
-  <meta name="description" content="Public release download counts and anonymous country breakdown for Encore — updated live.">
-  <link rel="canonical" href="https://peniddo.github.io/encore/stats/">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#060608">
+  <title>Encore — Analytics Console</title>
   <link rel="icon" href="../icon.png" type="image/png">
   <link rel="apple-touch-icon" href="../icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Encore">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:locale:alternate" content="pt_BR">
-  <meta property="og:url" content="https://peniddo.github.io/encore/stats/">
-  <meta property="og:title" content="Encore — Live Download &amp; Country Stats">
-  <meta property="og:description" content="Public release download counts and anonymous country breakdown for Encore — updated live.">
-  <meta property="og:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
-  <meta property="og:image:secure_url" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Encore — Live Download &amp; Country Stats">
-  <meta name="twitter:description" content="Public release download counts and anonymous country breakdown for Encore — updated live.">
-  <meta name="twitter:image" content="https://peniddo.github.io/encore/og-card.jpg?v=1">
-  <meta name="twitter:image:alt" content="Encore desktop player and companion phone remote for YouTube Music">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="39576a42-da75-4040-8fef-db84063d2756"></script>
   <style>
     :root {
       --bg: #060608;
-      --surface: rgba(20, 20, 26, 0.72);
-      --line: rgba(255, 255, 255, 0.09);
-      --line-strong: rgba(255, 255, 255, 0.18);
+      --bg-elev: #0d0e13;
+      --surface: rgba(20, 21, 28, 0.78);
+      --surface-strong: rgba(28, 30, 40, 0.88);
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.17);
       --ink: #f5f5f7;
-      --mut: #9e9eab;
-      --dim: #6e6e7a;
+      --mut: #a0a3b2;
+      --dim: #6f7384;
       --champagne: #e8dcc8;
+      --champagne-soft: rgba(232, 220, 200, 0.14);
       --good: #62d89f;
+      --good-soft: rgba(98, 216, 159, 0.14);
+      --win: #67b7ff;
+      --win-soft: rgba(103, 183, 255, 0.15);
+      --and: #62d89f;
+      --and-soft: rgba(98, 216, 159, 0.15);
+      --bundle: #e8b878;
+      --warn: #f0b367;
     }
     * { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       min-height: 100vh;
       background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 220, 200, 0.1), transparent 60%),
-        radial-gradient(circle at 85% 20%, rgba(98, 216, 159, 0.05), transparent 45%),
+        radial-gradient(ellipse 85% 42% at 50% -12%, rgba(232, 220, 200, 0.095), transparent 62%),
+        radial-gradient(circle at 88% 18%, rgba(103, 183, 255, 0.055), transparent 44%),
+        radial-gradient(circle at 12% 38%, rgba(98, 216, 159, 0.045), transparent 45%),
         var(--bg);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -56,17 +49,18 @@
       flex-direction: column;
     }
 
+    /* Sticky frosted header (Stats intentionally omitted from public links) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 200;
-      background: rgba(6, 6, 8, 0.80);
+      background: rgba(6, 6, 8, 0.84);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--line);
     }
     .nav-inner {
-      width: min(1100px, 100%);
+      width: min(1160px, 100%);
       margin: 0 auto;
       height: 60px;
       padding: 0 20px;
@@ -77,10 +71,21 @@
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; flex: none; }
     .brand img { width: 30px; height: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.6); }
+    .unlisted-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--champagne);
+      background: rgba(232, 220, 200, 0.1);
+      border: 1px solid rgba(232, 220, 200, 0.22);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-left: 2px;
+    }
     .nav-desktop { display: flex; align-items: center; gap: 6px; margin-left: auto; }
     .nav-desktop a { color: var(--mut); text-decoration: none; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; transition: color .15s, background .15s; white-space: nowrap; }
     .nav-desktop a:hover { color: var(--ink); background: rgba(255,255,255,0.06); }
-    .nav-desktop a.active { color: var(--ink); background: rgba(255,255,255,0.09); }
     .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
     .lang-switch { display: inline-flex; background: rgba(255,255,255,0.06); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
     .lang-btn { border: 0; background: transparent; color: var(--mut); font: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 999px; cursor: pointer; line-height: 1; }
@@ -121,106 +126,416 @@
       text-decoration: none;
     }
     .mobile-drawer a:hover, .mobile-drawer a:active { background: rgba(255,255,255,0.07); color: var(--ink); }
-    .mobile-drawer a.active { background: rgba(255,255,255,0.09); color: var(--ink); }
     .mobile-drawer a .ext { font-size: 13px; color: var(--dim); }
 
-    .wrap { width: min(980px, 100%); margin: 0 auto; padding: 36px 24px 64px; flex: 1; display: grid; gap: 32px; align-content: start; }
-    .hero-h { display: grid; gap: 10px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; width: fit-content; padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(255,255,255,0.05); border: 1px solid var(--line-strong); color: var(--champagne); }
-    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
-    h1 { margin: 0; padding-bottom: 0.14em; line-height: 1.16; font-size: clamp(26px, 3.8vw, 40px); letter-spacing: -.03em; background: linear-gradient(180deg, #ffffff 0%, #c8c8d4 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .lead { margin: 0; color: var(--mut); font-size: 15px; line-height: 1.55; max-width: 600px; }
+    /* Main Layout */
+    .wrap {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+      flex: 1;
+      display: grid;
+      gap: 24px;
+      align-content: start;
+    }
 
-    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    /* Header row */
+    .top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-h { display: grid; gap: 8px; }
+    .eyebrow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      color: var(--mut);
+    }
+    .meta-chip.accent { color: var(--champagne); border-color: rgba(232,220,200,0.22); background: rgba(232,220,200,0.07); }
+    .dot-live { width: 7px; height: 7px; border-radius: 50%; background: var(--good); box-shadow: 0 0 8px var(--good); }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+    .lead { margin: 0; color: var(--mut); font-size: 14.5px; line-height: 1.55; max-width: 640px; }
+
+    .actions-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(255,255,255,0.05);
+      color: var(--ink);
+      transition: background .14s, border-color .14s, transform .12s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.26); }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      border-radius: 999px;
+      padding: 11px 20px;
+      border: 0;
+      color: #060608;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e5ec 100%);
+      box-shadow: 0 8px 24px rgba(255,255,255,0.12);
+    }
+    .btn-primary:hover { background: #ffffff; transform: translateY(-1px); }
+    .btn svg { width: 15px; height: 15px; flex: none; }
+    .spin { animation: spin .75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+    }
     .kpi {
-      background: var(--surface);
+      background: linear-gradient(180deg, rgba(255,255,255,0.032) 0%, rgba(255,255,255,0.01) 100%), var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 17px;
+      display: grid;
+      gap: 6px;
+      align-content: start;
+      transition: border-color .16s;
+    }
+    .kpi:hover { border-color: var(--line-strong); }
+    .kpi-label {
+      color: var(--champagne);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kpi-val {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.08;
+      color: var(--ink);
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--mut);
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub b { color: var(--ink); font-weight: 700; }
+    .kpi-sub .good { color: var(--good); }
+    .kpi-sub .win { color: var(--win); }
+
+    /* Panels & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-main-side { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16px; }
+    .panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0.005) 100%), var(--surface);
       border: 1px solid var(--line);
       border-radius: 18px;
       padding: 22px;
       display: grid;
-      gap: 8px;
+      gap: 16px;
+      align-content: start;
     }
-    .kpi small { color: var(--champagne); font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
-    .kpi b { font-size: 36px; letter-spacing: -.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .panel-head h2 { margin: 0; font-size: 17px; letter-spacing: -.018em; }
+    .panel-sub { margin: 4px 0 0; font-size: 13px; color: var(--mut); line-height: 1.48; }
 
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 24px;
-      display: grid;
-      gap: 14px;
-    }
-    .panel h2 { margin: 0; font-size: 18px; letter-spacing: -.015em; }
-    .panel p { margin: 0; font-size: 14px; color: var(--mut); line-height: 1.55; max-width: 660px; }
-    .btn-primary {
+    /* Segmented Controls */
+    .seg {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: fit-content;
-      border-radius: 999px;
-      padding: 13px 24px;
-      font-weight: 800;
-      font-size: 14px;
-      text-decoration: none;
-      color: #060608;
-      background: linear-gradient(180deg, #ffffff 0%, #e5e5ec 100%);
-      box-shadow: 0 10px 26px rgba(255,255,255,0.12);
-      transition: transform .14s;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
     }
-    .btn-primary:hover { transform: translateY(-1px); }
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--mut);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background .14s, color .14s;
+      white-space: nowrap;
+    }
+    .seg button.on { background: rgba(255,255,255,0.14); color: var(--ink); }
+    .seg button:hover:not(.on) { color: var(--ink); }
 
-    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); }
-    th { color: var(--champagne); font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
-    tr:last-child td { border-bottom: 0; }
-    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
-    td.mut { color: var(--mut); white-space: nowrap; }
-    td:first-child { white-space: nowrap; }
+    /* Legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--mut); }
+    .leg-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 3px; flex: none; }
 
-    .ver-kpis { display: flex; flex-wrap: wrap; gap: 8px; }
+    /* SVG Timeline Chart */
+    .chart-shell { position: relative; width: 100%; }
+    .chart-svg { width: 100%; height: 240px; display: block; overflow: visible; }
+    .chart-grid { stroke: rgba(255,255,255,0.07); stroke-width: 1; }
+    .chart-axis { fill: var(--dim); font-size: 10.5px; font-family: inherit; font-variant-numeric: tabular-nums; }
+    .chart-bar-grp { cursor: pointer; }
+    .chart-bar-grp:hover .bar-bg { fill: rgba(255,255,255,0.05); }
+    .chart-tip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      background: rgba(14, 15, 22, 0.96);
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--ink);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.65);
+      min-width: 175px;
+      display: grid;
+      gap: 4px;
+      transform: translate(-50%, -108%);
+      white-space: nowrap;
+    }
+    .chart-tip b { font-size: 13px; color: var(--champagne); }
+    .chart-tip .t-row { display: flex; justify-content: space-between; gap: 14px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .chart-tip .t-row strong { color: var(--ink); }
+
+    /* Proportional Split Bars */
+    .split-block { display: grid; gap: 8px; }
+    .split-head { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; align-items: baseline; flex-wrap: wrap; }
+    .split-head strong { color: var(--ink); }
+    .split-head span { color: var(--mut); font-variant-numeric: tabular-nums; font-size: 12.5px; }
+    .stacked-bar {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      overflow: hidden;
+      display: flex;
+      gap: 2px;
+    }
+    .stacked-seg { height: 100%; transition: width .35s ease; }
+
+    /* Breakdown Rows */
+    .metric-list { display: grid; gap: 11px; }
+    .metric-row { display: grid; gap: 6px; }
+    .metric-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 13.5px; flex-wrap: wrap; }
+    .metric-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--ink); }
+    .metric-val { font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .metric-val b { color: var(--ink); }
+    .bar-track { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.065); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width .35s ease; }
+
+    /* Version Distribution */
+    .ver-pills { display: flex; flex-wrap: wrap; gap: 8px; }
     .ver-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--mut);
+      font-variant-numeric: tabular-nums;
+    }
+    .ver-pill b { color: var(--ink); }
+    .ver-list { display: grid; gap: 13px; }
+    .ver-row { display: grid; gap: 6px; }
+    .ver-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .ver-left { display: inline-flex; align-items: center; gap: 8px; }
+    .ver-tag { font-weight: 800; font-size: 14.5px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .badge.latest { background: var(--good-soft); color: var(--good); }
+    .badge.behind { background: rgba(240, 179, 103, 0.14); color: var(--warn); }
+    .ver-meta { font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .ver-meta b { color: var(--good); }
+    .ver-note { font-size: 12px; color: var(--dim); line-height: 1.45; }
+
+    /* Fact Grid (Velocity / Repo / Size) */
+    .fact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .fact {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: grid;
+      gap: 4px;
+    }
+    .fact small { font-size: 11px; color: var(--dim); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+    .fact b { font-size: 16px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .fact span { font-size: 11.5px; color: var(--mut); }
+
+    /* Donut Layout */
+    .donut-wrap { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .donut-svg { width: 132px; height: 132px; flex: none; }
+    .donut-legend { flex: 1; min-width: 190px; display: grid; gap: 9px; }
+
+    /* Releases Explorer */
+    .explorer-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .filter-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .search-box {
       background: rgba(255,255,255,0.05);
       border: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--mut);
+      border-radius: 10px;
+      padding: 7px 12px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      min-width: 185px;
+      outline: none;
     }
-    .ver-pill b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .ver-list { display: grid; gap: 12px; }
-    .ver-row { display: grid; gap: 6px; }
-    .ver-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .ver-tag { font-weight: 800; font-size: 14.5px; color: var(--ink); }
-    .ver-meta { font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
-    .ver-meta b { color: var(--good); }
-    .ver-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
-    .ver-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--champagne), var(--good)); }
-    .ver-note { font-size: 12.5px; color: var(--dim); }
+    .search-box:focus { border-color: var(--line-strong); background: rgba(255,255,255,0.08); }
+    .select-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 7px 11px;
+      color: var(--ink);
+      font: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+    .select-box option { background: #101218; color: var(--ink); }
 
-    footer { border-top: 1px solid var(--line); padding: 20px 16px max(24px, env(safe-area-inset-bottom)); text-align: center; font-size: 12.5px; color: var(--dim); }
+    /* Grouped Release Cards */
+    .rel-cards { display: grid; gap: 10px; }
+    .rel-card {
+      background: rgba(255,255,255,0.025);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .rel-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      transition: background .14s;
+    }
+    .rel-card summary::-webkit-details-marker { display: none; }
+    .rel-card summary:hover { background: rgba(255,255,255,0.035); }
+    .rel-tag-col { display: flex; align-items: center; gap: 8px; min-width: 112px; }
+    .rel-tag-col strong { font-size: 15px; font-variant-numeric: tabular-nums; }
+    .rel-mid { display: grid; gap: 5px; min-width: 0; }
+    .rel-mid-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; color: var(--mut); font-variant-numeric: tabular-nums; }
+    .rel-right { text-align: right; display: grid; gap: 2px; font-variant-numeric: tabular-nums; }
+    .rel-right strong { font-size: 17px; color: var(--ink); }
+    .rel-right small { font-size: 11.5px; color: var(--dim); }
+    .rel-body { border-top: 1px solid var(--line); padding: 12px 16px 14px; background: rgba(0,0,0,0.22); display: grid; gap: 10px; }
+    .rel-link { font-size: 12px; color: var(--champagne); text-decoration: none; font-weight: 700; width: fit-content; }
+    .rel-link:hover { text-decoration: underline; }
+
+    /* Data Table */
+    .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--line); }
+    th { color: var(--champagne); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    td.mut { color: var(--mut); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    td:first-child { white-space: nowrap; }
+    .plat-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .plat-tag.win { background: var(--win-soft); color: var(--win); }
+    .plat-tag.and { background: var(--and-soft); color: var(--and); }
+    .plat-tag.bundle { background: rgba(232, 184, 120, 0.14); color: var(--bundle); }
+    .plat-tag.meta { background: rgba(255,255,255,0.07); color: var(--mut); }
+
+    /* External Analytics CTA Panel */
+    .cta-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .cta-links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 16px max(24px, env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--dim);
+    }
     footer a { color: var(--mut); text-decoration: none; }
     footer a:hover { color: var(--ink); text-decoration: underline; }
 
+    @media (max-width: 1060px) {
+      .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-main-side, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
     @media (max-width: 780px) {
       .nav-inner { height: 56px; padding: 0 16px; }
       .nav-desktop { display: none; }
       .menu-toggle { display: inline-flex; }
-      .wrap { padding: 24px 16px 52px; gap: 22px; }
-      .panel { padding: 18px; border-radius: 16px; }
-      .btn-primary { width: 100%; }
-      th, td { padding: 10px 8px; font-size: 13px; }
+      .wrap { padding: 22px 14px 52px; gap: 18px; }
+      .panel { padding: 17px; border-radius: 16px; }
+      .rel-card summary { grid-template-columns: 1fr auto; }
+      .rel-mid { grid-column: 1 / -1; order: 3; }
+      .cta-links, .cta-links .btn { width: 100%; }
+      .search-box { width: 100%; }
     }
-    @media (max-width: 600px) {
-      .kpis { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .kpi:first-child { grid-column: 1 / -1; }
-      .kpi { padding: 16px; border-radius: 15px; }
-      .kpi b { font-size: 28px; }
+    @media (max-width: 560px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi { padding: 14px; }
+      .kpi-val { font-size: 24px; }
+      .fact-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -230,11 +545,11 @@
       <a class="brand" href="../">
         <img src="../icon.png" alt="Encore">
         <span>Encore</span>
+        <span class="unlisted-tag" data-t="badge.hidden">Unlisted</span>
       </a>
       <nav class="nav-desktop" aria-label="Primary">
         <a href="../" data-t="nav.home">Home</a>
         <a href="../technical/" data-t="nav.tech">Under the Hood</a>
-        <a href="./" class="active" data-t="nav.stats">Stats</a>
         <a href="../contact/" data-t="nav.contact">Contact</a>
         <a href="../privacy/" data-t="nav.privacy">Privacy</a>
         <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener">GitHub</a>
@@ -252,7 +567,6 @@
     <nav class="mobile-drawer" id="mobileNav" hidden aria-label="Mobile menu">
       <a href="../" data-t="nav.home">Home</a>
       <a href="../technical/" data-t="nav.tech">Under the Hood</a>
-      <a href="./" class="active" data-t="nav.stats">Stats</a>
       <a href="../contact/" data-t="nav.contact">Contact</a>
       <a href="../privacy/" data-t="nav.privacy">Privacy</a>
       <a href="https://github.com/peniddo/encore" target="_blank" rel="noopener"><span>GitHub</span><span class="ext">↗</span></a>
@@ -260,35 +574,190 @@
   </header>
 
   <main class="wrap">
-    <div class="hero-h">
-      <span class="eyebrow"><i class="dot-live"></i><span data-t="eyebrow">Live telemetry · Cookie-free</span></span>
-      <h1 data-t="title">Download &amp; Country Analytics</h1>
-      <p class="lead" data-t="lead">Real-time release download counts from GitHub and anonymous country-level traffic powered by Umami Cloud.</p>
+    <div class="top-bar">
+      <div class="hero-h">
+        <div class="eyebrow-row">
+          <span class="meta-chip accent"><i class="dot-live"></i><span data-t="eyebrow">Unlisted Telemetry · Not Indexed</span></span>
+          <span class="meta-chip" id="updatedChip">—</span>
+        </div>
+        <h1 data-t="title">Encore Analytics Console</h1>
+        <p class="lead" data-t="lead">Live breakdown of release downloads, active device versions, platform and style preferences, delivery bandwidth, and release velocity.</p>
+      </div>
+      <div class="actions-bar">
+        <button type="button" class="btn" id="refreshBtn">
+          <svg id="refreshIc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+          <span data-t="btn.refresh">Refresh</span>
+        </button>
+        <button type="button" class="btn" id="csvBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span data-t="btn.csv">Export CSV</span>
+        </button>
+      </div>
     </div>
 
-    <section class="kpis">
-      <div class="kpi"><small data-t="kpi.tot">Total Downloads</small><b id="totDl">—</b></div>
-      <div class="kpi"><small data-t="kpi.win">Windows</small><b id="winDl">—</b></div>
-      <div class="kpi"><small data-t="kpi.apk">Android</small><b id="apkDl">—</b></div>
+    <!-- 6 Executive KPIs -->
+    <section class="kpis" aria-label="Key metrics">
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.appDl">App Downloads</span>
+        <span class="kpi-val" id="kpiAppDl">—</span>
+        <span class="kpi-sub" id="kpiAppDlSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.active">Active Devices (30d)</span>
+        <span class="kpi-val" id="kpiActive">—</span>
+        <span class="kpi-sub" id="kpiActiveSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.adopt">Latest Adoption</span>
+        <span class="kpi-val" id="kpiAdopt">—</span>
+        <span class="kpi-sub" id="kpiAdoptSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.win">Windows Downloads</span>
+        <span class="kpi-val" id="kpiWin">—</span>
+        <span class="kpi-sub" id="kpiWinSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.and">Android Downloads</span>
+        <span class="kpi-val" id="kpiAnd">—</span>
+        <span class="kpi-sub" id="kpiAndSub">—</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label" data-t="kpi.rel">Releases &amp; Avg</span>
+        <span class="kpi-val" id="kpiRel">—</span>
+        <span class="kpi-sub" id="kpiRelSub">—</span>
+      </div>
     </section>
 
-    <section class="panel">
-      <h2 data-t="ver.title">Active Users by Version (Last 30 Days)</h2>
-      <p data-t="ver.desc">Anonymous count and share of active Windows and Android devices running each Encore version.</p>
-      <div class="ver-kpis" id="verKpis" hidden></div>
-      <div class="ver-list" id="verBox"><p data-t="ver.loading">Loading active version distribution…</p></div>
-      <div class="ver-note" data-t="ver.note">Version adoption tracking starts with v0.2.13+ using an anonymous random install ID (no IP or Google account data).</div>
+    <!-- Primary Chart + Active Version Distribution -->
+    <section class="grid-main-side">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-t="chart.title">Downloads Across Releases</h2>
+            <p class="panel-sub" data-t="chart.sub">App downloads per release (excluding verification hashes). Hover or tap any bar for exact breakdown.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Chart mode">
+            <button type="button" class="on" data-chart-mode="per-release" data-t="chart.perRel">Per Release</button>
+            <button type="button" data-chart-mode="cumulative" data-t="chart.cum">Cumulative</button>
+          </div>
+        </div>
+        <div class="legend" id="chartLegend">
+          <span class="leg-item"><i class="leg-dot" style="background:var(--win)"></i><span data-t="plat.win">Windows</span></span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--and)"></i><span data-t="plat.and">Android</span></span>
+          <span class="leg-item"><i class="leg-dot" style="background:var(--bundle)"></i><span data-t="plat.bundle">All-in-One Bundle</span></span>
+        </div>
+        <div class="chart-shell" id="chartShell">
+          <div id="chartBox" class="panel-sub">Loading live data…</div>
+          <div class="chart-tip" id="chartTip" hidden></div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-t="ver.title">Active Devices by Version</h2>
+            <p class="panel-sub" data-t="ver.sub">30-day active installs by version and platform.</p>
+          </div>
+          <div class="seg" role="group" aria-label="Platform filter">
+            <button type="button" class="on" data-ver-filter="all" data-t="f.all">All</button>
+            <button type="button" data-ver-filter="pc" data-t="plat.win">Windows</button>
+            <button type="button" data-ver-filter="android" data-t="plat.and">Android</button>
+          </div>
+        </div>
+        <div class="ver-pills" id="verPills" hidden></div>
+        <div class="ver-list" id="verBox"><span class="panel-sub">Loading live data…</span></div>
+        <div class="ver-note" data-t="ver.note">Version pings begin on v0.2.13+ with a random anonymous install ID (no IP address or Google account info).</div>
+      </article>
     </section>
 
-    <section class="panel">
-      <h2 data-t="map.title">Visitor Countries, Devices &amp; Referrals</h2>
-      <p data-t="map.desc">Cookie-free, anonymous country-level traffic, Discord Listen Along referrals, and download click events tracked transparently without personal data.</p>
-      <a class="btn-primary" href="https://cloud.umami.is/share/2Q6loob4xYPm0Ny7" target="_blank" rel="noopener" data-t="map.btn">Open Country &amp; Traffic Map →</a>
+    <!-- Secondary Breakdown Row: Package Mix + Style/Format Preferences + Release Health -->
+    <section class="grid-3">
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-t="mix.title">Platform &amp; Package Mix</h2>
+            <p class="panel-sub" data-t="mix.sub">Share of every download type across all releases.</p>
+          </div>
+        </div>
+        <div class="donut-wrap" id="donutBox"><span class="panel-sub">Loading live data…</span></div>
+        <div class="metric-list" id="pkgBreakdown"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-t="pref.title">User Preferences &amp; Split</h2>
+            <p class="panel-sub" data-t="pref.sub">How users choose between platforms, Android styles, and Windows formats.</p>
+          </div>
+        </div>
+        <div id="prefSplits" style="display:grid;gap:18px;">
+          <span class="panel-sub">Loading live data…</span>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 data-t="vel.title">Release Velocity &amp; Footprint</h2>
+            <p class="panel-sub" data-t="vel.sub">Cadence, peak release, package sizes, and repository pulse.</p>
+          </div>
+        </div>
+        <div class="fact-grid" id="velocityGrid">
+          <div class="fact"><small>—</small><b>—</b><span>—</span></div>
+          <div class="fact"><small>—</small><b>—</b><span>—</span></div>
+          <div class="fact"><small>—</small><b>—</b><span>—</span></div>
+          <div class="fact"><small>—</small><b>—</b><span>—</span></div>
+        </div>
+      </article>
     </section>
 
+    <!-- Traffic / Countries External Links -->
     <section class="panel">
-      <h2 data-t="rel.title">GitHub Releases Breakdown</h2>
-      <div class="tbl-wrap" id="relBox"><p data-t="rel.loading">Loading release statistics from GitHub…</p></div>
+      <div class="cta-panel">
+        <div>
+          <h2 style="margin:0;font-size:17px;" data-t="map.title">Countries, Referrals &amp; Live Visitors</h2>
+          <p class="panel-sub" data-t="map.desc">Open the cookie-free Umami Cloud dashboard for country heatmaps, Discord referrals, and click events, or inspect GitHub's 14-day repository traffic.</p>
+        </div>
+        <div class="cta-links">
+          <a class="btn btn-primary" href="https://cloud.umami.is/share/2Q6loob4xYPm0Ny7" target="_blank" rel="noopener" data-t="map.btn">Country &amp; Traffic Map →</a>
+          <a class="btn" href="https://github.com/peniddo/encore/graphs/traffic" target="_blank" rel="noopener" data-t="map.gh">GitHub Traffic ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Filterable & Sortable Releases Explorer -->
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-t="exp.title">Releases Explorer</h2>
+          <p class="panel-sub" id="expSummary" data-t="exp.sub">Inspect every published version and individual download package.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Explorer view">
+          <button type="button" class="on" data-exp-view="grouped" data-t="exp.grouped">By Release</button>
+          <button type="button" data-exp-view="flat" data-t="exp.flat">All Packages</button>
+        </div>
+      </div>
+
+      <div class="explorer-controls">
+        <div class="seg" role="group" aria-label="Category filter">
+          <button type="button" class="on" data-cat="all" data-t="f.all">All</button>
+          <button type="button" data-cat="windows" data-t="plat.win">Windows</button>
+          <button type="button" data-cat="android" data-t="plat.and">Android</button>
+          <button type="button" data-cat="bundle" data-t="plat.bundle">Bundle</button>
+          <button type="button" data-cat="meta" data-t="plat.meta">Verification</button>
+        </div>
+        <div class="filter-row">
+          <input type="search" class="search-box" id="expSearch" placeholder="Filter version or package…" aria-label="Filter releases">
+          <select class="select-box" id="expSort" aria-label="Sort releases">
+            <option value="newest" data-t="sort.newest">Newest first</option>
+            <option value="downloads" data-t="sort.dl">Most downloaded</option>
+            <option value="oldest" data-t="sort.oldest">Oldest first</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="explorerBox"><span class="panel-sub">Loading live data…</span></div>
     </section>
   </main>
 
@@ -301,73 +770,303 @@
     (function () {
       var T = {
         en: {
+          'badge.hidden': 'Unlisted',
           'nav.home': 'Home',
           'nav.tech': 'Under the Hood',
-          'nav.stats': 'Stats',
           'nav.contact': 'Contact',
           'nav.privacy': 'Privacy',
-          'ver.title': 'Active Users by Version (Last 30 Days)',
-          'ver.desc': 'Anonymous count and share of active Windows and Android devices running each Encore version.',
-          'ver.loading': 'Loading active version distribution…',
-          'ver.empty': 'No active devices have reported yet (begins once users update to v0.2.13+).',
-          'ver.note': 'Version adoption tracking starts with v0.2.13+ using an anonymous random install ID (no IP or Google account data).',
-          eyebrow: 'Live telemetry · Cookie-free',
-          title: 'Download & Country Analytics',
-          lead: 'Real-time release download counts from GitHub and anonymous country-level traffic powered by Umami Cloud.',
-          'kpi.tot': 'Total Downloads',
-          'kpi.win': 'Windows',
-          'kpi.apk': 'Android',
-          'map.title': 'Visitor Countries, Devices & Referrals',
-          'map.desc': 'Cookie-free, anonymous country-level traffic, Discord Listen Along referrals, and download click events tracked transparently without personal data.',
-          'map.btn': 'Open Country & Traffic Map →',
-          'rel.title': 'GitHub Releases Breakdown',
-          'rel.loading': 'Loading release statistics from GitHub…',
+          eyebrow: 'Unlisted Telemetry · Not Indexed',
+          title: 'Encore Analytics Console',
+          lead: 'Live breakdown of release downloads, active device versions, platform and style preferences, delivery bandwidth, and release velocity.',
+          'btn.refresh': 'Refresh',
+          'btn.csv': 'Export CSV',
+          'kpi.appDl': 'App Downloads',
+          'kpi.active': 'Active Devices (30d)',
+          'kpi.adopt': 'Latest Adoption',
+          'kpi.win': 'Windows Downloads',
+          'kpi.and': 'Android Downloads',
+          'kpi.rel': 'Releases & Avg',
+          'chart.title': 'Downloads Across Releases',
+          'chart.sub': 'App downloads per release (excluding verification hashes). Hover or tap any bar for exact breakdown.',
+          'chart.perRel': 'Per Release',
+          'chart.cum': 'Cumulative',
+          'plat.win': 'Windows',
+          'plat.and': 'Android',
+          'plat.bundle': 'All-in-One Bundle',
+          'plat.meta': 'Verification',
+          'ver.title': 'Active Devices by Version',
+          'ver.sub': '30-day active installs by version and platform.',
+          'ver.empty': 'No active devices reported yet for this filter.',
+          'ver.note': 'Version pings begin on v0.2.13+ with a random anonymous install ID (no IP address or Google account info).',
+          'f.all': 'All',
+          'mix.title': 'Platform & Package Mix',
+          'mix.sub': 'Share of every download type across all releases.',
+          'pref.title': 'User Preferences & Split',
+          'pref.sub': 'How users choose between platforms, Android styles, and Windows formats.',
+          'vel.title': 'Release Velocity & Footprint',
+          'vel.sub': 'Cadence, peak release, package sizes, and repository pulse.',
+          'map.title': 'Countries, Referrals & Live Visitors',
+          'map.desc': "Open the cookie-free Umami Cloud dashboard for country heatmaps, Discord referrals, and click events, or inspect GitHub's 14-day repository traffic.",
+          'map.btn': 'Country & Traffic Map →',
+          'map.gh': 'GitHub Traffic ↗',
+          'exp.title': 'Releases Explorer',
+          'exp.sub': 'Inspect every published version and individual download package.',
+          'exp.grouped': 'By Release',
+          'exp.flat': 'All Packages',
+          'sort.newest': 'Newest first',
+          'sort.dl': 'Most downloaded',
+          'sort.oldest': 'Oldest first',
+          loading: 'Loading live data…',
           'foot.back': '← Back to Encore',
-          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.'
+          'foot.disclaimer': 'Encore is an independent, unofficial client and is not affiliated with, endorsed by, or sponsored by Google or YouTube.',
+          // Dynamic labels
+          lblWinSetup: 'Windows Installer',
+          lblWinPort: 'Windows Portable',
+          lblAndClassic: 'Android App (Classic)',
+          lblAndEncore: 'Android App (Encore)',
+          lblBundle: 'All-in-One Bundle',
+          lblVerify: 'Verification Checksums',
+          lblOther: 'Release Package',
+          latestBadge: 'Latest',
+          behindOne: '1 version behind',
+          behindMany: '{n} versions behind',
+          outdated: 'Outdated',
+          active30d: 'Active (30d)',
+          allTime: 'All-time',
+          retention: 'Retention',
+          usersWord: 'devices',
+          userWord: 'device',
+          dlWord: 'downloads',
+          shareOfApp: 'of app downloads',
+          checksExcl: 'verification checks excl.',
+          installerShort: 'Installer',
+          portableShort: 'Portable',
+          classicShort: 'Classic',
+          encoreShort: 'Encore',
+          avgPerRel: 'avg / release',
+          latestLabel: 'Latest',
+          onLatest: 'on {v}',
+          needsUpdate: '{n} still on older builds',
+          splitPlatform: 'Desktop vs Mobile (Downloads)',
+          splitActive: 'Desktop vs Mobile (Active Devices)',
+          splitAndroidStyle: 'Android Look Preference',
+          splitWinFormat: 'Windows Format Preference',
+          factPeak: 'Top Release',
+          factBandwidth: 'Total Bandwidth Served',
+          factCadence: 'Release Cadence',
+          factWinSize: 'Latest Windows Size',
+          factAndSize: 'Latest Android Size',
+          factRepo: 'GitHub Pulse',
+          everyHours: 'Every {n}h avg',
+          everyDays: 'Every {n}d avg',
+          sinceFirst: 'Since {d}',
+          starsForks: '{s} stars · {f} forks · {i} open issues',
+          viewOnGh: 'View release notes on GitHub ↗',
+          colRelease: 'Release',
+          colDate: 'Published',
+          colPackage: 'Package',
+          colPlatform: 'Category',
+          colSize: 'Size',
+          colDl: 'Downloads',
+          colShare: 'Share',
+          noMatches: 'No releases or packages match the current filter.',
+          searchPh: 'Filter version or package…',
+          updatedPrefix: 'Updated ',
+          cumTotal: 'Cumulative total',
+          errGh: 'Could not load GitHub release statistics right now (API rate limit or network error).',
+          errVer: 'Could not load active version telemetry right now.'
         },
         'pt-BR': {
+          'badge.hidden': 'Oculto',
           'nav.home': 'Início',
           'nav.tech': 'Detalhes técnicos',
-          'nav.stats': 'Estatísticas',
           'nav.contact': 'Contato',
           'nav.privacy': 'Privacidade',
-          'ver.title': 'Usuários Ativos por Versão (Últimos 30 Dias)',
-          'ver.desc': 'Contagem anônima e porcentagem de dispositivos Windows e Android ativos em cada versão do Encore.',
-          'ver.loading': 'Carregando distribuição de versões ativas…',
-          'ver.empty': 'Nenhum dispositivo ativo reportou ainda (começa quando os usuários atualizarem para v0.2.13+).',
-          'ver.note': 'A contagem por versão começa na v0.2.13+ usando um ID aleatório anônimo (sem IP ou dados da conta Google).',
-          eyebrow: 'Dados ao vivo · Sem cookies',
-          title: 'Estatísticas de Downloads e Países',
-          lead: 'Contagem de downloads em tempo real via GitHub Releases e mapa anônimo de visitantes por país via Umami Cloud.',
-          'kpi.tot': 'Total de Downloads',
-          'kpi.win': 'Windows',
-          'kpi.apk': 'Android',
-          'map.title': 'Países, Dispositivos e Origens',
-          'map.desc': 'Tráfego anônimo sem cookies por país, cliques vindos do Discord e eventos de download registrados de forma transparente.',
-          'map.btn': 'Abrir Mapa de Países e Tráfego →',
-          'rel.title': 'Detalhamento por Versão no GitHub',
-          'rel.loading': 'Carregando estatísticas do GitHub…',
+          eyebrow: 'Telemetria Oculta · Não Indexado',
+          title: 'Painel de Analytics do Encore',
+          lead: 'Detalhamento ao vivo de downloads por versão, dispositivos ativos, preferências de plataforma e visual, volume transferido e ritmo de lançamentos.',
+          'btn.refresh': 'Atualizar',
+          'btn.csv': 'Exportar CSV',
+          'kpi.appDl': 'Downloads do App',
+          'kpi.active': 'Dispositivos Ativos (30d)',
+          'kpi.adopt': 'Adoção da Última Versão',
+          'kpi.win': 'Downloads Windows',
+          'kpi.and': 'Downloads Android',
+          'kpi.rel': 'Versões e Média',
+          'chart.title': 'Downloads por Lançamento',
+          'chart.sub': 'Downloads do app por versão (excluindo arquivos de verificação). Passe o mouse ou toque em uma barra para ver os detalhes.',
+          'chart.perRel': 'Por Versão',
+          'chart.cum': 'Acumulado',
+          'plat.win': 'Windows',
+          'plat.and': 'Android',
+          'plat.bundle': 'Pacote Completo',
+          'plat.meta': 'Verificação',
+          'ver.title': 'Dispositivos Ativos por Versão',
+          'ver.sub': 'Instalações ativas nos últimos 30 dias por versão e plataforma.',
+          'ver.empty': 'Nenhum dispositivo ativo reportou ainda para este filtro.',
+          'ver.note': 'A contagem por versão começa na v0.2.13+ com um ID aleatório anônimo (sem IP ou dados da conta Google).',
+          'f.all': 'Todos',
+          'mix.title': 'Distribuição por Pacote',
+          'mix.sub': 'Participação de cada tipo de download em todas as versões.',
+          'pref.title': 'Preferências e Divisão',
+          'pref.sub': 'Como os usuários escolhem entre plataformas, visuais Android e formatos Windows.',
+          'vel.title': 'Ritmo e Dimensões',
+          'vel.sub': 'Frequência de lançamentos, pico, tamanho dos pacotes e pulso do repositório.',
+          'map.title': 'Países, Origens e Visitantes ao Vivo',
+          'map.desc': 'Abra o painel sem cookies da Umami Cloud para mapa de países, cliques vindos do Discord e eventos, ou veja o tráfego de 14 dias no GitHub.',
+          'map.btn': 'Mapa de Países e Tráfego →',
+          'map.gh': 'Tráfego no GitHub ↗',
+          'exp.title': 'Explorador de Versões',
+          'exp.sub': 'Inspecione cada versão publicada e seus pacotes individuais.',
+          'exp.grouped': 'Por Versão',
+          'exp.flat': 'Todos os Pacotes',
+          'sort.newest': 'Mais recentes',
+          'sort.dl': 'Mais baixados',
+          'sort.oldest': 'Mais antigos',
+          loading: 'Carregando dados ao vivo…',
           'foot.back': '← Voltar para o Encore',
-          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.'
+          'foot.disclaimer': 'O Encore é um cliente independente e não oficial, sem afiliação, endosso ou patrocínio do Google ou do YouTube.',
+          lblWinSetup: 'Instalador Windows',
+          lblWinPort: 'Windows Portátil',
+          lblAndClassic: 'App Android (Clássico)',
+          lblAndEncore: 'App Android (Encore)',
+          lblBundle: 'Pacote Completo',
+          lblVerify: 'Verificação de Integridade',
+          lblOther: 'Pacote de Lançamento',
+          latestBadge: 'Mais recente',
+          behindOne: '1 versão atrás',
+          behindMany: '{n} versões atrás',
+          outdated: 'Desatualizada',
+          active30d: 'Ativos (30d)',
+          allTime: 'Histórico',
+          retention: 'Retenção',
+          usersWord: 'dispositivos',
+          userWord: 'dispositivo',
+          dlWord: 'downloads',
+          shareOfApp: 'dos downloads do app',
+          checksExcl: 'verificações excluídas',
+          installerShort: 'Instalador',
+          portableShort: 'Portátil',
+          classicShort: 'Clássico',
+          encoreShort: 'Encore',
+          avgPerRel: 'média / versão',
+          latestLabel: 'Atual',
+          onLatest: 'na {v}',
+          needsUpdate: '{n} ainda em versões antigas',
+          splitPlatform: 'PC vs Celular (Downloads)',
+          splitActive: 'PC vs Celular (Dispositivos Ativos)',
+          splitAndroidStyle: 'Preferência de Visual Android',
+          splitWinFormat: 'Preferência de Formato Windows',
+          factPeak: 'Versão com Mais Downloads',
+          factBandwidth: 'Volume Total Transferido',
+          factCadence: 'Ritmo de Lançamentos',
+          factWinSize: 'Tamanho Atual (Windows)',
+          factAndSize: 'Tamanho Atual (Android)',
+          factRepo: 'Pulso no GitHub',
+          everyHours: 'A cada {n}h em média',
+          everyDays: 'A cada {n}d em média',
+          sinceFirst: 'Desde {d}',
+          starsForks: '{s} estrelas · {f} forks · {i} issues abertas',
+          viewOnGh: 'Ver notas da versão no GitHub ↗',
+          colRelease: 'Versão',
+          colDate: 'Publicação',
+          colPackage: 'Pacote',
+          colPlatform: 'Categoria',
+          colSize: 'Tamanho',
+          colDl: 'Downloads',
+          colShare: 'Fatia',
+          noMatches: 'Nenhuma versão ou pacote corresponde ao filtro atual.',
+          searchPh: 'Filtrar versão ou pacote…',
+          updatedPrefix: 'Atualizado às ',
+          cumTotal: 'Total acumulado',
+          errGh: 'Não foi possível carregar as estatísticas do GitHub agora.',
+          errVer: 'Não foi possível carregar a telemetria de versões ativas agora.'
         }
       };
 
+      var state = {
+        lang: 'en',
+        chartMode: 'per-release',
+        verFilter: 'all',
+        expView: 'grouped',
+        expCat: 'all',
+        expSearch: '',
+        expSort: 'newest',
+        releases: null,
+        versionStats: null,
+        repoInfo: null,
+        latestTag: '',
+        ghError: false,
+        verError: false,
+        lastUpdatedAt: null
+      };
+
+      function tr(key) {
+        var d = T[state.lang] || T.en;
+        return d[key] || T.en[key] || key;
+      }
+
+      function fmtNum(n) {
+        return Number(n || 0).toLocaleString(state.lang === 'pt-BR' ? 'pt-BR' : 'en-US');
+      }
+
+      function fmtPct(part, total) {
+        if (!total) return '0%';
+        return ((part / total) * 100).toFixed(1) + '%';
+      }
+
+      function fmtBytes(bytes) {
+        var b = Number(bytes || 0);
+        if (b >= 1024 * 1024 * 1024) return (b / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        if (b >= 1024 * 1024) return (b / (1024 * 1024)).toFixed(1) + ' MB';
+        return Math.max(1, Math.round(b / 1024)) + ' KB';
+      }
+
+      function fmtDate(iso) {
+        if (!iso) return '—';
+        try {
+          var dt = new Date(iso);
+          return dt.toLocaleDateString(state.lang === 'pt-BR' ? 'pt-BR' : 'en-US', {
+            month: 'short', day: 'numeric', year: 'numeric'
+          });
+        } catch (e) { return iso.slice(0, 10); }
+      }
+
+      function classifyAsset(rawName) {
+        var raw = String(rawName || '');
+        if (/Setup/i.test(raw)) return { key: 'win_setup', cat: 'windows', labelKey: 'lblWinSetup', color: 'var(--win)', isApp: true };
+        if (/Portable/i.test(raw)) return { key: 'win_portable', cat: 'windows', labelKey: 'lblWinPort', color: '#4589cc', isApp: true };
+        if (/YTM\.apk|YouTube-Music\.apk|ytm/i.test(raw)) return { key: 'and_classic', cat: 'android', labelKey: 'lblAndClassic', color: 'var(--and)', isApp: true };
+        if (/Encore\.apk|android/i.test(raw)) return { key: 'and_encore', cat: 'android', labelKey: 'lblAndEncore', color: '#3aa675', isApp: true };
+        if (/Installer\.zip/i.test(raw)) return { key: 'bundle', cat: 'bundle', labelKey: 'lblBundle', color: 'var(--bundle)', isApp: true };
+        if (/SHA256/i.test(raw)) return { key: 'meta', cat: 'meta', labelKey: 'lblVerify', color: 'var(--dim)', isApp: false };
+        return { key: 'other', cat: 'meta', labelKey: 'lblOther', color: 'var(--dim)', isApp: false };
+      }
+
+      function normalizeTag(tag) {
+        return String(tag || '').replace(/^v/i, '');
+      }
+
       function setLang(lang) {
-        var d = T[lang] || T.en;
-        document.documentElement.lang = lang === 'pt-BR' ? 'pt-BR' : 'en';
+        state.lang = lang === 'pt-BR' ? 'pt-BR' : 'en';
+        document.documentElement.lang = state.lang;
         document.querySelectorAll('[data-t]').forEach(function (el) {
           var k = el.getAttribute('data-t');
-          if (d[k]) el.textContent = d[k];
+          var val = tr(k);
+          if (val) el.textContent = val;
         });
+        document.getElementById('expSearch').placeholder = tr('searchPh');
         document.querySelectorAll('.lang-btn').forEach(function (b) {
-          b.classList.toggle('on', b.getAttribute('data-lang') === lang);
+          b.classList.toggle('on', b.getAttribute('data-lang') === state.lang);
         });
-        try { localStorage.setItem('encore_site_lang', lang); } catch (e) {}
+        try { localStorage.setItem('encore_site_lang', state.lang); } catch (e) {}
+        renderAll();
       }
+
+      // Nav & Controls Wiring
       document.querySelectorAll('.lang-btn').forEach(function (b) {
         b.addEventListener('click', function () { setLang(b.getAttribute('data-lang') || 'en'); });
       });
-      try { if (localStorage.getItem('encore_site_lang') === 'pt-BR') setLang('pt-BR'); } catch (e) {}
 
       var menuBtn = document.getElementById('menuToggle');
       var menuIcon = document.getElementById('menuIcon');
@@ -379,130 +1078,704 @@
           ? '<path d="M6 6l12 12M18 6L6 18"/>'
           : '<path d="M4 7h16M4 12h16M4 17h16"/>';
       }
-      menuBtn.addEventListener('click', function (e) {
-        e.stopPropagation();
-        setMenuOpen(mobileNav.hidden);
-      });
-      mobileNav.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () { setMenuOpen(false); });
-      });
-      document.addEventListener('click', function (e) {
-        if (!mobileNav.hidden && !e.target.closest('.site-header')) setMenuOpen(false);
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !mobileNav.hidden) setMenuOpen(false);
+      menuBtn.addEventListener('click', function (e) { e.stopPropagation(); setMenuOpen(mobileNav.hidden); });
+      mobileNav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenuOpen(false); }); });
+      document.addEventListener('click', function (e) { if (!mobileNav.hidden && !e.target.closest('.site-header')) setMenuOpen(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mobileNav.hidden) setMenuOpen(false); });
+
+      document.querySelectorAll('[data-chart-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.chartMode = btn.getAttribute('data-chart-mode');
+          document.querySelectorAll('[data-chart-mode]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderTimelineChart();
+        });
       });
 
-      fetch('https://encore-jam-relay.peniddo.workers.dev/api/version-stats', { cache: 'no-store' })
-        .then(function (r) { return r.json(); })
-        .then(function (data) {
-          var box = document.getElementById('verBox');
-          var kpis = document.getElementById('verKpis');
-          var curLang = document.documentElement.lang === 'pt-BR' ? 'pt-BR' : 'en';
-          var d = T[curLang] || T.en;
-          var list = Array.isArray(data && data.versions) ? data.versions : [];
-          var totalActive = Number((data && data.totalActive) || 0);
-          if (!list.length || totalActive === 0) {
-            box.textContent = d['ver.empty'];
-            return;
-          }
-          kpis.hidden = false;
-          kpis.innerHTML =
-            '<span class="ver-pill">Active (30d): <b>' + totalActive.toLocaleString() + '</b></span>' +
-            '<span class="ver-pill">Windows PC: <b>' + Number(data.pcActive || 0).toLocaleString() + '</b></span>' +
-            '<span class="ver-pill">Android: <b>' + Number(data.androidActive || 0).toLocaleString() + '</b></span>';
-          box.innerHTML = '';
-          list.forEach(function (v) {
-            var row = document.createElement('div');
-            row.className = 'ver-row';
-            var top = document.createElement('div');
-            top.className = 'ver-top';
-            var tag = document.createElement('span');
-            tag.className = 'ver-tag';
-            tag.textContent = 'v' + v.version;
-            var meta = document.createElement('span');
-            meta.className = 'ver-meta';
-            meta.innerHTML = '<b>' + Number(v.pct || 0).toFixed(1) + '%</b> · ' + Number(v.users || 0).toLocaleString() + ' users (' + Number(v.pc || 0) + ' PC, ' + Number(v.android || 0) + ' Android)';
-            top.append(tag, meta);
-            var bar = document.createElement('div');
-            bar.className = 'ver-bar';
-            var fill = document.createElement('div');
-            fill.className = 'ver-fill';
-            fill.style.width = Math.max(2, Math.min(100, Number(v.pct || 0))) + '%';
-            bar.appendChild(fill);
-            row.append(top, bar);
-            box.appendChild(row);
+      document.querySelectorAll('[data-ver-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.verFilter = btn.getAttribute('data-ver-filter');
+          document.querySelectorAll('[data-ver-filter]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderVersionStats();
+        });
+      });
+
+      document.querySelectorAll('[data-exp-view]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.expView = btn.getAttribute('data-exp-view');
+          document.querySelectorAll('[data-exp-view]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderExplorer();
+        });
+      });
+
+      document.querySelectorAll('[data-cat]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.expCat = btn.getAttribute('data-cat');
+          document.querySelectorAll('[data-cat]').forEach(function (b) { b.classList.toggle('on', b === btn); });
+          renderExplorer();
+        });
+      });
+
+      document.getElementById('expSearch').addEventListener('input', function (e) {
+        state.expSearch = String(e.target.value || '').trim().toLowerCase();
+        renderExplorer();
+      });
+
+      document.getElementById('expSort').addEventListener('change', function (e) {
+        state.expSort = e.target.value;
+        renderExplorer();
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', function () {
+        loadData();
+      });
+
+      document.getElementById('csvBtn').addEventListener('click', function () {
+        if (!Array.isArray(state.releases) || !state.releases.length) return;
+        var rows = [['Release', 'PublishedAt', 'Package', 'Category', 'SizeBytes', 'Downloads']];
+        state.releases.forEach(function (rel) {
+          (rel.assets || []).forEach(function (a) {
+            var info = classifyAsset(a.name);
+            rows.push([
+              rel.tag_name || '',
+              rel.published_at || '',
+              tr(info.labelKey),
+              info.cat,
+              Number(a.size || 0),
+              Number(a.download_count || 0)
+            ]);
           });
-        })
-        .catch(function () {
-          document.getElementById('verBox').textContent = 'Could not load version distribution right now.';
+        });
+        var csv = rows.map(function (r) {
+          return r.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\n');
+        var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'encore-analytics-' + new Date().toISOString().slice(0, 10) + '.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      function computeReleaseMetrics() {
+        var rels = Array.isArray(state.releases) ? state.releases : [];
+        var totals = {
+          appDl: 0, rawDl: 0, metaDl: 0,
+          winDl: 0, winSetup: 0, winPort: 0,
+          andDl: 0, andClassic: 0, andEncore: 0,
+          bundleDl: 0, totalBytes: 0,
+          perRelease: []
+        };
+
+        rels.forEach(function (rel) {
+          var rWin = 0, rAnd = 0, rBundle = 0, rMeta = 0, rApp = 0, rBytes = 0;
+          var pkgs = [];
+          (rel.assets || []).forEach(function (a) {
+            var c = Number(a.download_count || 0);
+            var sz = Number(a.size || 0);
+            var info = classifyAsset(a.name);
+            totals.rawDl += c;
+            totals.totalBytes += c * sz;
+            rBytes += c * sz;
+            if (info.key === 'win_setup') { totals.winSetup += c; totals.winDl += c; rWin += c; }
+            else if (info.key === 'win_portable') { totals.winPort += c; totals.winDl += c; rWin += c; }
+            else if (info.key === 'and_classic') { totals.andClassic += c; totals.andDl += c; rAnd += c; }
+            else if (info.key === 'and_encore') { totals.andEncore += c; totals.andDl += c; rAnd += c; }
+            else if (info.key === 'bundle') { totals.bundleDl += c; rBundle += c; }
+            else { totals.metaDl += c; rMeta += c; }
+            if (info.isApp) { totals.appDl += c; rApp += c; }
+            pkgs.push({ tag: rel.tag_name || '', date: rel.published_at || '', info: info, size: sz, count: c });
+          });
+          totals.perRelease.push({
+            tag: rel.tag_name || '',
+            date: rel.published_at || '',
+            url: rel.html_url || '',
+            win: rWin, and: rAnd, bundle: rBundle, meta: rMeta, app: rApp, raw: rApp + rMeta,
+            bytes: rBytes,
+            assets: pkgs
+          });
         });
 
-      fetch('https://api.github.com/repos/peniddo/encore/releases')
-        .then(function (r) { return r.json(); })
-        .then(function (releases) {
-          if (!Array.isArray(releases) || !releases.length) {
-            document.getElementById('relBox').textContent = 'No published releases yet.';
-            return;
-          }
-          var tot = 0, win = 0, apk = 0;
-          var tbl = document.createElement('table');
-          var thead = document.createElement('thead');
-          var hr = document.createElement('tr');
-          ['Release', 'Download', 'Size', 'Downloads'].forEach(function (h, i) {
-            var th = document.createElement('th');
-            th.textContent = h;
-            if (i === 3) th.style.textAlign = 'right';
-            hr.appendChild(th);
-          });
-          thead.appendChild(hr);
-          tbl.appendChild(thead);
+        return totals;
+      }
 
-          var tbody = document.createElement('tbody');
-          releases.forEach(function (rel) {
-            (rel.assets || []).forEach(function (a) {
-              var c = Number(a.download_count || 0);
-              tot += c;
-              if (/\.exe$/i.test(a.name)) win += c;
-              if (/\.apk$/i.test(a.name)) apk += c;
-              var tr = document.createElement('tr');
-              var tdRel = document.createElement('td');
-              tdRel.textContent = rel.tag_name || '';
-              var tdName = document.createElement('td');
-              var raw = String(a.name || '');
-              tdName.textContent = /Setup/i.test(raw)
-                ? 'Windows Installer'
-                : /Portable/i.test(raw)
-                  ? 'Windows Portable'
-                  : /YTM\.apk|ytm/i.test(raw)
-                    ? 'Android App (Classic)'
-                    : /Encore\.apk|android/i.test(raw)
-                      ? 'Android App'
-                      : /Installer\.zip/i.test(raw)
-                        ? 'All-in-One Bundle'
-                        : /SHA256/i.test(raw)
-                          ? 'Verification Info'
-                          : 'Release Package';
-              var tdSize = document.createElement('td');
-              tdSize.className = 'mut';
-              var mb = (Number(a.size || 0) / (1024 * 1024));
-              tdSize.textContent = mb >= 1 ? mb.toFixed(1) + ' MB' : Math.max(1, Math.round(Number(a.size || 0) / 1024)) + ' KB';
-              var tdCount = document.createElement('td');
-              tdCount.className = 'num';
-              tdCount.textContent = c.toLocaleString();
-              tr.append(tdRel, tdName, tdSize, tdCount);
-              tbody.appendChild(tr);
-            });
-          });
-          tbl.appendChild(tbody);
-          document.getElementById('totDl').textContent = tot.toLocaleString();
-          document.getElementById('winDl').textContent = win.toLocaleString();
-          document.getElementById('apkDl').textContent = apk.toLocaleString();
-          document.getElementById('relBox').replaceChildren(tbl);
-        })
-        .catch(function () {
-          document.getElementById('relBox').textContent = 'Could not load GitHub release statistics right now.';
+      function renderKpis(m) {
+        if (state.releases) {
+          document.getElementById('kpiAppDl').textContent = fmtNum(m.appDl);
+          document.getElementById('kpiAppDlSub').innerHTML =
+            '<b>' + fmtNum(m.rawDl) + '</b> raw · ' + fmtNum(m.metaDl) + ' ' + tr('checksExcl');
+
+          document.getElementById('kpiWin').textContent = fmtNum(m.winDl);
+          document.getElementById('kpiWinSub').innerHTML =
+            '<span class="win"><b>' + fmtPct(m.winDl, m.appDl) + '</b></span> · ' +
+            fmtNum(m.winSetup) + ' ' + tr('installerShort') + ' / ' + fmtNum(m.winPort) + ' ' + tr('portableShort');
+
+          document.getElementById('kpiAnd').textContent = fmtNum(m.andDl);
+          document.getElementById('kpiAndSub').innerHTML =
+            '<span class="good"><b>' + fmtPct(m.andDl, m.appDl) + '</b></span> · ' +
+            fmtNum(m.andClassic) + ' ' + tr('classicShort') + ' / ' + fmtNum(m.andEncore) + ' ' + tr('encoreShort');
+
+          var relCount = m.perRelease.length;
+          var avg = relCount ? (m.appDl / relCount).toFixed(1) : '0';
+          document.getElementById('kpiRel').textContent = fmtNum(relCount);
+          document.getElementById('kpiRelSub').innerHTML =
+            '<b>' + avg + '</b> ' + tr('avgPerRel') + (state.latestTag ? ' · ' + tr('latestLabel') + ' <b>' + state.latestTag + '</b>' : '');
+        }
+
+        if (state.versionStats) {
+          var vs = state.versionStats;
+          var active = Number(vs.totalActive || 0);
+          var allT = Number(vs.totalAllTime || 0);
+          var pc = Number(vs.pcActive || 0);
+          var andr = Number(vs.androidActive || 0);
+          document.getElementById('kpiActive').textContent = fmtNum(active);
+          document.getElementById('kpiActiveSub').innerHTML =
+            '<b>' + fmtNum(pc) + '</b> PC · <b>' + fmtNum(andr) + '</b> Android · ' + fmtNum(allT) + ' ' + tr('allTime').toLowerCase();
+
+          var latestNorm = normalizeTag(state.latestTag || (vs.versions && vs.versions[0] ? vs.versions[0].version : ''));
+          var latestRow = (vs.versions || []).find(function (v) { return normalizeTag(v.version) === latestNorm; });
+          var latestUsers = latestRow ? Number(latestRow.users || 0) : 0;
+          var behind = Math.max(0, active - latestUsers);
+          var adoptPct = active > 0 ? ((latestUsers / active) * 100).toFixed(0) + '%' : '—';
+          document.getElementById('kpiAdopt').textContent = adoptPct;
+          document.getElementById('kpiAdoptSub').innerHTML =
+            '<span class="good"><b>' + fmtNum(latestUsers) + '/' + fmtNum(active) + '</b></span> ' +
+            tr('onLatest').replace('{v}', latestNorm ? 'v' + latestNorm : '') +
+            (behind > 0 ? ' · ' + tr('needsUpdate').replace('{n}', fmtNum(behind)) : '');
+        }
+      }
+
+      function renderTimelineChart() {
+        var box = document.getElementById('chartBox');
+        var tip = document.getElementById('chartTip');
+        tip.hidden = true;
+        if (!Array.isArray(state.releases)) {
+          box.textContent = state.ghError ? tr('errGh') : tr('loading');
+          return;
+        }
+        var m = computeReleaseMetrics();
+        var items = m.perRelease.slice().reverse(); // oldest -> newest
+        if (!items.length) {
+          box.textContent = tr('noMatches');
+          return;
+        }
+
+        var W = 680, H = 236, padL = 36, padR = 12, padT = 14, padB = 38;
+        var plotW = W - padL - padR;
+        var plotH = H - padT - padB;
+        var cum = 0;
+        var series = items.map(function (r) {
+          cum += r.app;
+          return {
+            tag: r.tag,
+            date: r.date,
+            win: r.win,
+            and: r.and,
+            bundle: r.bundle,
+            app: r.app,
+            cum: cum
+          };
         });
+
+        var maxVal = Math.max.apply(null, series.map(function (s) {
+          return state.chartMode === 'cumulative' ? s.cum : s.app;
+        }).concat([4]));
+        // Nice Y max
+        var yStep = maxVal <= 10 ? 2 : maxVal <= 30 ? 5 : maxVal <= 100 ? 20 : Math.ceil(maxVal / 4 / 10) * 10;
+        var yMax = Math.ceil(maxVal / yStep) * yStep;
+
+        var svg = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Downloads timeline">';
+        for (var g = 0; g <= 4; g++) {
+          var val = Math.round((yMax / 4) * g);
+          var y = padT + plotH - (val / yMax) * plotH;
+          svg += '<line class="chart-grid" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"/>';
+          svg += '<text class="chart-axis" x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end">' + val + '</text>';
+        }
+
+        var slot = plotW / series.length;
+        var barW = Math.max(8, Math.min(28, slot * 0.62));
+
+        if (state.chartMode === 'cumulative') {
+          var pts = series.map(function (s, i) {
+            var cx = padL + slot * i + slot / 2;
+            var cy = padT + plotH - (s.cum / yMax) * plotH;
+            return { x: cx, y: cy, s: s };
+          });
+          var areaD = 'M ' + pts[0].x.toFixed(1) + ' ' + (padT + plotH).toFixed(1);
+          pts.forEach(function (p) { areaD += ' L ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1); });
+          areaD += ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + (padT + plotH).toFixed(1) + ' Z';
+          var lineD = pts.map(function (p, i) { return (i === 0 ? 'M ' : 'L ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' ');
+          svg += '<defs><linearGradient id="cumGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e8dcc8" stop-opacity="0.32"/><stop offset="100%" stop-color="#e8dcc8" stop-opacity="0.01"/></linearGradient></defs>';
+          svg += '<path d="' + areaD + '" fill="url(#cumGrad)"/>';
+          svg += '<path d="' + lineD + '" fill="none" stroke="#e8dcc8" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+          pts.forEach(function (p, i) {
+            var xSlot = padL + slot * i;
+            svg += '<g class="chart-bar-grp" data-idx="' + i + '">';
+            svg += '<rect class="bar-bg" x="' + xSlot.toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH + '" fill="transparent"/>';
+            svg += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.8" fill="#62d89f" stroke="#060608" stroke-width="1.5"/>';
+            if (series.length <= 12 || i % 2 === 0 || i === series.length - 1) {
+              svg += '<text class="chart-axis" x="' + p.x.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + p.s.tag.replace(/^v/, '') + '</text>';
+            }
+            svg += '</g>';
+          });
+        } else {
+          series.forEach(function (s, i) {
+            var xSlot = padL + slot * i;
+            var x = xSlot + (slot - barW) / 2;
+            var hWin = (s.win / yMax) * plotH;
+            var hAnd = (s.and / yMax) * plotH;
+            var hBun = (s.bundle / yMax) * plotH;
+            var yWin = padT + plotH - hWin;
+            var yAnd = yWin - hAnd;
+            var yBun = yAnd - hBun;
+            svg += '<g class="chart-bar-grp" data-idx="' + i + '">';
+            svg += '<rect class="bar-bg" x="' + xSlot.toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH + '" fill="transparent" rx="4"/>';
+            if (hWin > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yWin.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hWin.toFixed(1) + '" fill="var(--win)" rx="2"/>';
+            if (hAnd > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yAnd.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hAnd.toFixed(1) + '" fill="var(--and)" rx="2"/>';
+            if (hBun > 0) svg += '<rect x="' + x.toFixed(1) + '" y="' + yBun.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + hBun.toFixed(1) + '" fill="var(--bundle)" rx="2"/>';
+            if (series.length <= 12 || i % 2 === 0 || i === series.length - 1) {
+              svg += '<text class="chart-axis" x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle">' + s.tag.replace(/^v/, '') + '</text>';
+            }
+            svg += '</g>';
+          });
+        }
+        svg += '</svg>';
+        box.innerHTML = svg;
+
+        var shell = document.getElementById('chartShell');
+        box.querySelectorAll('.chart-bar-grp').forEach(function (gEl) {
+          var idx = Number(gEl.getAttribute('data-idx'));
+          var s = series[idx];
+          function showTip(evt) {
+            var rect = shell.getBoundingClientRect();
+            var xPos = (evt.clientX ? evt.clientX - rect.left : rect.width / 2);
+            xPos = Math.max(95, Math.min(rect.width - 95, xPos));
+            tip.style.left = xPos + 'px';
+            tip.style.top = '58px';
+            tip.innerHTML =
+              '<b>' + s.tag + ' · ' + fmtDate(s.date) + '</b>' +
+              '<div class="t-row"><span>' + tr('plat.win') + '</span><strong>' + fmtNum(s.win) + '</strong></div>' +
+              '<div class="t-row"><span>' + tr('plat.and') + '</span><strong>' + fmtNum(s.and) + '</strong></div>' +
+              '<div class="t-row"><span>' + tr('plat.bundle') + '</span><strong>' + fmtNum(s.bundle) + '</strong></div>' +
+              '<div class="t-row"><span>' + (state.chartMode === 'cumulative' ? tr('cumTotal') : tr('kpi.appDl')) + '</span><strong>' + fmtNum(state.chartMode === 'cumulative' ? s.cum : s.app) + '</strong></div>';
+            tip.hidden = false;
+          }
+          gEl.addEventListener('mouseenter', showTip);
+          gEl.addEventListener('mousemove', showTip);
+          gEl.addEventListener('click', showTip);
+        });
+        shell.onmouseleave = function () { tip.hidden = true; };
+      }
+
+      function renderVersionStats() {
+        var box = document.getElementById('verBox');
+        var pills = document.getElementById('verPills');
+        var data = state.versionStats;
+        if (!data) {
+          box.innerHTML = '<span class="panel-sub">' + (state.verError ? tr('errVer') : tr('loading')) + '</span>';
+          return;
+        }
+        var list = Array.isArray(data.versions) ? data.versions : [];
+        var totalActive = Number(data.totalActive || 0);
+        var totalAllTime = Number(data.totalAllTime || 0);
+        var pcActive = Number(data.pcActive || 0);
+        var androidActive = Number(data.androidActive || 0);
+
+        pills.hidden = false;
+        pills.innerHTML =
+          '<span class="ver-pill">' + tr('active30d') + ': <b>' + fmtNum(totalActive) + '</b></span>' +
+          '<span class="ver-pill">' + tr('allTime') + ': <b>' + fmtNum(totalAllTime) + '</b></span>' +
+          '<span class="ver-pill">' + tr('retention') + ': <b>' + fmtPct(totalActive, totalAllTime) + '</b></span>';
+
+        var filtered = list.map(function (v) {
+          var cnt = state.verFilter === 'pc' ? Number(v.pc || 0)
+            : state.verFilter === 'android' ? Number(v.android || 0)
+            : Number(v.users || 0);
+          return { version: v.version, cnt: cnt, pc: Number(v.pc || 0), android: Number(v.android || 0) };
+        }).filter(function (v) { return v.cnt > 0; });
+
+        var denom = filtered.reduce(function (s, v) { return s + v.cnt; }, 0);
+        if (!filtered.length || denom === 0) {
+          box.innerHTML = '<span class="panel-sub">' + tr('ver.empty') + '</span>';
+          return;
+        }
+
+        var releaseTags = (state.releases || []).map(function (r) { return normalizeTag(r.tag_name); });
+        var latestNorm = releaseTags[0] || normalizeTag(filtered[0].version);
+
+        box.innerHTML = '';
+        filtered.forEach(function (v) {
+          var pct = (v.cnt / denom) * 100;
+          var row = document.createElement('div');
+          row.className = 'ver-row';
+
+          var top = document.createElement('div');
+          top.className = 'ver-top';
+
+          var left = document.createElement('div');
+          left.className = 'ver-left';
+          var tag = document.createElement('span');
+          tag.className = 'ver-tag';
+          tag.textContent = 'v' + v.version;
+          left.appendChild(tag);
+
+          var idx = releaseTags.indexOf(normalizeTag(v.version));
+          var badge = document.createElement('span');
+          if (normalizeTag(v.version) === latestNorm) {
+            badge.className = 'badge latest';
+            badge.textContent = tr('latestBadge');
+            left.appendChild(badge);
+          } else if (idx > 0) {
+            badge.className = 'badge behind';
+            badge.textContent = idx === 1 ? tr('behindOne') : tr('behindMany').replace('{n}', String(idx));
+            left.appendChild(badge);
+          } else if (releaseTags.length) {
+            badge.className = 'badge behind';
+            badge.textContent = tr('outdated');
+            left.appendChild(badge);
+          }
+
+          var meta = document.createElement('span');
+          meta.className = 'ver-meta';
+          var unit = v.cnt === 1 ? tr('userWord') : tr('usersWord');
+          if (state.verFilter === 'all') {
+            meta.innerHTML = '<b>' + pct.toFixed(1) + '%</b> · ' + fmtNum(v.cnt) + ' ' + unit + ' (' + fmtNum(v.pc) + ' PC, ' + fmtNum(v.android) + ' Android)';
+          } else {
+            meta.innerHTML = '<b>' + pct.toFixed(1) + '%</b> · ' + fmtNum(v.cnt) + ' ' + unit;
+          }
+          top.append(left, meta);
+
+          var bar = document.createElement('div');
+          bar.className = 'stacked-bar';
+          bar.style.height = '8px';
+          if (state.verFilter === 'all') {
+            var pcPct = (v.pc / denom) * 100;
+            var andPct = (v.android / denom) * 100;
+            if (pcPct > 0) {
+              var s1 = document.createElement('div');
+              s1.className = 'stacked-seg';
+              s1.style.width = Math.max(2, pcPct) + '%';
+              s1.style.background = 'var(--win)';
+              bar.appendChild(s1);
+            }
+            if (andPct > 0) {
+              var s2 = document.createElement('div');
+              s2.className = 'stacked-seg';
+              s2.style.width = Math.max(2, andPct) + '%';
+              s2.style.background = 'var(--and)';
+              bar.appendChild(s2);
+            }
+          } else {
+            var sOnly = document.createElement('div');
+            sOnly.className = 'stacked-seg';
+            sOnly.style.width = Math.max(2, pct) + '%';
+            sOnly.style.background = state.verFilter === 'pc' ? 'var(--win)' : 'var(--and)';
+            bar.appendChild(sOnly);
+          }
+
+          row.append(top, bar);
+          box.appendChild(row);
+        });
+      }
+
+      function renderSecondaryBreakdowns(m) {
+        function splitHtml(title, leftLbl, leftVal, leftCol, rightLbl, rightVal, rightCol, extraLbl, extraVal, extraCol) {
+          var tot = leftVal + rightVal + (extraVal || 0);
+          var lPct = tot ? (leftVal / tot) * 100 : 0;
+          var rPct = tot ? (rightVal / tot) * 100 : 0;
+          var ePct = tot && extraVal ? (extraVal / tot) * 100 : 0;
+          var summary = leftLbl + ' <b>' + fmtPct(leftVal, tot) + '</b> (' + fmtNum(leftVal) + ') · ' +
+            rightLbl + ' <b>' + fmtPct(rightVal, tot) + '</b> (' + fmtNum(rightVal) + ')' +
+            (extraLbl && extraVal ? ' · ' + extraLbl + ' <b>' + fmtPct(extraVal, tot) + '</b> (' + fmtNum(extraVal) + ')' : '');
+          return '<div class="split-block">' +
+            '<div class="split-head"><strong>' + title + '</strong></div>' +
+            '<div class="stacked-bar">' +
+              (lPct > 0 ? '<div class="stacked-seg" style="width:' + lPct.toFixed(1) + '%;background:' + leftCol + '"></div>' : '') +
+              (rPct > 0 ? '<div class="stacked-seg" style="width:' + rPct.toFixed(1) + '%;background:' + rightCol + '"></div>' : '') +
+              (ePct > 0 ? '<div class="stacked-seg" style="width:' + ePct.toFixed(1) + '%;background:' + extraCol + '"></div>' : '') +
+            '</div>' +
+            '<div class="split-head"><span>' + summary + '</span></div>' +
+          '</div>';
+        }
+
+        var vs = state.versionStats || {};
+        if (!state.releases) {
+          var msg = state.ghError ? tr('errGh') : tr('loading');
+          document.getElementById('donutBox').innerHTML = '<span class="panel-sub">' + msg + '</span>';
+          document.getElementById('pkgBreakdown').innerHTML = '';
+          if (state.versionStats && Number(vs.totalActive || 0) > 0) {
+            document.getElementById('prefSplits').innerHTML =
+              splitHtml(tr('splitActive'), tr('plat.win'), Number(vs.pcActive || 0), 'var(--win)', tr('plat.and'), Number(vs.androidActive || 0), 'var(--and)') +
+              '<span class="panel-sub">' + msg + '</span>';
+          } else {
+            document.getElementById('prefSplits').innerHTML = '<span class="panel-sub">' + msg + '</span>';
+          }
+          if (state.ghError) {
+            document.getElementById('velocityGrid').innerHTML = '<span class="panel-sub" style="grid-column:1/-1">' + msg + '</span>';
+          }
+          return;
+        }
+
+        // 1. Donut + Package Breakdown
+        var slices = [
+          { label: tr('lblWinSetup'), count: m.winSetup, color: '#67b7ff' },
+          { label: tr('lblWinPort'), count: m.winPort, color: '#3b7ec2' },
+          { label: tr('lblAndClassic'), count: m.andClassic, color: '#62d89f' },
+          { label: tr('lblAndEncore'), count: m.andEncore, color: '#2e8f64' },
+          { label: tr('lblBundle'), count: m.bundleDl, color: '#e8b878' }
+        ];
+        var R = 50, C = 2 * Math.PI * R, offset = 0;
+        var circles = '';
+        slices.forEach(function (sl) {
+          if (!sl.count || !m.appDl) return;
+          var len = (sl.count / m.appDl) * C;
+          circles += '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="' + sl.color + '" stroke-width="15" stroke-dasharray="' + len.toFixed(2) + ' ' + (C - len).toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 66 66)"/>';
+          offset += len;
+        });
+        document.getElementById('donutBox').innerHTML =
+          '<svg class="donut-svg" viewBox="0 0 132 132" role="img" aria-label="Package mix">' +
+            '<circle cx="66" cy="66" r="' + R + '" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="15"/>' +
+            circles +
+            '<text x="66" y="63" text-anchor="middle" fill="#f5f5f7" font-size="21" font-weight="800">' + fmtNum(m.appDl) + '</text>' +
+            '<text x="66" y="79" text-anchor="middle" fill="#9e9eab" font-size="10" font-weight="700">' + tr('dlWord').toUpperCase() + '</text>' +
+          '</svg>' +
+          '<div class="donut-legend">' +
+            slices.map(function (sl) {
+              return '<div class="metric-top" style="font-size:12.5px;">' +
+                '<span class="metric-name" style="font-weight:600;"><i class="leg-dot" style="background:' + sl.color + '"></i>' + sl.label + '</span>' +
+                '<span class="metric-val"><b>' + fmtNum(sl.count) + '</b> (' + fmtPct(sl.count, m.appDl) + ')</span>' +
+              '</div>';
+            }).join('') +
+          '</div>';
+
+        var pkgBox = document.getElementById('pkgBreakdown');
+        pkgBox.innerHTML =
+          '<div class="metric-row" style="padding-top:10px;border-top:1px solid var(--line);">' +
+            '<div class="metric-top"><span class="metric-name" style="color:var(--mut);font-weight:600;">' + tr('lblVerify') + '</span>' +
+            '<span class="metric-val"><b>' + fmtNum(m.metaDl) + '</b></span></div>' +
+          '</div>';
+
+        // 2. Preference Split Bars
+        var prefHtml =
+          splitHtml(tr('splitPlatform'), tr('plat.win'), m.winDl, 'var(--win)', tr('plat.and'), m.andDl, 'var(--and)', tr('plat.bundle'), m.bundleDl, 'var(--bundle)') +
+          splitHtml(tr('splitAndroidStyle'), tr('classicShort'), m.andClassic, '#62d89f', tr('encoreShort'), m.andEncore, '#2e8f64') +
+          splitHtml(tr('splitWinFormat'), tr('installerShort'), m.winSetup, '#67b7ff', tr('portableShort'), m.winPort, '#3b7ec2', tr('plat.bundle'), m.bundleDl, 'var(--bundle)');
+        if (state.versionStats && Number(vs.totalActive || 0) > 0) {
+          prefHtml = splitHtml(tr('splitActive'), tr('plat.win'), Number(vs.pcActive || 0), 'var(--win)', tr('plat.and'), Number(vs.androidActive || 0), 'var(--and)') + prefHtml;
+        }
+        document.getElementById('prefSplits').innerHTML = prefHtml;
+
+        // 3. Velocity, Peak, Sizes & GitHub Pulse
+        var peak = m.perRelease.reduce(function (best, r) { return !best || r.app > best.app ? r : best; }, null);
+        var dates = m.perRelease.map(function (r) { return new Date(r.date).getTime(); }).filter(Boolean).sort(function (a, b) { return a - b; });
+        var cadenceVal = '—', cadenceSub = '—';
+        if (dates.length >= 2) {
+          var avgMs = (dates[dates.length - 1] - dates[0]) / (dates.length - 1);
+          var avgHours = avgMs / 3600000;
+          cadenceVal = avgHours < 48
+            ? tr('everyHours').replace('{n}', avgHours.toFixed(1))
+            : tr('everyDays').replace('{n}', (avgHours / 24).toFixed(1));
+          cadenceSub = tr('sinceFirst').replace('{d}', fmtDate(new Date(dates[0]).toISOString()));
+        }
+
+        var latestRel = m.perRelease[0];
+        var firstRel = m.perRelease[m.perRelease.length - 1];
+        function findSize(rel, key) {
+          if (!rel) return 0;
+          var f = rel.assets.find(function (a) { return a.info.key === key; });
+          return f ? f.size : 0;
+        }
+        var winSz = findSize(latestRel, 'win_setup');
+        var winSzFirst = findSize(firstRel, 'win_setup');
+        var andSz = findSize(latestRel, 'and_classic') || findSize(latestRel, 'and_encore');
+        var andSzFirst = findSize(firstRel, 'and_classic') || findSize(firstRel, 'and_encore');
+
+        function sizeDelta(cur, prev) {
+          if (!cur || !prev) return '';
+          var diff = cur - prev;
+          var sign = diff >= 0 ? '+' : '−';
+          return sign + fmtBytes(Math.abs(diff)) + ' vs ' + firstRel.tag;
+        }
+
+        var repo = state.repoInfo;
+        var repoMain = repo ? fmtNum(repo.stargazers_count || 0) + ' ★' : '—';
+        var repoSub = repo
+          ? tr('starsForks').replace('{s}', fmtNum(repo.stargazers_count || 0)).replace('{f}', fmtNum(repo.forks_count || 0)).replace('{i}', fmtNum(repo.open_issues_count || 0))
+          : '—';
+
+        document.getElementById('velocityGrid').innerHTML =
+          '<div class="fact"><small>' + tr('factPeak') + '</small><b>' + (peak ? peak.tag + ' (' + fmtNum(peak.app) + ')' : '—') + '</b><span>' + (peak ? fmtDate(peak.date) : '—') + '</span></div>' +
+          '<div class="fact"><small>' + tr('factBandwidth') + '</small><b>' + fmtBytes(m.totalBytes) + '</b><span>' + fmtNum(m.rawDl) + ' ' + tr('dlWord') + '</span></div>' +
+          '<div class="fact"><small>' + tr('factCadence') + '</small><b>' + cadenceVal + '</b><span>' + cadenceSub + '</span></div>' +
+          '<div class="fact"><small>' + tr('factRepo') + '</small><b>' + repoMain + '</b><span>' + repoSub + '</span></div>' +
+          '<div class="fact"><small>' + tr('factWinSize') + '</small><b>' + (winSz ? fmtBytes(winSz) : '—') + '</b><span>' + (sizeDelta(winSz, winSzFirst) || (latestRel ? latestRel.tag : '—')) + '</span></div>' +
+          '<div class="fact"><small>' + tr('factAndSize') + '</small><b>' + (andSz ? fmtBytes(andSz) : '—') + '</b><span>' + (sizeDelta(andSz, andSzFirst) || (latestRel ? latestRel.tag : '—')) + '</span></div>';
+      }
+
+      function renderExplorer() {
+        var box = document.getElementById('explorerBox');
+        if (!Array.isArray(state.releases)) {
+          box.innerHTML = '<span class="panel-sub">' + (state.ghError ? tr('errGh') : tr('loading')) + '</span>';
+          return;
+        }
+        var m = computeReleaseMetrics();
+        var rels = m.perRelease.map(function (r) {
+          var filteredAssets = r.assets.filter(function (a) {
+            if (state.expCat !== 'all' && a.info.cat !== state.expCat) return false;
+            if (state.expSearch) {
+              var hay = (r.tag + ' ' + tr(a.info.labelKey) + ' ' + a.info.cat).toLowerCase();
+              if (hay.indexOf(state.expSearch) === -1) return false;
+            }
+            return true;
+          });
+          var sumFiltered = filteredAssets.reduce(function (s, a) { return s + a.count; }, 0);
+          return Object.assign({}, r, { filteredAssets: filteredAssets, sumFiltered: sumFiltered });
+        }).filter(function (r) { return r.filteredAssets.length > 0; });
+
+        if (state.expSort === 'downloads') {
+          rels.sort(function (a, b) { return b.sumFiltered - a.sumFiltered; });
+        } else if (state.expSort === 'oldest') {
+          rels.sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
+        } else {
+          rels.sort(function (a, b) { return new Date(b.date) - new Date(a.date); });
+        }
+
+        if (!rels.length) {
+          box.innerHTML = '<p class="panel-sub">' + tr('noMatches') + '</p>';
+          return;
+        }
+
+        var maxRelDl = Math.max.apply(null, rels.map(function (r) { return r.sumFiltered; }).concat([1]));
+
+        if (state.expView === 'grouped') {
+          var html = '<div class="rel-cards">';
+          rels.forEach(function (r, idx) {
+            var isLatest = r.tag === state.latestTag;
+            var pctBar = Math.max(3, (r.sumFiltered / maxRelDl) * 100);
+            var winF = r.filteredAssets.filter(function (a) { return a.info.cat === 'windows'; }).reduce(function (s, a) { return s + a.count; }, 0);
+            var andF = r.filteredAssets.filter(function (a) { return a.info.cat === 'android'; }).reduce(function (s, a) { return s + a.count; }, 0);
+            var bunF = r.filteredAssets.filter(function (a) { return a.info.cat === 'bundle'; }).reduce(function (s, a) { return s + a.count; }, 0);
+            var openAttr = idx === 0 ? ' open' : '';
+            html += '<details class="rel-card"' + openAttr + '>' +
+              '<summary>' +
+                '<div class="rel-tag-col"><strong>' + r.tag + '</strong>' + (isLatest ? '<span class="badge latest">' + tr('latestBadge') + '</span>' : '') + '</div>' +
+                '<div class="rel-mid">' +
+                  '<div class="rel-mid-top">' +
+                    '<span>' + fmtDate(r.date) + '</span>' +
+                    '<span>·</span>' +
+                    '<span>' + tr('plat.win') + ': <b style="color:var(--win)">' + fmtNum(winF) + '</b></span>' +
+                    '<span>' + tr('plat.and') + ': <b style="color:var(--and)">' + fmtNum(andF) + '</b></span>' +
+                    (bunF ? '<span>' + tr('plat.bundle') + ': <b style="color:var(--bundle)">' + fmtNum(bunF) + '</b></span>' : '') +
+                  '</div>' +
+                  '<div class="bar-track" style="height:6px;"><div class="bar-fill" style="width:' + pctBar.toFixed(1) + '%;background:linear-gradient(90deg,var(--win),var(--and));"></div></div>' +
+                '</div>' +
+                '<div class="rel-right"><strong>' + fmtNum(r.sumFiltered) + '</strong><small>' + fmtPct(r.sumFiltered, m.rawDl) + '</small></div>' +
+              '</summary>' +
+              '<div class="rel-body">' +
+                '<div class="tbl-wrap"><table><thead><tr>' +
+                  '<th>' + tr('colPackage') + '</th><th>' + tr('colPlatform') + '</th><th>' + tr('colSize') + '</th><th class="num">' + tr('colDl') + '</th><th class="num">' + tr('colShare') + '</th>' +
+                '</tr></thead><tbody>' +
+                r.filteredAssets.map(function (a) {
+                  var pClass = a.info.cat === 'windows' ? 'win' : a.info.cat === 'android' ? 'and' : a.info.cat === 'bundle' ? 'bundle' : 'meta';
+                  var pLabel = a.info.cat === 'windows' ? tr('plat.win') : a.info.cat === 'android' ? tr('plat.and') : a.info.cat === 'bundle' ? tr('plat.bundle') : tr('plat.meta');
+                  return '<tr>' +
+                    '<td>' + tr(a.info.labelKey) + '</td>' +
+                    '<td><span class="plat-tag ' + pClass + '">' + pLabel + '</span></td>' +
+                    '<td class="mut">' + fmtBytes(a.size) + '</td>' +
+                    '<td class="num">' + fmtNum(a.count) + '</td>' +
+                    '<td class="num mut">' + fmtPct(a.count, r.sumFiltered) + '</td>' +
+                  '</tr>';
+                }).join('') +
+                '</tbody></table></div>' +
+                (r.url ? '<a class="rel-link" href="' + r.url + '" target="_blank" rel="noopener">' + tr('viewOnGh') + '</a>' : '') +
+              '</div>' +
+            '</details>';
+          });
+          html += '</div>';
+          box.innerHTML = html;
+        } else {
+          var flat = [];
+          rels.forEach(function (r) {
+            r.filteredAssets.forEach(function (a) { flat.push(a); });
+          });
+          if (state.expSort === 'downloads') flat.sort(function (a, b) { return b.count - a.count; });
+          var totFlat = flat.reduce(function (s, a) { return s + a.count; }, 0);
+          box.innerHTML =
+            '<div class="tbl-wrap"><table><thead><tr>' +
+              '<th>' + tr('colRelease') + '</th><th>' + tr('colDate') + '</th><th>' + tr('colPackage') + '</th><th>' + tr('colPlatform') + '</th><th>' + tr('colSize') + '</th><th class="num">' + tr('colDl') + '</th><th class="num">' + tr('colShare') + '</th>' +
+            '</tr></thead><tbody>' +
+            flat.map(function (a) {
+              var pClass = a.info.cat === 'windows' ? 'win' : a.info.cat === 'android' ? 'and' : a.info.cat === 'bundle' ? 'bundle' : 'meta';
+              var pLabel = a.info.cat === 'windows' ? tr('plat.win') : a.info.cat === 'android' ? tr('plat.and') : a.info.cat === 'bundle' ? tr('plat.bundle') : tr('plat.meta');
+              return '<tr>' +
+                '<td><b>' + a.tag + '</b></td>' +
+                '<td class="mut">' + fmtDate(a.date) + '</td>' +
+                '<td>' + tr(a.info.labelKey) + '</td>' +
+                '<td><span class="plat-tag ' + pClass + '">' + pLabel + '</span></td>' +
+                '<td class="mut">' + fmtBytes(a.size) + '</td>' +
+                '<td class="num">' + fmtNum(a.count) + '</td>' +
+                '<td class="num mut">' + fmtPct(a.count, totFlat) + '</td>' +
+              '</tr>';
+            }).join('') +
+            '</tbody></table></div>';
+        }
+      }
+
+      function renderUpdatedChip() {
+        var el = document.getElementById('updatedChip');
+        if (!state.lastUpdatedAt) { el.textContent = '—'; return; }
+        var tStr = state.lastUpdatedAt.toLocaleTimeString(state.lang === 'pt-BR' ? 'pt-BR' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+        el.textContent = tr('updatedPrefix') + tStr;
+      }
+
+      function renderAll() {
+        var m = computeReleaseMetrics();
+        renderUpdatedChip();
+        renderKpis(m);
+        renderTimelineChart();
+        renderVersionStats();
+        renderSecondaryBreakdowns(m);
+        renderExplorer();
+      }
+
+      function loadData() {
+        var ic = document.getElementById('refreshIc');
+        ic.classList.add('spin');
+        state.ghError = false;
+        state.verError = false;
+        var pVer = fetch('https://encore-jam-relay.peniddo.workers.dev/api/version-stats', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (data) { state.versionStats = data; })
+          .catch(function () { state.verError = true; });
+
+        var pRel = fetch('https://api.github.com/repos/peniddo/encore/releases?per_page=100')
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (rels) {
+            if (Array.isArray(rels)) {
+              state.releases = rels;
+              state.latestTag = rels[0] ? rels[0].tag_name : '';
+            }
+          })
+          .catch(function () { state.ghError = true; });
+
+        var pRepo = fetch('https://api.github.com/repos/peniddo/encore')
+          .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+          .then(function (info) { state.repoInfo = info; })
+          .catch(function () {});
+
+        Promise.all([pVer, pRel, pRepo]).then(function () {
+          ic.classList.remove('spin');
+          state.lastUpdatedAt = new Date();
+          renderAll();
+        });
+      }
+
+      try {
+        if (localStorage.getItem('encore_site_lang') === 'pt-BR') setLang('pt-BR');
+      } catch (e) {}
+      loadData();
     })();
   </script>
 </body>

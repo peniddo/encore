@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /encore/stats/
+Disallow: /stats/
+Disallow: /encore/install/
+Disallow: /install/
+Disallow: /encore/pair/
+Disallow: /pair/
